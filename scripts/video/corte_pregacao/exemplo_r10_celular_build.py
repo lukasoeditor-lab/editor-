@@ -37,6 +37,7 @@ def remap(t):
 DUR = sum(b - a for a, b in subs)
 ws = [[w, round(remap(t0), 3), k] for k, (w, t0, t1) in enumerate(W) if A0 <= t0 < A1]
 print('cortes', len(subs) - 1, 'pausas,', round(A1 - A0 - DUR, 2), 's tirados; duração', round(DUR, 2))
+# posição x a 4 quadros/s: prefira rastrear_pessoa.py (corpo, MediaPipe) gravando xs.npy antes; o rosto (haar) abaixo é o reserva
 # rosto: posição x a 4 quadros/s, suavizada (~1,5 s) para o quadro andar devagar, sem tremer
 if not (G / 'xs.npy').exists():
     det = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
@@ -53,9 +54,11 @@ if not (G / 'xs.npy').exists():
         H = Hd
         fs = list(det.detectMultiScale(g, 1.1, 5, minSize=(24, 24))) + list(det2.detectMultiScale(g, 1.1, 5, minSize=(24, 24))) + \
              [(Wd - x - w, y, w, h) for x, y, w, h in det2.detectMultiScale(cv2.flip(g, 1), 1.1, 5, minSize=(24, 24))]
-        fs = [r for r in fs if r[1] < H * 0.6]
+        # só rosto grande (o pregador está perto da câmera); entre os grandes, o mais perto de onde ele estava
+        fs = [r for r in fs if r[1] < H * 0.6 and r[2] >= 0.09 * Wd]
         if fs:
-            x, y, w, h = max(fs, key=lambda r: r[2] * r[3]); last = (x + w / 2) / Wd
+            big = max(r[2] for r in fs); fs = [r for r in fs if r[2] >= 0.7 * big]
+            x, y, w, h = min(fs, key=lambda r: abs((r[0] + r[2] / 2) / Wd - last)); last = (x + w / 2) / Wd
         xs.append(last)
     np.save(G / 'xs.npy', np.array(xs))
 xs = np.load(G / 'xs.npy')
