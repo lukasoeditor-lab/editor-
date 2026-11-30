@@ -192,3 +192,5 @@
 
 - **2026-11-30 · Pr. Wilton, trechos de celular (3:4) no estilo 10.** Quadro 9:16 cortado da altura toda, seguindo o rosto (OpenCV haar, frontal e perfil, 4 por segundo, suavizado em ~1,5 s), em `exemplo_r10_celular_build.py`. Legenda com tamanho fixo médio (`tam_fixo: 64`): o Wilton prefere menor que os 76 do Rodrigo. Chamada final "COMENTE EU RECEBO" quando a pregação fala de receber a unção. Música: I Know I'm God Son, 7 dB abaixo. O OpenCV 5 do pip vem sem o detector de rosto: use `opencv-python-headless==4.10.0.84`.
 - **Trecho gritado com a igreja respondendo não se transcreve.** O whisper inventa ("alegria, alegria…", "Obrigado") e cada tentativa dá outro texto. Não invente legenda: peça o texto ao Lukas.
+
+- **2026-11-30 · Rodrigo Alex quer letra ainda maior: `tam_fixo: 80`.** Ele pediu para refazer "Altar", "Sansão" e "Poço" com letra maior. O padrão dele agora é 80 px, fixo e centrado. Na reedição, todos ganharam a legenda sincronizada e o final completo da gravação. Cada vídeo manteve a música da versão que ele escolheu: Altar com Staring at the Night Sky, Sansão com I Believe 2, Poço com Piano Reflections.

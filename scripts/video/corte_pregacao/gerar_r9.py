@@ -3,7 +3,7 @@ ver 03-referencias/analises/2026-11-26-r9-intimos-camadas.md.
 
 O estilo é calmo e todo apoiado na legenda:
   - página de legenda de até 2 linhas, caixa fixa de 25% a 75% da largura; a linha mais longa enche a caixa (o tamanho da letra muda por página); bloco alinhado à esquerda, centro em y 0,62;
-    com "tam_fixo": 76 (padrão Rodrigo Alex) todas as páginas usam a MESMA letra e ficam centradas; página que não cabe em 86% da largura dá AVISO (divida a página);
+    com "tam_fixo": 80 (padrão Rodrigo Alex; Pr. Wilton usa 64) todas as páginas usam a MESMA letra e ficam centradas; página que não cabe em 86% da largura dá AVISO (divida a página);
   - palavra a palavra, cada uma só acende (0 -> 1 em 0,1 s, sem desfoque nem movimento) no tempo da fala;
   - sans geométrica bem apertada (Plus Jakarta Sans 700, tracking −0,06 em) e a palavra-chave em serifa itálica
     (Instrument Serif Italic, 1,6× maior) com brilho branco em volta;
