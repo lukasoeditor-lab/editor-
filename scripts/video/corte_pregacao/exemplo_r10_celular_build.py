@@ -39,20 +39,24 @@ ws = [[w, round(remap(t0), 3), k] for k, (w, t0, t1) in enumerate(W) if A0 <= t0
 print('cortes', len(subs) - 1, 'pausas,', round(A1 - A0 - DUR, 2), 's tirados; duração', round(DUR, 2))
 # rosto: posição x a 4 quadros/s, suavizada (~1,5 s) para o quadro andar devagar, sem tremer
 if not (G / 'xs.npy').exists():
-    cap = cv2.VideoCapture(str(G / 'src.mp4')); fps = cap.get(cv2.CAP_PROP_FPS) or 30
     det = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
     det2 = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_profileface.xml')
-    xs, t, last = [], 0.0, 0.5
-    while True:
-        cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000); ok, f = cap.read()
-        if not ok: break
-        g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY); H, Wd = g.shape
-        fs = list(det.detectMultiScale(g, 1.1, 5, minSize=(40, 40))) + list(det2.detectMultiScale(g, 1.1, 5, minSize=(40, 40))) + \
-             [(Wd - x - w, y, w, h) for x, y, w, h in det2.detectMultiScale(cv2.flip(g, 1), 1.1, 5, minSize=(40, 40))]
+    # lê o vídeo de uma vez a 4 quadros/s, em 360 px de largura (pular com seek é lento em vídeo de celular)
+    Wd = 360; Hd = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0',
+                     str(G / 'src.mp4')], capture_output=True, text=True).stdout.strip().split(',')[1]) * Wd // int(subprocess.run(['ffprobe', '-v', 'error',
+                     '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', str(G / 'src.mp4')], capture_output=True, text=True).stdout.strip())
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(G / 'src.mp4'), '-vf', f'fps=4,scale={Wd}:{Hd}', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'],
+                         capture_output=True).stdout
+    F = np.frombuffer(raw, np.uint8)[: (len(raw) // (Wd * Hd)) * Wd * Hd].reshape(-1, Hd, Wd)
+    xs, last = [], 0.5
+    for g in F:
+        H = Hd
+        fs = list(det.detectMultiScale(g, 1.1, 5, minSize=(24, 24))) + list(det2.detectMultiScale(g, 1.1, 5, minSize=(24, 24))) + \
+             [(Wd - x - w, y, w, h) for x, y, w, h in det2.detectMultiScale(cv2.flip(g, 1), 1.1, 5, minSize=(24, 24))]
         fs = [r for r in fs if r[1] < H * 0.6]
         if fs:
             x, y, w, h = max(fs, key=lambda r: r[2] * r[3]); last = (x + w / 2) / Wd
-        xs.append(last); t += 0.25
+        xs.append(last)
     np.save(G / 'xs.npy', np.array(xs))
 xs = np.load(G / 'xs.npy')
 def suave(x, sig):
