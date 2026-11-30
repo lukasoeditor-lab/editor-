@@ -17,6 +17,7 @@
 | Purifícame (Lucerito), 43 s | cantada em espanhol | enviada pelo Lukas em 27/11 | não usada: tem voz | — |
 | `mixkit 168` Staring at the Night Sky | piano calmo, suave | Mixkit, `assets.mixkit.co/music/168/168.mp3` | Rodrigo Alex, "Altar de sacrifício" e "O maior esforço" (versão 1) | ~15 dB abaixo da voz |
 | `mixkit 955` I Believe 2 | calma, emotiva, cinematográfica (fé) | Mixkit, `assets.mixkit.co/music/955/955.mp3` | Rodrigo Alex, os mesmos dois vídeos ("fundo 2") | a partir de 4 s, ~16 dB abaixo da voz |
+| `mixkit 22` Piano Reflections | piano suave, reflexivo, volume constante | Mixkit, `assets.mixkit.co/music/22/22.mp3` | Rodrigo Alex, "O poço inesgotável" (só esse vídeo) | desde 0 s, ~17 dB abaixo da voz |
 
 ## Usadas antes e perdidas no reinício da máquina (27/11)
 

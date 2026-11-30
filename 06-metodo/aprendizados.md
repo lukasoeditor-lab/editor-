@@ -178,3 +178,5 @@
 - **Preferências de música por cliente:** o Pr. Wilton aceita fundo com voz ("I Know I'm God Son", em loop até o fim). O Pr. Alexandre prefere fundo sem voz, no estilo da "Deep Pain".
 - **Vídeo "tela do editor" (promo da Pregue):** `scripts/video/promo/tela_editor_gerar.py <pasta do corte> <final.mp4> <saída> "<projeto>"`. Mostra o corte pronto num monitor, com painéis de mídia e legenda dos lados e a timeline correndo embaixo, montada com os dados reais do corte (trechos, legendas, fades, assinatura, voz e música). A marca da Pregue entra em texto até chegar o arquivo da logo.
 - **Rodrigo Alex (fundo "suave"):** a música 10 dB abaixo da voz ficou alta. Para "suave", deixe ~15 dB abaixo (`musica_abaixo_db: 17` no gerador, música em ~−31 LUFS com a voz em −16).
+
+- **2026-11-30 · Rodrigo Alex: uma música diferente por vídeo.** O Lukas pediu que cada vídeo novo do Rodrigo Alex tenha um fundo suave próprio, sem repetir nos outros. Já usadas: Staring at the Night Sky e I Believe 2 (Altar, Sansão), Piano Reflections (Poço inesgotável). Antes de escolher, confira a tabela em `05-biblioteca/musica/README.md`.
