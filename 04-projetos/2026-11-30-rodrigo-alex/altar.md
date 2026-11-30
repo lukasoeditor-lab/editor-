@@ -8,3 +8,9 @@
 - **Estilo 9:** legenda em caixa fixa com serifa itálica, e assinatura com a foto do perfil (sem selo de verificado), nome RODRIGO ALEX e @rodrigo_alex19.
 - **Música:** "Staring at the Night Sky" (Mixkit, piano calmo). A 10 dB abaixo da voz ficou alta para ele; a versão aprovada está ~15 dB abaixo (`musica_abaixo_db: 17`, música em −31 LUFS).
 - **Imagem:** a fonte tem resolução baixa e foi ampliada 1,9×; sem filtro.
+
+## Segundo vídeo: "O maior esforço" (Sansão, moinho)
+
+- **Fonte:** 47 s, celular. A fala vai dos 4,5 aos 45,3 s sem pausa longa, então nada foi cortado no meio. O corte vai de 3,95 a 46,25 s, e o vídeo final tem 42,3 s.
+- **Música:** a mesma "Staring at the Night Sky", ~15 dB abaixo da voz.
+- **Para conferir com ele:** "Estamos perante a moinha". Duas transcrições ouviram assim; pode ser "o moinho" ou "a moenda".
