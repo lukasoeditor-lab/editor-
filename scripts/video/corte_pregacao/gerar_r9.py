@@ -3,6 +3,7 @@ ver 03-referencias/analises/2026-11-26-r9-intimos-camadas.md.
 
 O estilo é calmo e todo apoiado na legenda:
   - página de legenda de até 2 linhas, caixa fixa de 25% a 75% da largura; a linha mais longa enche a caixa (o tamanho da letra muda por página); bloco alinhado à esquerda, centro em y 0,62;
+    com "tam_fixo": 76 (padrão Rodrigo Alex) todas as páginas usam a MESMA letra e ficam centradas; página que não cabe em 86% da largura dá AVISO (divida a página);
   - palavra a palavra, cada uma só acende (0 -> 1 em 0,1 s, sem desfoque nem movimento) no tempo da fala;
   - sans geométrica bem apertada (Plus Jakarta Sans 700, tracking −0,06 em) e a palavra-chave em serifa itálica
     (Instrument Serif Italic, 1,6× maior) com brilho branco em volta;
@@ -107,6 +108,8 @@ def main(rot, saida):
     KS = float(r.get("serif_escala", 1.6)); Y = float(r.get("y", 0.62))
     CAIXA = float(r.get("caixa", 0.496)) * L
     TETO = 358.0 / largura([["já"], ["morreu."]], fontes, KS, False)   # "já morreu." mede 358 px na referência (1080)
+    TAM = float(r.get("tam_fixo", 0)); LIM = float(r.get("largura_max", 0.86)) * L
+    CENTRO = r.get("alinhar") == "centro" or bool(TAM)
     escuro = r.get("escuro", [])
     pags = sorted(r["paginas"], key=lambda p: p["linhas"][0][0][1])
     html, js = [], []
@@ -120,7 +123,12 @@ def main(rot, saida):
             fim = min([prox] + pretos + cards_)
         grande = pg.get("estilo") == "grande"
         maxw = max(largura(l, fontes, KS, grande) for l in pg["linhas"])
-        fs = min(TETO * (1.15 if grande else 1.0), CAIXA * (1.06 if grande else 1.0) / maxw)
+        if TAM:   # tamanho fixo e centrado (pedido do cliente): todas as páginas com a mesma letra
+            fs = TAM * (1.15 if grande else 1.0)
+            if fs * maxw > LIM:
+                print(f"AVISO: página {n} não cabe em {TAM}px ({fs * maxw:.0f}px > {LIM:.0f}px): divida a página"); fs = LIM / maxw
+        else:
+            fs = min(TETO * (1.15 if grande else 1.0), CAIXA * (1.06 if grande else 1.0) / maxw)
         ls = ""
         for li, linha in enumerate(pg["linhas"]):
             ws = ""
@@ -218,7 +226,7 @@ def main(rot, saida):
       #grad {{ position:absolute; inset:0; z-index:5; pointer-events:none;
               background:linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 52%, rgba(0,0,0,.45) 72%, rgba(0,0,0,.86) 100%); }}
       .pag {{ position:absolute; left:0; right:0; z-index:20; text-align:center; pointer-events:none; transform:translateY(-50%); }}
-      .blk {{ display:inline-block; text-align:left; }}
+      .blk {{ display:inline-block; text-align:{"center" if CENTRO else "left"}; }}
       .ln {{ white-space:nowrap; line-height:0.98; }}
       .ln span:last-child {{ margin-right:0 !important; }}
       .ws {{ display:inline-block; font-family:'sans9'; letter-spacing:-0.06em; margin-right:0.20em;

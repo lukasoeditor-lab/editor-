@@ -180,3 +180,5 @@
 - **Rodrigo Alex (fundo "suave"):** a música 10 dB abaixo da voz ficou alta. Para "suave", deixe ~15 dB abaixo (`musica_abaixo_db: 17` no gerador, música em ~−31 LUFS com a voz em −16).
 
 - **2026-11-30 · Rodrigo Alex: uma música diferente por vídeo.** O Lukas pediu que cada vídeo novo do Rodrigo Alex tenha um fundo suave próprio, sem repetir nos outros. Já usadas: Staring at the Night Sky e I Believe 2 (Altar, Sansão), Piano Reflections (Poço inesgotável). Antes de escolher, confira a tabela em `05-biblioteca/musica/README.md`.
+
+- **2026-11-30 · Legenda do estilo 9 com tamanho fixo e centrada (Rodrigo Alex).** O cliente reclamou que a letra ficava pequena e "desalinhada": a caixa de 50% fazia o tamanho mudar a cada página (de 45 a 81 px) e o bloco era alinhado à esquerda. Agora use `"tam_fixo": 76` no roteiro: todas as páginas têm a mesma letra, centradas. Se o gerador avisar que uma página não cabe, divida a página; não deixe encolher. Músicas já usadas no Rodrigo Alex: Staring at the Night Sky, I Believe 2, Piano Reflections, Possible Dreams.
