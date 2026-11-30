@@ -33,7 +33,7 @@ for linha in PAG.splitlines():
         ls.append(l)
     out.append({'linhas': ls})
 r = {'dur': DUR, 'base': 'prep/base.mp4', 'voz': 'prep/voz.wav',
-     'musica': '/tmp/work/mus/168.mp3', 'musica_nome': 'Staring at the Night Sky', 'musica_abaixo_db': 10,
+     'musica': '/tmp/work/mus/168.mp3', 'musica_nome': 'Staring at the Night Sky', 'musica_abaixo_db': 17,
      'handle': {'nome': 'RODRIGO ALEX', 'arroba': '@rodrigo_alex19', 'foto': 'foto.jpg'},
      'abre': 0.6, 'fecha': 0.8, 'paginas': out}
 json.dump(r, open('/tmp/work/ra/roteiro.json', 'w'), ensure_ascii=False, indent=1)
