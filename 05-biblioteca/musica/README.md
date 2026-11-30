@@ -20,6 +20,7 @@
 | `mixkit 22` Piano Reflections | piano suave, reflexivo, volume constante | Mixkit, `assets.mixkit.co/music/22/22.mp3` | Rodrigo Alex, "O poço inesgotável" (só esse vídeo) | desde 0 s, ~17 dB abaixo da voz |
 | `mixkit 599` Possible Dreams | piano clássico suave, esperançoso | Mixkit, `assets.mixkit.co/music/599/599.mp3` | Rodrigo Alex, "Romãs e sinos" (só esse vídeo) | desde 1 s, ~17 dB abaixo da voz |
 | `mixkit 31` Dreaming Big | piano motivacional, cinematográfico | Mixkit, `assets.mixkit.co/music/31/31.mp3` | Rodrigo Alex, "Nós fazemos menção ao nome do Senhor" (Salmo 20:7, só esse vídeo) | desde 1,5 s, ~17 dB abaixo da voz |
+| `mixkit 886` Tonight I Pray | animada, com órgão, ~160 bpm (clima pentecostal) | Mixkit, `assets.mixkit.co/music/886/886.mp3` | Pr. Wilton, "A graça te alcançou" (trecho pentecostal) | desde 0 s, 7 dB abaixo da voz |
 
 ## Usadas antes e perdidas no reinício da máquina (27/11)
 
