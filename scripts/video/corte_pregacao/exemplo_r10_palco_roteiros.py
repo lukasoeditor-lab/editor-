@@ -16,10 +16,10 @@ CFG = {
  'c3': dict(BROLL=[(4517, 1994, 2012, False, 0.45), (45239, 1945, 1956, False, 0.40), (6213, 1957, 1974, False, 0.50)],
             CARD=[dict(linhas=['2013-2016', '2017-2021'], ate=2021)], ESCURO=[2], CLARAO=['card', 'card_fim'],
             SERIF={}, MUS=('/tmp/work/mus2/cantforget.mp3', "Can't Forget You", 0), CTA='COMENTE<br>EU CREIO'),
- 'c4': dict(BROLL=[(13299, 5037, 5052, True, 0.55), (35830, 5376, 5391, False, 0.50), (9694, 5392, 5397, False, 0.50)],
+ 'c4': dict(BROLL=[(13299, 5045, 5061, True, 0.55), (35830, 5376, 5391, False, 0.50), (9694, 5392, 5397, False, 0.50)],
             CARD=[dict(linhas=['4963-4966', '4967-4972'], ate=4972)], ESCURO=[2, 3], CLARAO=['card', 'card_fim', 4],
             SERIF={}, MUS=('/tmp/work/c9/musica.wav', 'Deep Pain', 30), CTA='COMENTE<br>EU CREIO'),
- 'c5': dict(BROLL=[(337, 6532, 6547, False, 0.50), (33899, 6144, 6167, True, 0.45), (33784, 6847, 6852, False, 0.50)],
+ 'c5': dict(BROLL=[(337, 6532, 6547, False, 0.50), (33899, 6147, 6159, True, 0.45), (33784, 6847, 6852, False, 0.50)],
             CARD=[dict(linhas=['6601-6606', '6607-6610'], ate=6610)], ESCURO=[2, 4], CLARAO=['card', 'card_fim', 1],
             SERIF={}, MUS=('/tmp/work/ax/oceans_piano.wav', 'Oceans (Worship Piano)', 0), CTA='COMENTE<br>EU CREIO'),
 }[K]
