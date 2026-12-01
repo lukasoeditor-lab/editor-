@@ -204,3 +204,6 @@
 - **Fala emendada sem pausa corta o fim da palavra.** Em "Ele cumpre, eu vou repetir" não há silêncio entre as palavras, e o corte caía 0,07 s antes do fim de "cumpre". Na transcrição de conferência a palavra some. Quando isso acontecer, ache no gráfico de energia o vale entre as duas palavras e force o fim com `"fim"` no trecho do cfg.
 - **Não rode separação de voz, render e build ao mesmo tempo.** O container reiniciou por falta de memória com os três juntos. Faça uma fila e rode um de cada vez.
 - **Mixkit bloqueia a busca (erro 429, "Just a moment") depois de muitas buscas seguidas.** O download dos vídeos em assets.mixkit.co continua funcionando. Use as buscas já salvas em `/tmp/work/broll`, ou espere um pouco antes de buscar de novo.
+
+- **2026-12-01 · Corte 4 do Alexandre: palavra cortada na emenda e fim curto.** Quando dois trechos vizinhos na fonte trocam de enquadramento, o whisper põe a emenda no fim marcado da palavra, mas o som ainda continua (ex.: "nenhum." soava até 55,30 s e a emenda estava em 55,16 s). Antes do render, confira o gráfico de energia em cada emenda e em cada fim, e force `fim`/`ini` no vale. Feche o corte numa frase completa e com folga: o Lukas pediu ~2 s a mais no fim.
+- **O Pr. Alexandre aceita fundo com voz** (Oceans cantada), em 01/12. Deixe a música cantada a 9 dB abaixo da voz, e não a 7.

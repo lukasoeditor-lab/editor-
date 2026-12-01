@@ -12,7 +12,7 @@ CFG = {
             SERIF={970: 1, 1025: 1, 1083: 1, 1099: 1}, MUS=('/tmp/work/mus2/interstellar.mp3', 'Interstellar', 20), CTA='COMENTE<br>EU CREIO'),
  'c2': dict(BROLL=[(4500, 3545, 3555, True, 0.45), (12951, 3048, 3063, False, 0.50), (9663, 3260, 3265, False, 0.62)],
             CARD=[dict(linhas=['3216-3220', '3221-3226'], ate=3226)], ESCURO=[2], CLARAO=['card', 'card_fim', 1],
-            SERIF={}, MUS=('/tmp/work/ax/oceans_piano.wav', 'Oceans (Worship Piano)', 0), CTA='COMENTE<br>EU CREIO'),
+            SERIF={}, MUS=('/tmp/work/ax/oceans_voz.wav', 'Oceans (com voz)', 0), ABAIXO=9, CTA='COMENTE<br>EU CREIO'),
  'c3': dict(BROLL=[(4517, 1994, 2012, False, 0.45), (45239, 1945, 1956, False, 0.40), (6213, 1957, 1974, False, 0.50)],
             CARD=[dict(linhas=['2013-2016', '2017-2021'], ate=2021)], ESCURO=[2], CLARAO=['card', 'card_fim'],
             SERIF={}, MUS=('/tmp/work/mus2/cantforget.mp3', "Can't Forget You", 0), CTA='COMENTE<br>EU CREIO'),
@@ -112,7 +112,7 @@ for n, (vid, ka, kb, pb, xc) in enumerate(CFG['BROLL']):
                     '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', str(dst)], check=True)
     brolls.append({'arq': str(dst), 't0': t0, 't1': t1, 'entra': 0.8, 'sai': 0.8})
 mus, nome, ini = CFG['MUS']
-r = {'dur': P['dur'], 'base': 'prep/base.mp4', 'voz': 'prep/voz.wav', 'musica': mus, 'musica_nome': nome, 'musica_ini': ini, 'musica_abaixo_db': 7,
+r = {'dur': P['dur'], 'base': 'prep/base.mp4', 'voz': 'prep/voz.wav', 'musica': mus, 'musica_nome': nome, 'musica_ini': ini, 'musica_abaixo_db': CFG.get('ABAIXO', 7),
      'handle': {'nome': 'ALEXANDRE ALMEIDA', 'arroba': '@alexandrealmeida.ofc', 'foto': 'foto_alexandre.jpg'},
      'abre': 1.0, 'escuro': escuro, 'clarao': clarao, 'broll': brolls, 'cartoes': cards,
      'cta': {'texto': CFG['CTA'], 'dur': 2.6, 'escurece': 1.6}, 'paginas': out}
