@@ -2,8 +2,8 @@
 ver 03-referencias/analises/2026-11-26-r9-intimos-camadas.md.
 
 O estilo é calmo e todo apoiado na legenda:
-  - página de legenda de até 2 linhas, caixa fixa de 25% a 75% da largura; a linha mais longa enche a caixa (o tamanho da letra muda por página); bloco alinhado à esquerda, centro em y 0,62;
-    com "tam_fixo": 80 (padrão Rodrigo Alex; Pr. Wilton usa 64) todas as páginas usam a MESMA letra e ficam centradas; página que não cabe em 86% da largura dá AVISO (divida a página);
+  - página de legenda de até 2 linhas, caixa fixa de 25% a 75% da largura; centro em y 0,62; com "tam_fixo": 0 volta o modo antigo (a linha mais longa enche a caixa, o tamanho muda por página, alinhado à esquerda);
+    PADRÃO (01/12): "tam_fixo" 80, ou seja, todas as páginas usam a MESMA letra e ficam centradas; página que não cabe em 86% da largura dá AVISO (divida a página);
   - palavra a palavra, cada uma só acende (0 -> 1 em 0,1 s, sem desfoque nem movimento) no tempo da fala;
   - sans geométrica bem apertada (Plus Jakarta Sans 700, tracking −0,06 em) e a palavra-chave em serifa itálica
     (Instrument Serif Italic, 1,6× maior) com brilho branco em volta;
@@ -108,7 +108,8 @@ def main(rot, saida):
     KS = float(r.get("serif_escala", 1.6)); Y = float(r.get("y", 0.62))
     CAIXA = float(r.get("caixa", 0.496)) * L
     TETO = 358.0 / largura([["já"], ["morreu."]], fontes, KS, False)   # "já morreu." mede 358 px na referência (1080)
-    TAM = float(r.get("tam_fixo", 0)); LIM = float(r.get("largura_max", 0.86)) * L
+    TAM = float(r.get("tam_fixo", 80));   # padrão desde 01/12: letra fixa 80 px e centrada (pedido do Lukas). "tam_fixo": 0 volta ao antigo (tamanho por página, à esquerda)
+    LIM = float(r.get("largura_max", 0.86)) * L
     CENTRO = r.get("alinhar") == "centro" or bool(TAM)
     escuro = r.get("escuro", [])
     pags = sorted(r["paginas"], key=lambda p: p["linhas"][0][0][1])

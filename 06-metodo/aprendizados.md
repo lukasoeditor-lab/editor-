@@ -207,3 +207,6 @@
 
 - **2026-12-01 · Corte 4 do Alexandre: palavra cortada na emenda e fim curto.** Quando dois trechos vizinhos na fonte trocam de enquadramento, o whisper põe a emenda no fim marcado da palavra, mas o som ainda continua (ex.: "nenhum." soava até 55,30 s e a emenda estava em 55,16 s). Antes do render, confira o gráfico de energia em cada emenda e em cada fim, e force `fim`/`ini` no vale. Feche o corte numa frase completa e com folga: o Lukas pediu ~2 s a mais no fim.
 - **O Pr. Alexandre aceita fundo com voz** (Oceans cantada), em 01/12. Deixe a música cantada a 9 dB abaixo da voz, e não a 7.
+
+- **2026-12-01 · Estilo 9 agora tem legenda fixa de 80 px e centrada como padrão** (pedido do Lukas, igual ao que o Pr. Rodrigo Alex aprovou). O `gerar_r9.py` usa `tam_fixo` 80 quando o roteiro não diz nada. Para o tamanho médio do Pr. Wilton, use `tam_fixo: 64`. O modo antigo (tamanho muda por página, alinhado à esquerda) só volta com `tam_fixo: 0`.
+- **Drive bloqueia arquivo grande ("Google Drive – Quota exceeded")** depois de algumas leituras de um vídeo de 3 GB. Pedidos por faixa de bytes (`curl -r`) continuam funcionando: baixe em blocos de 64 MB e junte (ver `/tmp/work/em/baixar.sh`). Vídeo com o índice (moov) no fim não deixa o ffmpeg pular para um trecho direto pelo link; baixe o arquivo inteiro.
