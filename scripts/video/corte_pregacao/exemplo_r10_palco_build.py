@@ -67,6 +67,9 @@ def sem_pausas(a, b, minimo=0.70, margem=0.15):
     return [[round(x, 3), round(y, 3)] for x, y in out if y - x > 0.08]
 # bordas: peças coladas na fonte cortam no ponto mais quieto entre as duas (nada toca duas vezes)
 P = CFG['pecas']; LIM = [list(limites(*p['ks'])) for p in P]
+for n, p in enumerate(P):   # início/fim forçados (s locais), quando a fala emenda na próxima palavra sem pausa
+    if 'ini' in p: LIM[n][0] = p['ini']
+    if 'fim' in p: LIM[n][1] = p['fim']
 for n in range(len(P) - 1):
     j0 = P[n]['ks'][1]; i1 = P[n + 1]['ks'][0]
     if i1 == j0 + 1 and LIM[n + 1][0] < LIM[n][1]:
