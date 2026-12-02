@@ -6,12 +6,13 @@ Uso: python3 exemplo_r10_palco_build.py <pasta> <W0> <words.json global> <cfg.js
   cfg.json: {"pecas": [{"ks": [i, j], "ef": "" | "pb" | "sepia", "q": "a" | "f"}, ...], "fix": {"123": "palavra"}}
 Saída em <pasta>/prep: base.mp4, voz.wav, pecas.json (dur, pecas com o0 e ws_o [[palavra, tempo no corte, índice]]).
 """
-import json, subprocess, sys
+import json, re, subprocess, sys
 import numpy as np
 from pathlib import Path
 G = Path(sys.argv[1]); W0 = float(sys.argv[2]); WG = json.load(open(sys.argv[3])); CFG = json.load(open(sys.argv[4]))
 OUT = G / 'prep'; OUT.mkdir(exist_ok=True)
 FIX = {int(k): v for k, v in CFG.get('fix', {}).items()}
+SKIP = set(CFG.get('skip', []))   # palavras que o whisper inventou: o áudio fica, só não entram na legenda
 SR = 44100
 CC = '/home/user/editor-/scripts/video/corte_pregacao'
 # 1) voz separada da janela
@@ -83,7 +84,7 @@ for n, p in enumerate(P):
             if tw < b: tt = out + acc + max(tw - a, 0.0); break
             acc += b - a
         if tt is None: tt = out + acc - 0.05
-        ws.append([FIX.get(k, idx[k][0]), round(max(tt, out + 0.02), 3), k])
+        if k not in SKIP: ws.append([FIX.get(k, idx[k][0]), round(max(tt, out + 0.02), 3), k])
     pecas.append({'n': n, 'pb': p.get('ef', ''), 'quadro': 'fechado' if p.get('q') == 'f' else 'aberto', 'subs': subs, 'o0': round(out, 3), 'ws_o': ws})
     print(f"{n:2} {pecas[-1]['quadro']:7} {p.get('ef', ''):5} out {out:6.2f} | " + ' '.join(w[0] for w in ws))
     out += sum(b - a for a, b in subs)
@@ -105,10 +106,19 @@ def suave(x, sig):
     x = np.array(x, float); k_ = np.arange(-3 * sig, 3 * sig + 1); g = np.exp(-k_ ** 2 / (2 * sig ** 2)); g /= g.sum()
     return np.convolve(np.pad(x, (len(k_) // 2, len(k_) // 2), mode='edge'), g, 'valid')
 xsm = suave(xs, 6)
-for nome, (cw, ch, cy) in {'vert_a.mp4': (608, 1080, 0), 'vert_f.mp4': (450, 800, 70)}.items():
+# tamanho real da fonte (palco 1920x1080 ou celular em pé): aberto = 9:16 com a altura toda; fechado = 75% disso, mais perto do rosto
+SW, SH = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0',
+                                  str(G / 'src.mkv')], capture_output=True, text=True).stdout.strip().split(',')[:2])
+rot = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream_side_data=rotation', '-of', 'csv=p=0', str(G / 'src.mkv')],
+                     capture_output=True, text=True).stdout.strip()
+if any(abs(int(float(x))) == 90 for x in re.findall(r'-?\d+(?:\.\d+)?', rot)): SW, SH = SH, SW
+ca = min(SW, int(SH * 9 / 16)) // 2 * 2; cf = int(ca * 0.75) // 2 * 2
+QUADROS = {'vert_a.mp4': (ca, int(ca * 16 / 9) // 2 * 2, 0), 'vert_f.mp4': (cf, int(cf * 16 / 9) // 2 * 2, int(SH * 0.07))}
+for nome, (cw, ch, cy) in QUADROS.items():
     if (G / nome).exists(): continue
-    (G / (nome + '.cmd')).write_text('\n'.join(f"{i / 4:.2f} crop x {int(min(max(v * 1920 - cw / 2, 0), 1920 - cw))};" for i, v in enumerate(xsm)))
-    x0 = int(min(max(xsm[0] * 1920 - cw / 2, 0), 1920 - cw))
+    ch = min(ch, SH); cy = min(cy, SH - ch)
+    (G / (nome + '.cmd')).write_text('\n'.join(f"{i / 4:.2f} crop x {int(min(max(v * SW - cw / 2, 0), SW - cw))};" for i, v in enumerate(xsm)))
+    x0 = int(min(max(xsm[0] * SW - cw / 2, 0), SW - cw))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(G / 'src.mkv'), '-map', '0:v:0', '-vf',
                     f"fps=30,sendcmd=f={G / (nome + '.cmd')},crop={cw}:{ch}:{x0}:{cy},scale=1080:1920:flags=lanczos,setsar=1",
                     '-an', '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', str(G / nome)], check=True)

@@ -6,7 +6,7 @@ Precisa: pip install mediapipe; apt-get install libegl1 libgles2; modelo pose_la
 (storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task).
 Uso: python3 rastrear_pessoa.py video.mp4 xs.npy
 """
-import subprocess, sys
+import re, subprocess, sys
 import numpy as np, mediapipe as mp
 from mediapipe.tasks.python import vision, BaseOptions
 src, saida = sys.argv[1], sys.argv[2]
@@ -14,7 +14,10 @@ opt = vision.PoseLandmarkerOptions(base_options=BaseOptions(model_asset_path='/t
                                    running_mode=vision.RunningMode.IMAGE, num_poses=3, min_pose_detection_confidence=0.4)
 det = vision.PoseLandmarker.create_from_options(opt)
 w0, h0 = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', src],
-                                 capture_output=True, text=True).stdout.strip().split(','))
+                                 capture_output=True, text=True).stdout.strip().split(',')[:2])
+rot = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream_side_data=rotation', '-of', 'csv=p=0', src],
+                     capture_output=True, text=True).stdout.strip()
+if any(abs(int(float(x))) == 90 for x in re.findall(r'-?\d+(?:\.\d+)?', rot)): w0, h0 = h0, w0   # vídeo de celular gravado em pé
 Wd = 360; Hd = int(h0 * Wd / w0) // 2 * 2
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-vf', f'fps=4,scale={Wd}:{Hd}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
 F = np.frombuffer(raw, np.uint8)[: len(raw) // (Wd * Hd * 3) * Wd * Hd * 3].reshape(-1, Hd, Wd, 3)
