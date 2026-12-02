@@ -13,3 +13,14 @@
 - **Sem legenda:** uns 3 s depois de "Quando eu adoro, …". O áudio é gritado e cada transcrição deu uma coisa ("os demônios vão ter que…"). O áudio ficou.
 - **Imagens de apoio:** chamas (52304), homem com camelo no deserto (7320), mulher abraçando os joelhos (4500).
 - **Chamada final:** "COMENTE EU ADORO".
+
+## Versão com o áudio da transmissão (02/12)
+
+O Lukas achou o áudio do celular ruim e mandou o MP3 da transmissão do culto ("Congresso de Varões Leão de Judá", 30/11, 3h10). O corte está entre 2:17:39 e 2:18:37. Tirei só essa janela do MP3 pelo link (`ffmpeg -ss 8249 -t 80`), sem baixar o arquivo todo. Para achar o encaixe com o vídeo do celular, comparei os tempos das mesmas palavras nas duas gravações ("palavra", "notícia", "deserto", "alimentar"): o celular começa 10,08 s depois do início da janela, igual nas quatro. A correlação da energia do som deu 10 e 15 s, então não confie nela sozinha. O áudio limpo corrigiu a legenda:
+- "Deus movimenta os céus ao meu favor";
+- "os leões vão ter que jejuar" (o trecho que estava sem legenda), com o leão dormindo (6746);
+- "alguém me joga dentro da fornalha";
+- "você não está na fornalha sozinho";
+- "você vai prosseguir".
+
+Fundo: Purifícame instrumental. Voz em −11 LUFS e fundo em −21 LUFS.
