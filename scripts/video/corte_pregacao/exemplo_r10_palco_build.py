@@ -52,7 +52,7 @@ def limites(i, j):
         t -= 0.01
     if s is None: s = vale(min(ant - 0.2, a - 0.15), a + 0.05)
     return round(max(s, 0.0), 3), round(e, 3)
-def sem_pausas(a, b, minimo=0.70, margem=0.15):
+def sem_pausas(a, b, minimo=CFG.get('pausa', 0.70), margem=CFG.get('margem', 0.15)):
     i0, i1 = int(a * 100), int(b * 100); v = voz[i0:i1]
     out, ini, k = [], a, 0
     while k < len(v):
@@ -78,6 +78,25 @@ for n in range(len(P) - 1):
 pecas, out = [], 0.0
 for n, p in enumerate(P):
     i, j = p['ks']; subs = sem_pausas(*LIM[n]); ws = []
+    if CFG.get('resp'):   # respirações: entre duas palavras, o trecho bem mais baixo que a fala (>= 0,22 s) sai, com 50 ms de folga
+        lim2 = np.percentile(rms, 95) * CFG.get('resp_lim', 0.2); cortes = []
+        for k in range(i, j):
+            g0, g1 = max(idx[k][1] + 0.12, idx[k][2] - 0.6), idx[k + 1][1]
+            if g1 - g0 < 0.18: continue
+            q2 = rms[int(g0 * 100):int(g1 * 100)] < lim2; best = (0, 0); a_ = None
+            for t, v_ in enumerate(list(q2) + [False]):
+                if v_ and a_ is None: a_ = t
+                if not v_ and a_ is not None:
+                    if t - a_ > best[1] - best[0]: best = (a_, t)
+                    a_ = None
+            if (best[1] - best[0]) / 100 >= 0.18: cortes.append((g0 + best[0] / 100 + 0.04, g0 + best[1] / 100 - 0.04))
+        novo = []
+        for a, b in subs:
+            ini = a
+            for c0, c1 in cortes:
+                if a < c0 and c1 < b and c0 > ini: novo.append([round(ini, 3), round(c0, 3)]); ini = c1
+            novo.append([round(ini, 3), b])
+        subs = [x for x in novo if x[1] - x[0] > 0.08]
     for k in range(i, j + 1):
         tw = idx[k][1]; acc = 0.0; tt = None
         for a, b in subs:
@@ -106,6 +125,11 @@ def suave(x, sig):
     x = np.array(x, float); k_ = np.arange(-3 * sig, 3 * sig + 1); g = np.exp(-k_ ** 2 / (2 * sig ** 2)); g /= g.sum()
     return np.convolve(np.pad(x, (len(k_) // 2, len(k_) // 2), mode='edge'), g, 'valid')
 xsm = suave(xs, 6)
+if CFG.get('fixo'):   # quadro parado em cada trecho (mediana da posição): a tela não treme quando a câmera troca ou o rastreio pula
+    for pc in pecas:
+        for a, b in pc['subs']:
+            k0, k1 = int(a * 4), max(int(a * 4) + 1, int(b * 4) + 1)
+            xsm[k0:k1] = float(np.median(xs[k0:k1]))
 # tamanho real da fonte (palco 1920x1080 ou celular em pé): aberto = 9:16 com a altura toda; fechado = 75% disso, mais perto do rosto
 SW, SH = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0',
                                   str(G / 'src.mkv')], capture_output=True, text=True).stdout.strip().split(',')[:2])
@@ -114,6 +138,34 @@ rot = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show
 if any(abs(int(float(x))) == 90 for x in re.findall(r'-?\d+(?:\.\d+)?', rot)): SW, SH = SH, SW
 ca = min(SW, int(SH * 9 / 16)) // 2 * 2; cf = int(ca * 0.75) // 2 * 2
 QUADROS = {'vert_a.mp4': (ca, int(ca * 16 / 9) // 2 * 2, 0), 'vert_f.mp4': (cf, int(cf * 16 / 9) // 2 * 2, int(SH * 0.07))}
+if CFG.get('fixo'):   # quadro parado: corta cada trecho direto da fonte (rápido, sem gerar os verticais da janela inteira)
+    segs = [(a, b, pc) for pc in pecas for a, b in pc['subs']]; ins, fc = [], []
+    for k, (a, b, pc) in enumerate(segs):
+        cw, ch, cy = QUADROS['vert_f.mp4' if pc['quadro'] == 'fechado' else 'vert_a.mp4']; ch = min(ch, SH); cy = min(cy, SH - ch)
+        x = int(min(max(float(np.median(xs[int(a * 4):max(int(a * 4) + 1, int(b * 4) + 1)])) * SW - cw / 2, 0), SW - cw))
+        ef = {'pb': ',hue=s=0', 'sepia': ',colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131'}.get(pc['pb'], '')
+        ins += ['-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', str(G / 'src.mkv')]
+        fc.append(f"[{k}:v:0]fps=30,crop={cw}:{ch}:{x}:{cy},scale=1080:1920:flags=lanczos,setpts=PTS-STARTPTS{ef},setsar=1[v{k}]")
+    fc.append(''.join(f'[v{k}]' for k in range(len(segs))) + f'concat=n={len(segs)}:v=1:a=0[vo]')
+    (OUT / 'fc.txt').write_text(';'.join(fc))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex_script', str(OUT / 'fc.txt'), '-map', '[vo]', '-an',
+                    '-c:v', 'libx264', '-crf', '15', '-preset', 'fast', '-pix_fmt', 'yuv420p', str(OUT / 'base.mp4')], check=True)
+    json.dump({'dur': DUR, 'pecas': pecas}, open(OUT / 'pecas.json', 'w'), ensure_ascii=False)
+    print('ok'); sys.exit(0)
+if CFG.get('fixo'):   # quadro parado: corta cada trecho direto da fonte (rápido, sem gerar os verticais da janela inteira)
+    segs = [(a, b, pc) for pc in pecas for a, b in pc['subs']]; ins, fc = [], []
+    for k, (a, b, pc) in enumerate(segs):
+        cw, ch, cy = QUADROS['vert_f.mp4' if pc['quadro'] == 'fechado' else 'vert_a.mp4']; ch = min(ch, SH); cy = min(cy, SH - ch)
+        x = int(min(max(float(np.median(xs[int(a * 4):max(int(a * 4) + 1, int(b * 4) + 1)])) * SW - cw / 2, 0), SW - cw))
+        ef = {'pb': ',hue=s=0', 'sepia': ',colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131'}.get(pc['pb'], '')
+        ins += ['-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', str(G / 'src.mkv')]
+        fc.append(f"[{k}:v:0]fps=30,crop={cw}:{ch}:{x}:{cy},scale=1080:1920:flags=lanczos,setpts=PTS-STARTPTS{ef},setsar=1[v{k}]")
+    fc.append(''.join(f'[v{k}]' for k in range(len(segs))) + f'concat=n={len(segs)}:v=1:a=0[vo]')
+    (OUT / 'fc.txt').write_text(';'.join(fc))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex_script', str(OUT / 'fc.txt'), '-map', '[vo]', '-an',
+                    '-c:v', 'libx264', '-crf', '15', '-preset', 'fast', '-pix_fmt', 'yuv420p', str(OUT / 'base.mp4')], check=True)
+    json.dump({'dur': DUR, 'pecas': pecas}, open(OUT / 'pecas.json', 'w'), ensure_ascii=False)
+    print('ok'); sys.exit(0)
 for nome, (cw, ch, cy) in QUADROS.items():
     if (G / nome).exists(): continue
     ch = min(ch, SH); cy = min(cy, SH - ch)
