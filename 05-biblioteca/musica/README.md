@@ -23,6 +23,7 @@
 | `mixkit 886` Tonight I Pray | animada, com órgão, ~160 bpm (clima pentecostal) | Mixkit, `assets.mixkit.co/music/886/886.mp3` | Pr. Wilton, "A graça te alcançou" (trecho pentecostal) | desde 0 s, 7 dB abaixo da voz |
 | `cinematica/oceans-worship-piano_tiktok.m4a` Oceans (Worship Piano) | piano instrumental calmo, de fé | TikTok "Worship Piano / Paradise Sound", enviado pelo Lukas em 30/11 (sem a vinheta, 58 s) | Pr. Alexandre, "Duas opções na vida" | 7 dB abaixo da voz, em loop |
 | `cinematica/oceans-com-voz_tiktok.m4a` Oceans (com voz) | versão cantada, calma, de fé | TikTok enviado pelo Lukas em 30/11 (sem a vinheta, 39 s, emendada em loop com crossfade, 76 s) | Pr. Alexandre, "Deus não vai falhar com você". O Lukas liberou música com voz para ele em 01/12 | 9 dB abaixo da voz (cantada pede mais distância) |
+| `cinematica/fundo-reel-pregacao.m4a` (60 s) e `fundo-reel-pregacao-loop.m4a` (2 min 54 s, emendada com crossfade) | instrumental de pregação, calmo e emotivo | Reel do Instagram (Pr. Brendo Igor) enviado pelo Lukas em 03/12. Tirei a voz do pregador em duas passadas: UVR Inst_HQ_3 e depois a sobra de voz (Voc_FT) subtraída. A voz que sobrou fica 30 dB abaixo da música (inaudível). A qualidade é limitada pelo áudio do Instagram (AAC de 59 kbps) | ainda não usada; o Lukas quer nos próximos cortes | normalizada em −17 LUFS |
 
 ## Usadas antes e perdidas no reinício da máquina (27/11)
 
