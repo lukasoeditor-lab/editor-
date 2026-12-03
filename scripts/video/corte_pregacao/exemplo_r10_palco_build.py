@@ -81,7 +81,7 @@ for n, p in enumerate(P):
     if CFG.get('resp'):   # respirações: entre duas palavras, o trecho bem mais baixo que a fala (>= 0,22 s) sai, com 50 ms de folga
         lim2 = np.percentile(rms, 95) * CFG.get('resp_lim', 0.2); cortes = []
         for k in range(i, j):
-            g0, g1 = max(idx[k][1] + 0.12, idx[k][2] - 0.6), idx[k + 1][1]
+            g0, g1 = idx[k][2] + 0.06, idx[k + 1][1] - 0.04
             if g1 - g0 < 0.18: continue
             q2 = rms[int(g0 * 100):int(g1 * 100)] < lim2; best = (0, 0); a_ = None
             for t, v_ in enumerate(list(q2) + [False]):
