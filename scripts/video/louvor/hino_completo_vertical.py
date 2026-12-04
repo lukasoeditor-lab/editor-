@@ -88,6 +88,60 @@ CAM = [(a, b, *rgba_np(legenda(l)), 0.0) for a, b, l in LETRA]
 CAM.append((1.2, 11.5, *rgba_np(logo(int(H * 0.45), 1.15)), 0.8))   # abertura grande, durante a introdução
 CAM.append((T1 - 4.5, T1, *rgba_np(logo(int(H * 0.45), 1.15)), 0.8))
 
+# --- marca d'água do estilo 9: avatar com anel de stories + selo de verificado + nome e @ ---
+F9 = '/tmp/work/p5/c1/proj/assets/fonts/'
+CAPA = '/root/.claude/uploads/ea616931-0ed2-5ce4-b80f-ab3b05618f05/ab95e963-image.jpg'
+def marca():
+    S = 3; img = Image.new('RGBA', (W * S, 200 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    fn = ImageFont.truetype(F9 + 'sansb9.ttf', 34 * S); fa = ImageFont.truetype(F9 + 'sans9.ttf', 23 * S)
+    nome, arroba = 'Sérgio Albuquerque & Jonathan', '@SERGIOALBUQUERQUEEJONATHAN'
+    av = 104 * S; tw = max(d.textlength(nome, font=fn), d.textlength(arroba, font=fa) + 23 * S * 0.04 * len(arroba))
+    x0 = int((W * S - (av + 16 * S + tw)) / 2); y0 = 40 * S
+    # anel: gradiente cônico do Instagram
+    yy, xx = np.mgrid[0:av, 0:av]; ang = (np.degrees(np.arctan2(yy - av / 2, xx - av / 2)) + 90 - 200) % 360 / 360
+    cores = np.array([(254, 218, 117), (250, 126, 30), (214, 41, 118), (150, 47, 191), (79, 91, 213), (254, 218, 117)], np.float32)
+    p = ang * 5; i0 = np.floor(p).astype(int); fr = (p - i0)[..., None]
+    anel = (cores[i0] * (1 - fr) + cores[np.minimum(i0 + 1, 5)] * fr).astype(np.uint8)
+    anel = Image.fromarray(anel).convert('RGBA'); m = Image.new('L', (av, av), 0); ImageDraw.Draw(m).ellipse([0, 0, av - 1, av - 1], fill=255); anel.putalpha(m)
+    img.alpha_composite(anel, (x0, y0))
+    b = 4 * S; ImageDraw.Draw(img).ellipse([x0 + b, y0 + b, x0 + av - b, y0 + av - b], fill=(17, 17, 17, 255))
+    foto = Image.open(CAPA).convert('RGB').crop((215, 260, 845, 890)); r = av - 2 * b - 6 * S
+    foto = foto.resize((r, r), Image.LANCZOS).convert('RGBA'); m = Image.new('L', (r, r), 0); ImageDraw.Draw(m).ellipse([0, 0, r - 1, r - 1], fill=255); foto.putalpha(m)
+    img.alpha_composite(foto, (x0 + b + 3 * S, y0 + b + 3 * S))
+    # selo azul de verificado (34 px, canto de cima à direita)
+    sz = 34 * S; sx, sy = x0 + av - sz + 4 * S, y0 - 2 * S; dd = ImageDraw.Draw(img)
+    pts = [(sx + sz / 2 + (sz / 2 if k % 2 == 0 else sz * 0.40) * np.cos(np.pi * k / 8), sy + sz / 2 + (sz / 2 if k % 2 == 0 else sz * 0.40) * np.sin(np.pi * k / 8)) for k in range(16)]
+    dd.polygon(pts, fill=(56, 151, 240, 255))
+    u = sz / 24; dd.line([(sx + 7.5 * u, sy + 12.3 * u), (sx + 10.5 * u, sy + 15.3 * u), (sx + 16.5 * u, sy + 9 * u)], fill='white', width=int(2.2 * u), joint='curve')
+    # textos
+    tx = x0 + av + 16 * S; dd.text((tx, y0 + 14 * S), nome, font=fn, fill='white')
+    x = tx
+    for c in arroba: dd.text((x, y0 + 60 * S), c, font=fa, fill=(255, 255, 255, 235)); x += d.textlength(c, font=fa) + 23 * S * 0.04
+    img = img.resize((W, 200), Image.LANCZOS)
+    full = Image.new('RGBA', (W, H), (0, 0, 0, 0)); full.alpha_composite(img, (0, int(H * 0.765) - 40))
+    return sombra(full, 8, 150)
+mk = marca(); mk.save('marca.png')
+CAM.append((T0, T1, *rgba_np(mk), 0.0))
+
+# --- imagens de apoio (b-roll) do louvor, com fusão de 0,6 s; ficam por baixo da letra e da marca ---
+BROLL = [(28.3, 33.5, 30311, 1.0), (36.0, 40.5, 20692, 2.0), (43.5, 47.5, 48509, 1.0), (69.2, 72.3, 47474, 0.5),
+         (74.0, 78.0, 52304, 1.0), (99.5, 103.8, 18058, 1.0), (149.0, 152.3, 21575, 1.0), (155.0, 158.3, 45676, 2.0),
+         (176.0, 179.0, 19618, 1.0), (181.0, 184.5, 6925, 4.0), (202.3, 205.6, 20692, 12.0), (206.5, 210.0, 52304, 6.0)]
+FUS = 0.6
+class Apoio:
+    def __init__(s, a, b, v, off):
+        s.a, s.b = a, b
+        s.p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{off}', '-i', f'br/{v}.mp4', '-t', f'{b - a + 0.5}',
+                                '-vf', f'fps={FPS},scale=-2:{H}:flags=lanczos,crop={W}:{H}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    def quadro(s, t):
+        buf = s.p.stdout.read(W * H * 3)
+        if len(buf) < W * H * 3: return None
+        f = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+        z = 1.0 + 0.05 * (t - s.a) / (s.b - s.a); cw, ch = W / z, H / z
+        M = np.float32([[z, 0, -(W - cw) / 2 * z], [0, z, -(H - ch) / 2 * z]])
+        return cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR).astype(np.float32)
+ativos = {}
+
 # --- rastreio do rosto principal em cada cena ---
 if not __import__('os').path.exists('trilha.json'):
     det = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
@@ -144,6 +198,14 @@ while True:
     cx = min(max(CAMS[i](t) * SW, cw / 2), SW - cw / 2); cy = SH / 2
     M = np.float32([[W / cw, 0, -(cx - cw / 2) * W / cw], [0, H / ch, -(cy - ch / 2) * H / ch]])
     out = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    for j, (a2, b2, v2, o2) in enumerate(BROLL):
+        if a2 <= t < b2:
+            if j not in ativos: ativos[j] = Apoio(a2, b2, v2, o2)
+            q = ativos[j].quadro(t)
+            if q is not None:
+                k = min(1.0, (t - a2) / FUS, (b2 - t) / FUS); out = out * (1 - k) + q * k
+        elif j in ativos and t >= b2:
+            ativos[j].p.kill(); del ativos[j]
     for c0, c1, rgb, al, fd in CAM:
         if c0 <= t < c1:
             k = 1.0 if fd == 0 else min(1.0, (t - c0) / fd, (c1 - t) / fd)
