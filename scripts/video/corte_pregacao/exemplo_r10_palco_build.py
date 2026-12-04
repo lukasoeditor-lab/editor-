@@ -125,6 +125,21 @@ def suave(x, sig):
     x = np.array(x, float); k_ = np.arange(-3 * sig, 3 * sig + 1); g = np.exp(-k_ ** 2 / (2 * sig ** 2)); g /= g.sum()
     return np.convolve(np.pad(x, (len(k_) // 2, len(k_) // 2), mode='edge'), g, 'valid')
 xsm = suave(xs, 6)
+def pele(img):   # rosto de verdade tem pele (tom alaranjado); letra do telão não
+    import cv2
+    h = cv2.cvtColor(img, cv2.COLOR_BGR2HSV); m = ((h[..., 0] < 25) | (h[..., 0] > 165)) & (h[..., 1] > 45) & (h[..., 2] > 60)
+    return m.mean() > 0.3
+def rosto(a, b, xm):
+    import cv2
+    det = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'); cap = cv2.VideoCapture(str(G / 'src.mkv')); r = []
+    for t in np.linspace(a + 0.2, max(a + 0.25, b - 0.2), 4):
+        cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000); ok, f = cap.read()
+        if not ok: continue
+        g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+        fs = [q for q in det.detectMultiScale(g, 1.1, 5, minSize=(18, 18), maxSize=(220, 220)) if abs((q[0] + q[2] / 2) / SW - xm) < 0.1 and q[1] > SH * 0.1 and pele(f[q[1]:q[1] + q[3], q[0]:q[0] + q[2]])]
+        if fs: q = min(fs, key=lambda q: q[1]); r.append((q[3], q[1] + q[3] / 2, q[0] + q[2] / 2))
+    if not r: return None, None, None
+    return [float(np.median([v[i] for v in r])) for i in range(3)]
 if CFG.get('fixo'):   # quadro parado em cada trecho (mediana da posição): a tela não treme quando a câmera troca ou o rastreio pula
     for pc in pecas:
         for a, b in pc['subs']:
@@ -140,9 +155,20 @@ ca = min(SW, int(SH * 9 / 16)) // 2 * 2; cf = int(ca * 0.75) // 2 * 2
 QUADROS = {'vert_a.mp4': (ca, int(ca * 16 / 9) // 2 * 2, 0), 'vert_f.mp4': (cf, int(cf * 16 / 9) // 2 * 2, int(SH * 0.07))}
 if CFG.get('fixo'):   # quadro parado: corta cada trecho direto da fonte (rápido, sem gerar os verticais da janela inteira)
     segs = [(a, b, pc) for pc in pecas for a, b in pc['subs']]; ins, fc = [], []
+    if CFG.get('perto'):   # rosto de cada trecho; onde não achar, usa o do trecho mais próximo que achou
+        ROS = [rosto(a, b, float(np.median(xs[int(a * 4):max(int(a * 4) + 1, int(b * 4) + 1)]))) for a, b, pc in segs]
+        ach = [i for i, r in enumerate(ROS) if r[0]]
+        if ach: ROS = [r if r[0] else ROS[min(ach, key=lambda j: abs(j - i))] for i, r in enumerate(ROS)]
+        print('rosto achado em', len(ach), 'de', len(ROS), 'trechos')
     for k, (a, b, pc) in enumerate(segs):
         cw, ch, cy = QUADROS['vert_f.mp4' if pc['quadro'] == 'fechado' else 'vert_a.mp4']; ch = min(ch, SH); cy = min(cy, SH - ch)
-        x = int(min(max(float(np.median(xs[int(a * 4):max(int(a * 4) + 1, int(b * 4) + 1)])) * SW - cw / 2, 0), SW - cw))
+        xm = float(np.median(xs[int(a * 4):max(int(a * 4) + 1, int(b * 4) + 1)]))
+        x = int(min(max(xm * SW - cw / 2, 0), SW - cw))
+        if CFG.get('perto'):   # enquadramento perto (como o do Pr. Wilton): rosto no terço de cima, peito e microfone embaixo
+            fh, fy, fx = ROS[k]
+            if fh: ch = int(min(max(fh * CFG['perto'], 360), SH)); cy = int(fy - 0.30 * ch); xc = fx
+            else: ch = int(SH * 0.6); cy = int(SH * 0.25); xc = xm * SW
+            ch = ch // 2 * 2; cw = int(ch * 9 / 16) // 2 * 2; cy = int(min(max(cy, 0), SH - ch)); x = int(min(max(xc - cw / 2, 0), SW - cw))
         ef = {'pb': ',hue=s=0', 'sepia': ',colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131'}.get(pc['pb'], '')
         ins += ['-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', str(G / 'src.mkv')]
         fc.append(f"[{k}:v:0]fps=30,crop={cw}:{ch}:{x}:{cy},scale=1080:1920:flags=lanczos,setpts=PTS-STARTPTS{ef},setsar=1[v{k}]")
