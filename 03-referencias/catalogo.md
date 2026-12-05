@@ -20,3 +20,4 @@
 | 2026-11-27 | motion | (upload do Lukas) | corte de pregação estilo 9 + imagens de apoio (pessoas chorando), cartão digitado, clarão de luz, sépia, chamada "comente eu creio" | R10: análise em camadas em analises/2026-11-27-r10-choro-uma-noite-camadas.md |  |
 | 2026-12-04 | motion, som | (upload do Lukas, Instagram) | 6 efeitos: título com rastro rosa, moldura-portal, máscara piscando, grade de flashes, pop-out, whip; pessoa recortada na frente do texto; kit de som equivalente | Análise em analises/2026-12-04-5-efeitos-virais.md |  |
 | 2026-12-04 | motion | (upload do Lukas, Instagram) | louvor em estúdio, multicâmera, letra frase a frase pequena e centralizada, push-in lento, fade do/para o preto, grade teal-laranja | Modelo para vídeo de louvor: analises/2026-12-04-louvor-estudio-fogo.md |  |
+- 2026-12-05 · [Culto LALC (Chile): pregação em espanhol](analises/2026-12-05-culto-lalc-chile.md)

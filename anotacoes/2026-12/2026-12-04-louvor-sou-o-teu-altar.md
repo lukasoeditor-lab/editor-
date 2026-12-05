@@ -13,3 +13,9 @@
 - **Pedido:** escolher o melhor corte e fazer um antes e depois com a identidade da Pregue e o CTA "Faça o seu corte por apenas R$40", com o dedo apontando para o link.
 - **Feito:** `scripts/video/promo/antes_depois_lado_a_lado.py`. Saída: `outputs/Pregue - Antes e depois - Pastor Alexandre corte 2.mp4` (60 s, −14 LUFS). ANTES = `prep/base.mp4` do corte, só cortado e sem respiração, sem legenda, sem efeito e sem trilha. DEPOIS = o corte pronto. Os dois ficam lado a lado, no mesmo tempo, com o som do DEPOIS.
 - **Atenção:** o b-roll da mulher de óculos no corte 2 (~9 s) tem brinco pequeno. Trocar se o Lukas quiser seguir a regra à risca.
+
+## 2026-12-05: corte legendado do culto LALC (espanhol → português)
+
+- **Pedido:** cortar perto de 1h10 do culto LALC, com legenda em português, fundo bonito, som original e cenas do culto (reações) e imagens de apoio, no padrão premium.
+- **Feito:** `scripts/video/corte_pregacao/corte_legendado_janela.py`. Como a fonte é 640×360, o vídeo entra numa janela 16:9 sobre um fundo desfocado do próprio quadro, com título em cima e legenda traduzida embaixo. Saída: `outputs/Corte LALC - Deus teve a ultima palavra (legendado).mp4` (43 s). Análise em `03-referencias/analises/2026-12-05-culto-lalc-chile.md`.
+- **Dúvida:** o whisper ouviu "la calidad"; traduzi como "a queda" (la caída). Confirmar com o Lukas.
