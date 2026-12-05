@@ -7,3 +7,9 @@
 - **Decisões:** imagens de apoio só em trechos de 3 a 5 s em que a letra combina (ex.: "sopra o teu vento" → nuvens; "Espírito" → pomba; "podes me queimar" → fogo). Som: só a faixa original, −14 LUFS.
 - **Verificação:** quadros conferidos por folha de contato; áudio medido.
 - **Próximo:** cortes 3 e 4 do Pr. Alexandre: renderizar de novo com o enquadramento perto corrigido, quando o Lukas liberar.
+
+## 2026-12-05: promo antes e depois (corte 2 do Pr. Alexandre)
+
+- **Pedido:** escolher o melhor corte e fazer um antes e depois com a identidade da Pregue e o CTA "Faça o seu corte por apenas R$40", com o dedo apontando para o link.
+- **Feito:** `scripts/video/promo/antes_depois_lado_a_lado.py`. Saída: `outputs/Pregue - Antes e depois - Pastor Alexandre corte 2.mp4` (60 s, −14 LUFS). ANTES = `prep/base.mp4` do corte, só cortado e sem respiração, sem legenda, sem efeito e sem trilha. DEPOIS = o corte pronto. Os dois ficam lado a lado, no mesmo tempo, com o som do DEPOIS.
+- **Atenção:** o b-roll da mulher de óculos no corte 2 (~9 s) tem brinco pequeno. Trocar se o Lukas quiser seguir a regra à risca.
