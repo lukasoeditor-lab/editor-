@@ -7,7 +7,7 @@ import sys, argparse, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ap = argparse.ArgumentParser()
-ap.add_argument('recorte'); ap.add_argument('l1'); ap.add_argument('l2'); ap.add_argument('nome'); ap.add_argument('saida')
+ap.add_argument('recorte', help='recorte do pregador, ou - para capa só com fundo e título'); ap.add_argument('l1'); ap.add_argument('l2'); ap.add_argument('nome'); ap.add_argument('saida')
 ap.add_argument('--fundo'); ap.add_argument('--escala', type=float, default=0.95); ap.add_argument('--topo', type=int, default=170); ap.add_argument('--titulo_y', type=int, default=1140)
 a = ap.parse_args()
 F = '/home/user/editor-/05-biblioteca/fontes/'
@@ -20,6 +20,7 @@ def arch(sz, wght=900, wdth=62):
     f.set_variation_by_axes([wdth if 'idth' in n else wght for n in nomes]); return f
 
 # fundo: marinho com textura do próprio quadro (desfocada e tingida) e brilho laranja atrás da cabeça
+if a.recorte == '-': a.fundo = None
 y = np.linspace(0, 1, H)[:, None, None]
 bg = (MAR2 * (1 - y) + MAR1 * y) * np.ones((H, L, 3))
 if a.fundo:
@@ -27,26 +28,30 @@ if a.fundo:
     bg *= 0.75 + 0.5 * (np.asarray(q, np.float32)[..., None] / 255)
 gy, gx = np.mgrid[0:H, 0:L]
 glow = np.exp(-(((gx - L / 2) / 420) ** 2 + ((gy - 520) / 300) ** 2))[..., None]
-bg = bg * (1 - 0.85 * glow) + np.array([255, 140, 40]) * 0.85 * glow
+if a.recorte != '-': bg = bg * (1 - 0.85 * glow) + np.array([255, 140, 40]) * 0.85 * glow
+else:   # só fundo: azul-escuro com luz suave atrás do título e cantos mais escuros
+    luz = np.exp(-(((gx - L / 2) / 520) ** 2 + ((gy - (a.titulo_y + 120)) / 420) ** 2))[..., None]
+    bg = bg * (0.8 + 0.45 * luz) * (1 - 0.35 * (((gx - L / 2) / L) ** 2 + ((gy - H / 2) / H) ** 2)[..., None] * 2)
 img = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).convert('RGBA')
 
-# pregador: tira o rosa do telão (despill de magenta) e encaixa em cima
-p = Image.open(a.recorte).convert('RGBA'); arr = np.asarray(p).astype(np.float32)
-m = np.clip(np.minimum(arr[..., 0], arr[..., 2]) - arr[..., 1], 0, None)
-arr[..., 0] -= 0.85 * m; arr[..., 2] -= 0.85 * m
-p = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
-hsv = np.asarray(p.convert('RGB').convert('HSV')).astype(np.float32); hue = hsv[..., 0] * 360 / 255
-alvo = ((hue >= 290) | (hue <= 6)) & (hsv[..., 1] > 70) & (hsv[..., 2] < 120)          # cabelo e bordas tingidos de rosa pelo telão
-hsv[..., 1] = np.where(alvo, hsv[..., 1] * 0.2, hsv[..., 1]); hsv[..., 2] = np.where(alvo, hsv[..., 2] * 0.7, hsv[..., 2])
-rgb = np.asarray(Image.fromarray(hsv.astype(np.uint8), 'HSV').convert('RGB')).astype(np.float32) * np.array([0.98, 1.05, 0.95])   # tira o tom rosado geral
-rgb = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).filter(ImageFilter.UnsharpMask(3, 60, 2))
-rgb.putalpha(p.split()[3]); p = rgb
-w = int(p.width * a.escala * L / p.width * 1.15); p = p.resize((w, w), Image.LANCZOS)
-sh = Image.new('RGBA', p.size, (0, 0, 0, 0)); sh.putalpha(p.split()[3].filter(ImageFilter.GaussianBlur(25)).point(lambda v: v * 0.55))
-img.alpha_composite(sh, ((L - w) // 2, a.topo + 18)); img.alpha_composite(p, ((L - w) // 2, a.topo))
+if a.recorte != '-':
+    # pregador: tira o rosa do telão (despill de magenta) e encaixa em cima
+    p = Image.open(a.recorte).convert('RGBA'); arr = np.asarray(p).astype(np.float32)
+    m = np.clip(np.minimum(arr[..., 0], arr[..., 2]) - arr[..., 1], 0, None)
+    arr[..., 0] -= 0.85 * m; arr[..., 2] -= 0.85 * m
+    p = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    hsv = np.asarray(p.convert('RGB').convert('HSV')).astype(np.float32); hue = hsv[..., 0] * 360 / 255
+    alvo = ((hue >= 290) | (hue <= 6)) & (hsv[..., 1] > 70) & (hsv[..., 2] < 120)          # cabelo e bordas tingidos de rosa pelo telão
+    hsv[..., 1] = np.where(alvo, hsv[..., 1] * 0.2, hsv[..., 1]); hsv[..., 2] = np.where(alvo, hsv[..., 2] * 0.7, hsv[..., 2])
+    rgb = np.asarray(Image.fromarray(hsv.astype(np.uint8), 'HSV').convert('RGB')).astype(np.float32) * np.array([0.98, 1.05, 0.95])   # tira o tom rosado geral
+    rgb = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).filter(ImageFilter.UnsharpMask(3, 60, 2))
+    rgb.putalpha(p.split()[3]); p = rgb
+    w = int(p.width * a.escala * L / p.width * 1.15); p = p.resize((w, w), Image.LANCZOS)
+    sh = Image.new('RGBA', p.size, (0, 0, 0, 0)); sh.putalpha(p.split()[3].filter(ImageFilter.GaussianBlur(25)).point(lambda v: v * 0.55))
+    img.alpha_composite(sh, ((L - w) // 2, a.topo + 18)); img.alpha_composite(p, ((L - w) // 2, a.topo))
 
 # degradê marinho por cima da parte de baixo
-g = np.clip((np.arange(H) - (a.titulo_y - 260)) / 520, 0, 1) ** 1.3
+g = (np.clip((np.arange(H) - (a.titulo_y - 260)) / 520, 0, 1) ** 1.3) * (a.recorte != '-')
 deg = np.zeros((H, L, 4), np.uint8); deg[..., :3] = MAR1; deg[..., 3] = (g * 255).astype(np.uint8)[:, None]
 img.alpha_composite(Image.fromarray(deg))
 
