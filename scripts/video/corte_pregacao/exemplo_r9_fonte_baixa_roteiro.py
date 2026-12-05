@@ -18,8 +18,8 @@ P = [  # páginas: linhas de (palavra em português, início da palavra correspo
 ]
 pags = [{'linhas': [[[w[0], round(w[1] - A0, 3)] + (['s'] if len(w) > 2 else []) for w in l] for l in pg]} for pg in P]
 r = {'dur': 43.2, 'base': 'prep/base.mp4', 'voz': 'prep/voz.wav',
-     'musica': '/tmp/work/mus2/purificame_loop.wav', 'musica_nome': 'Purifícame (com voz)', 'musica_abaixo_db': 12,
+     'musica': '/tmp/work/mus2/purificame_loop.wav', 'musica_nome': 'Purifícame (com voz)', 'musica_abaixo_db': 10,
      'handle': {'nome': 'PR. WILTON SANTOS', 'arroba': '@prwiltonsantos', 'foto': '/tmp/work/w2/foto.jpg', 'verificado': True},
-     'abre': 0.8, 'fecha': 1.2, 'clarao': [16.3, 35.5], 'paginas': pags}
+     'abre': 0.8, 'fecha': 1.2, 'paginas': pags}
 json.dump(r, open('/tmp/work/es9/roteiro.json', 'w'), ensure_ascii=False, indent=1)
 print(len(pags), 'páginas')
