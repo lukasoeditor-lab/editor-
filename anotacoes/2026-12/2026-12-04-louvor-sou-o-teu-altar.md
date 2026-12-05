@@ -19,3 +19,10 @@
 - **Pedido:** cortar perto de 1h10 do culto LALC, com legenda em português, fundo bonito, som original e cenas do culto (reações) e imagens de apoio, no padrão premium.
 - **Feito:** `scripts/video/corte_pregacao/corte_legendado_janela.py`. Como a fonte é 640×360, o vídeo entra numa janela 16:9 sobre um fundo desfocado do próprio quadro, com título em cima e legenda traduzida embaixo. Saída: `outputs/Corte LALC - Deus teve a ultima palavra (legendado).mp4` (43 s). Análise em `03-referencias/analises/2026-12-05-culto-lalc-chile.md`.
 - **Dúvida:** o whisper ouviu "la calidad"; traduzi como "a queda" (la caída). Confirmar com o Lukas.
+
+## 2026-12-05: o mesmo corte no estilo 9 Premium (Pr. Wilton)
+
+- **Pedido:** refazer o corte do culto LALC no estilo 9 Premium. O pregador é o Pr. Wilton. Fundo: "Purifícame" com voz.
+- **Feito:** a base vertical foi ampliada com Real-ESRGAN (`exemplo_r9_fonte_baixa_base.py`, 55% IA + 45% lanczos, recorte que segue o terno claro). O roteiro traduzido é `exemplo_r9_fonte_baixa_roteiro.py`, com 14 páginas palavra a palavra, cada uma acendendo no tempo da palavra em espanhol, e o `gerar_r9.py` monta o resto. Assinatura do Pr. Wilton verificada. Saída: `outputs/Corte Pastor Wilton - Deus teve a ultima palavra (legendado).mp4` (43 s).
+- **Ajustes:** tirei os clarões (tampavam o sepulcro e "A cruz") e reenquadrei a cruz (recorte x 142 de 1280). Som no padrão do Wilton: voz com compressor 3,5:1 em −11,5 LUFS, Purifícame com voz em −21,5 LUFS. Total: −11,4 LUFS, pico −2,6 dBFS.
+- **Verificação:** quadros conferidos e transcrição do final batendo com a fala.
