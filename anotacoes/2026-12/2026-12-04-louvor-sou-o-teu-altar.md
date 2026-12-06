@@ -26,3 +26,15 @@
 - **Feito:** a base vertical foi ampliada com Real-ESRGAN (`exemplo_r9_fonte_baixa_base.py`, 55% IA + 45% lanczos, recorte que segue o terno claro). O roteiro traduzido é `exemplo_r9_fonte_baixa_roteiro.py`, com 14 páginas palavra a palavra, cada uma acendendo no tempo da palavra em espanhol, e o `gerar_r9.py` monta o resto. Assinatura do Pr. Wilton verificada. Saída: `outputs/Corte Pastor Wilton - Deus teve a ultima palavra (legendado).mp4` (43 s).
 - **Ajustes:** tirei os clarões (tampavam o sepulcro e "A cruz") e reenquadrei a cruz (recorte x 142 de 1280). Som no padrão do Wilton: voz com compressor 3,5:1 em −11,5 LUFS, Purifícame com voz em −21,5 LUFS. Total: −11,4 LUFS, pico −2,6 dBFS.
 - **Verificação:** quadros conferidos e transcrição do final batendo com a fala.
+
+## 2026-12-06 · Catálogo e kit das 4 versões para outro agente
+
+- **Catálogo da Pregue** (`scripts/capa/catalogo_pregue.py`): cores da marca (azul-escuro, preto e branco) e botão "RESPONDA COM A SUA OPÇÃO" para o WhatsApp.
+- **As 4 versões que o Lukas vende:**
+  - **Normal** (R$40): legenda estilo 9, sem música, sem marca d'água e sem imagens;
+  - **Premium sem apoio** (R$75): + marca d'água verificada, música e mergulhos no preto;
+  - **Premium** (R$75): + imagens de apoio top;
+  - **Premium Premium**: estilo 8, com legendas dinâmicas, combinação de fontes, efeitos de vídeo e efeitos sonoros.
+- **Kit para outro Claude:** `outputs/kit-pregue-4-versoes/` (PROMPT-MESTRE.md, scripts, fontes, sfx, docs e os roteiros das referências) e `outputs/referencias-4-versoes/` (o mesmo trecho do Wilton, "Não sonhe com a mente na sua limitação", nas 4 versões). Quem monta os roteiros: `scripts/video/corte_pregacao/exemplo_4_versoes_roteiros.py`.
+- **B-roll:** a 34209 é oração muçulmana (Alcorão). Não usar em conteúdo cristão.
+- **Estilo 8:** o `gerar_r8.py` saiu em −18,5 LUFS. Subi +6,3 dB com limitador para chegar em −12,3.
