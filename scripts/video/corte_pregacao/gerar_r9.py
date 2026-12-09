@@ -225,7 +225,7 @@ def main(rot, saida):
       #root {{ position:relative; width:100%; height:100%; overflow:hidden; background:#000; }}
       #base {{ position:absolute; left:0; top:0; width:{L}px; height:{A}px; object-fit:cover; }}
       #grad {{ position:absolute; inset:0; z-index:5; pointer-events:none;
-              background:linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 52%, rgba(0,0,0,.45) 72%, rgba(0,0,0,.86) 100%); }}
+              background:{r.get("grad", "linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 52%, rgba(0,0,0,.45) 72%, rgba(0,0,0,.86) 100%)")}; }}
       .pag {{ position:absolute; left:0; right:0; z-index:20; text-align:center; pointer-events:none; transform:translateY(-50%); }}
       .blk {{ display:inline-block; text-align:{"center" if CENTRO else "left"}; }}
       .ln {{ white-space:nowrap; line-height:0.98; }}
