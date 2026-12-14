@@ -31,9 +31,9 @@ O Lukas mandou em 14/12 a pasta que é a fonte fixa das músicas de fundo: **htt
 
 | Arquivo | ID no Drive | Duração | Clima | Usada em |
 |---|---|---|---|---|
-| `piano-viral-nivelado.mp3` | `1tZF0UPbm82L1mE9yLErefzxbcV_q2_6e` | 89 s | piano viral, volume já nivelado | Ministro Railson Oliveira, "O que você faz em silêncio" (14/12), em loop, 10 dB abaixo da voz |
+| `piano-viral-nivelado.mp3` | `1tZF0UPbm82L1mE9yLErefzxbcV_q2_6e` | 89 s | piano viral, volume já nivelado | 1ª versão do Ministro Railson (14/12); o Lukas pediu para trocar |
 | `piano-viral-shaalo.mp3` | `1moM-aRsyrytr9DPd8VPjqkdYjeY7sDgj` | 62 s | piano viral (original do nivelado) | reserva |
-| `rescue-piano-cover-tonklavierstudio.mp3` | `1dqxkj8sFBglRDXUs_y25c19BURCtzRnJ` | 4 min 58 s | piano cover de "Rescue", calmo | reserva |
+| `rescue-piano-cover-tonklavierstudio.mp3` | `1dqxkj8sFBglRDXUs_y25c19BURCtzRnJ` | 4 min 58 s | piano cover de "Rescue", calmo | Ministro Railson Oliveira, "O que você faz em silêncio" v2 (14/12), desde 0 s, 10 dB abaixo da voz |
 | `you-say-slowed-reverb-lauren-daigle.mp3` | `1RIAR7O6cGlnjwXDb2yCs5GbjgHuy1cQz` | 5 min 35 s | "You Say" lenta com reverb, cantada | reserva |
 | `stellar-slowed-diedlonely-enouement.mp3` | `1Yakq-YVP7tywxYWdGmP7aspuC02MGPrj` | 3 min 3 s | instrumental lento, atmosférico | reserva |
 

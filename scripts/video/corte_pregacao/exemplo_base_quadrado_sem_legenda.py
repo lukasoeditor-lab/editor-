@@ -31,7 +31,7 @@ for (x, y) in segs:
 json.dump(ws, open(R + 'c/ws.json', 'w'), ensure_ascii=False)
 print(len(segs), 'trechos', round(acc, 2), 's', len(ws), 'palavras')
 # voz
-v, sr = sf.read(R + 'sep/audio_(Vocals)_UVR-MDX-NET-Voc_FT.wav', dtype='float32')
+v, sr = sf.read(R + 'dere/audio_(Vocals)_UVR-MDX-NET-Voc_FT_(No Reverb)_UVR-DeEcho-DeReverb.wav', dtype='float32')
 v = v.mean(1) if v.ndim > 1 else v
 parts = []
 f = int(0.012 * sr)
@@ -42,9 +42,9 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R + 'c/voz_raw.wav', '-af',
 # vídeo: quadrado do meio (sem a legenda queimada) sobre fundo desfocado
 fc = []; cat = ''
 for n, (x, y) in enumerate(segs):
-    fc.append(f'[0:v]trim={x:.3f}:{y:.3f},setpts=PTS-STARTPTS,fps=30,crop=480:480:0:95,split[q{n}][b{n}];'
-              f'[b{n}]scale=1920:1920,crop=1080:1920,boxblur=30:3,eq=brightness=-0.18[bb{n}];'
-              f'[q{n}]scale=1080:1080:flags=lanczos,unsharp=5:5:0.6[s{n}];[bb{n}][s{n}]overlay=0:250[v{n}]')
+    fc.append(f'[0:v]trim={x:.3f}:{y:.3f},setpts=PTS-STARTPTS,fps=30,crop=480:480:0:95[q{n}];'
+              f'color=black:s=1080x1920:r=30:d={y - x:.3f}[bb{n}];'
+              f'[q{n}]scale=1080:1080:flags=lanczos,unsharp=5:5:0.6[s{n}];[bb{n}][s{n}]overlay=0:250:shortest=1[v{n}]')
     cat += f'[v{n}]'
 fc.append(f'{cat}concat=n={len(segs)}:v=1:a=0[out]')
 open(R + 'c/fc.txt', 'w').write(';'.join(fc))

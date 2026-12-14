@@ -16,3 +16,10 @@
 - Imagem com o assunto fora do centro (cruz à esquerda) precisa de recorte com x ajustado no quadro vertical.
 - Plano aberto de palco: o rastreador pega gente pequena no fundo; classificar plano aberto/fechado e usar recorte fixo.
 - O cliente pediu: em corte pentecostal, usar o fundo musical do Pr. Yossef Akiva.
+
+## 14/12: Ministro Railson Oliveira, "O que você faz em silêncio"
+- Vídeo de WhatsApp (480×848) com legenda queimada: recorte em quadrado no meio (crop 480×480 em y 95), ampliado para 1080 e colocado sobre **fundo preto** (pedido do Lukas; não usar fundo desfocado).
+- Marca d'água em PNG pronta (`handle_img` no gerar_r9), logo abaixo da legenda.
+- O áudio original tinha eco da caixa de som no fim (de 1:50 em diante). O modelo `UVR-DeEcho-DeReverb.pth` (audio-separator) sobre a voz já separada tirou o eco. Usar sempre que o cliente falar em "voz duplicada" ou "eco".
+- Final em CTA igual à referência do cliente: foto desfocada, "SE ESSA PALAVRA TE TOCOU" (dourado, espaçado), "DEIXE UM" (branco), "AMÉM" (verde-água #6fd6cc), traço dourado e cápsula com avatar e @. Tem 7,5 s e entra por fusão de 0,4 s (exemplo_cta_deixe_um_amem.html, exemplo_final_cta_amem.sh).
+- Música: piano "Rescue", da pasta fixa do Drive.

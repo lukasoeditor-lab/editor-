@@ -67,7 +67,7 @@ for ln in SPEC.splitlines():
 # imagens de apoio: (id mixkit, palavra inicial, palavra final, posição x do recorte)
 BR = [(12951, 6, 11, 0.5), (21585, 25, 29, 0.5), (19618, 80, 91, 0.5), (9624, 97, 103, 0.5), (48394, 138, 141, 0.5),
       (26532, 147, 152, 0.5), (18058, 218, 223, 0.32), (32867, 228, None, 0.5)]
-info = json.load(open(c + 'info.json')); DUR = round(info['dur'] + 1.8, 2)
+info = json.load(open(c + 'info.json')); DUR = round(info['dur'] + 0.7, 2)
 brs = []
 for i, (vid, a, b, cx) in enumerate(BR):
     t0 = max(0.0, W[a][1] - 0.25); t1 = DUR if b is None else W[b][2] + 0.35
@@ -78,7 +78,7 @@ for i, (vid, a, b, cx) in enumerate(BR):
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', c + 'base.mp4', '-vf', 'tpad=stop_mode=clone:stop_duration=3', '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', c + 'base_pad.mp4'], check=True)
 r = {'dur': DUR, 'base': c + 'base_pad.mp4', 'voz': c + 'voz.wav', 'musica': None, 'tam_fixo': 76, 'y': 0.56,
      'handle_img': R + 'marca.png', 'handle_w': 640, 'handle_y': 0.635,
-     'abre': 0.6, 'fecha': 1.4, 'escuro': [], 'clarao': [], 'cartoes': [], 'broll': brs, 'paginas': pags,
+     'abre': 0.6, 'fecha': 0, 'escuro': [], 'clarao': [], 'cartoes': [], 'broll': brs, 'paginas': pags,
      'grad': 'linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 40%, rgba(0,0,0,.45) 52%, rgba(0,0,0,.55) 66%, rgba(0,0,0,.5) 78%, rgba(0,0,0,.85) 100%)'}
 json.dump(r, open(c + 'roteiro.json', 'w'), ensure_ascii=False)
 print('dur', DUR, 'páginas', len(pags), 'b-roll', [(b['t0'], b['t1']) for b in brs])
