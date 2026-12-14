@@ -27,15 +27,23 @@
 
 ## Pasta oficial de músicas de fundo no Drive (usar sempre)
 
-O Lukas mandou em 14/12 a pasta que é a fonte fixa das músicas de fundo: **https://drive.google.com/drive/folders/1WWMd3wR5KWy8FP2O0POdC6yHwO0DADKK**. Antes de escolher música, liste essa pasta (Drive: `'1WWMd3wR5KWy8FP2O0POdC6yHwO0DADKK' in parents`) e baixe para `05-biblioteca/musica/drive-fundo/` com `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`. Os arquivos de áudio não vão para o git, mas a pasta do Drive continua lá.
+A pasta tem mais de uma página de arquivos: use o nextPageToken da busca para listar tudo. O Lukas mandou em 14/12 a pasta que é a fonte fixa das músicas de fundo: **https://drive.google.com/drive/folders/1WWMd3wR5KWy8FP2O0POdC6yHwO0DADKK**. Antes de escolher música, liste essa pasta (Drive: `'1WWMd3wR5KWy8FP2O0POdC6yHwO0DADKK' in parents`) e baixe para `05-biblioteca/musica/drive-fundo/` com `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`. Os arquivos de áudio não vão para o git, mas a pasta do Drive continua lá.
 
 | Arquivo | ID no Drive | Duração | Clima | Usada em |
 |---|---|---|---|---|
 | `piano-viral-nivelado.mp3` | `1tZF0UPbm82L1mE9yLErefzxbcV_q2_6e` | 89 s | piano viral, volume já nivelado | 1ª versão do Ministro Railson (14/12); o Lukas pediu para trocar |
 | `piano-viral-shaalo.mp3` | `1moM-aRsyrytr9DPd8VPjqkdYjeY7sDgj` | 62 s | piano viral (original do nivelado) | reserva |
 | `rescue-piano-cover-tonklavierstudio.mp3` | `1dqxkj8sFBglRDXUs_y25c19BURCtzRnJ` | 4 min 58 s | piano cover de "Rescue", calmo | Ministro Railson Oliveira, "O que você faz em silêncio" v2 (14/12), desde 0 s, 10 dB abaixo da voz |
-| `you-say-slowed-reverb-lauren-daigle.mp3` | `1RIAR7O6cGlnjwXDb2yCs5GbjgHuy1cQz` | 5 min 35 s | "You Say" lenta com reverb, cantada | reserva |
+| `you-say-slowed-reverb-lauren-daigle.mp3` | `1RIAR7O6cGlnjwXDb2yCs5GbjgHuy1cQz` | 5 min 35 s | "You Say" lenta com reverb, cantada | 1ª versão do Pr. Wilton "Diga ao fraco"; o pastor pediu fundo instrumental lento |
 | `stellar-slowed-diedlonely-enouement.mp3` | `1Yakq-YVP7tywxYWdGmP7aspuC02MGPrj` | 3 min 3 s | instrumental lento, atmosférico | reserva |
+| `one-more-light-slowed-shin-music.mp3` | `1loou5zuZaJgi3f3pF71z3Ls7uyy_dift` | 4 min 27 s | One More Light lenta, quase instrumental (voz cantada 18 dB abaixo do instrumental) | Pr. Wilton, "Diga ao fraco: eu sou forte" v2 (14/12), pedido do pastor; voz em −10 LUFS e fundo em −24,5 LUFS |
+| `goodness-of-god-piano-instrumental-kaleb-brasee.mp3` | `1AZwVqoIM0m6jADvaGCUzSecpsQ3dKpzO` | 4 min 33 s | piano instrumental, lento | reserva |
+| `oceans-slowed-reverb-hillsong-united.mp3` | `1xRuemV_C4iv2gg5zL3UKYbr2wvwUjGew` | 6 min | Oceans lenta com reverb, cantada | reserva |
+| `oceans-piano-instrumental-the-pianist.mp3` | `1WMrob3MK6Pj3OGZPBiBgxI8_3f-Bc4Rs` | 6 min 30 s | Oceans no piano, instrumental | reserva |
+| `ethereal-piano-instrumental-chilled-pig.mp3` | `1gTJeff6IU0XTCPwAaZh5n44uyOzf_SKj` | 2 min 4 s | piano etéreo, instrumental | reserva |
+| `deep-pain-power-and-voxeloH-beats.mp3` | `1P2zPxifdQUvqcPQ1fqY5JR_Fi0foRaoL` | 3 min 11 s | piano cinemático emotivo (a "Deep Pain") | reserva |
+| `fundo-gladiador.mp3` | `1CpDu89R_Q2jAbERpuHpEzG5OuayR6PfD` | 5 min | fundo épico | reserva |
+| `fundo-gideoes.mp3` | `1dcIvVeY4gAD5F6Td0NrqJD5Gtf4xsOG7` | 5 min | fundo de pregação | reserva |
 
 Fundo pentecostal: o fundo musical do Pr. Yossef Akiva (72 min, teclado) que o Lukas mandou em 09/12 vai nos cortes pentecostais.
 

@@ -10,3 +10,6 @@
 - **Imagens de apoio:** tempestade (9624), armadura inteira sobre fundo desfocado (17087), Bíblia aberta (49238), nascer do sol (26532), fogo (52304) e Jesus de braços abertos (18057).
 - **Música:** "You Say" lenta (pasta do Drive), 10 dB abaixo da voz.
 - Scripts: `build_wt.py` (junta, limpa a voz e monta a legenda curada) e `roteiro_wt.py`.
+
+## v2 (14/12): pedido do pastor
+Fundo trocado por um instrumental lento ("One More Light" lenta, da pasta do Drive; o mashup com "Self Control" não estava lá) e voz mais alta: `mixar_voz_alta.py ... -10.0 -24.5` (voz em −10 LUFS, fundo 14,5 dB abaixo). Final em −9,9 LUFS, pico −1,0 dB.
