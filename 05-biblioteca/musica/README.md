@@ -25,6 +25,20 @@
 | `cinematica/oceans-com-voz_tiktok.m4a` Oceans (com voz) | versão cantada, calma, de fé | TikTok enviado pelo Lukas em 30/11 (sem a vinheta, 39 s, emendada em loop com crossfade, 76 s) | Pr. Alexandre, "Deus não vai falhar com você". O Lukas liberou música com voz para ele em 01/12 | 9 dB abaixo da voz (cantada pede mais distância) |
 | `cinematica/fundo-reel-pregacao.m4a` (60 s) e `fundo-reel-pregacao-loop.m4a` (2 min 54 s, emendada com crossfade) | instrumental de pregação, calmo e emotivo | Reel do Instagram (Pr. Brendo Igor) enviado pelo Lukas em 03/12. Tirei a voz do pregador em duas passadas: UVR Inst_HQ_3 e depois a sobra de voz (Voc_FT) subtraída. A voz que sobrou fica 30 dB abaixo da música (inaudível). A qualidade é limitada pelo áudio do Instagram (AAC de 59 kbps) | ainda não usada; o Lukas quer nos próximos cortes | normalizada em −17 LUFS |
 
+## Pasta oficial de músicas de fundo no Drive (usar sempre)
+
+O Lukas mandou em 14/12 a pasta que é a fonte fixa das músicas de fundo: **https://drive.google.com/drive/folders/1WWMd3wR5KWy8FP2O0POdC6yHwO0DADKK**. Antes de escolher música, liste essa pasta (Drive: `'1WWMd3wR5KWy8FP2O0POdC6yHwO0DADKK' in parents`) e baixe para `05-biblioteca/musica/drive-fundo/` com `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`. Os arquivos de áudio não vão para o git, mas a pasta do Drive continua lá.
+
+| Arquivo | ID no Drive | Duração | Clima | Usada em |
+|---|---|---|---|---|
+| `piano-viral-nivelado.mp3` | `1tZF0UPbm82L1mE9yLErefzxbcV_q2_6e` | 89 s | piano viral, volume já nivelado | Ministro Railson Oliveira, "O que você faz em silêncio" (14/12), em loop, 10 dB abaixo da voz |
+| `piano-viral-shaalo.mp3` | `1moM-aRsyrytr9DPd8VPjqkdYjeY7sDgj` | 62 s | piano viral (original do nivelado) | reserva |
+| `rescue-piano-cover-tonklavierstudio.mp3` | `1dqxkj8sFBglRDXUs_y25c19BURCtzRnJ` | 4 min 58 s | piano cover de "Rescue", calmo | reserva |
+| `you-say-slowed-reverb-lauren-daigle.mp3` | `1RIAR7O6cGlnjwXDb2yCs5GbjgHuy1cQz` | 5 min 35 s | "You Say" lenta com reverb, cantada | reserva |
+| `stellar-slowed-diedlonely-enouement.mp3` | `1Yakq-YVP7tywxYWdGmP7aspuC02MGPrj` | 3 min 3 s | instrumental lento, atmosférico | reserva |
+
+Fundo pentecostal: o fundo musical do Pr. Yossef Akiva (72 min, teclado) que o Lukas mandou em 09/12 vai nos cortes pentecostais.
+
 ## Usadas antes e perdidas no reinício da máquina (27/11)
 
 Peça de novo ao Lukas se forem precisar:

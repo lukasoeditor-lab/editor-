@@ -31,6 +31,7 @@ Se `01-sobre-mim/perfil.md` ainda estiver com o modelo em branco, o setup não t
 | Referências (vídeos, prints, estilos, sons, marcas) | [03-referencias/](03-referencias/_LEIA.md); se a mídia estiver no Google Drive, o caminho está em [03-referencias/ONDE.md](03-referencias/ONDE.md) |
 | Um projeto por vídeo | [04-projetos/](04-projetos/_LEIA.md) |
 | Música, efeitos sonoros, fontes e assets reutilizáveis | [05-biblioteca/](05-biblioteca/_LEIA.md) |
+| Músicas de fundo dos cortes (fonte fixa) | pasta do Drive `1WWMd3wR5KWy8FP2O0POdC6yHwO0DADKK`; catálogo em [05-biblioteca/musica/README.md](05-biblioteca/musica/README.md) |
 | Método de vídeo, números que valem e aprendizados | [06-metodo/](06-metodo/_LEIA.md) |
 | Scripts de áudio, vídeo e revisão | [scripts/](scripts/_LEIA.md) |
 | Registro de cada sessão | [anotacoes/](anotacoes/_LEIA.md) |

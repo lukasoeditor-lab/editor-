@@ -219,6 +219,11 @@ def main(rot, saida):
         hdl = (f'<div id="handle" style="top:{int(A * float(r.get("handle_y", 0.765)))}px">'
                + (f'<div class="avw">{foto}{selo}</div>' if foto else '') + f'<div class="ht" style="text-align:{"left" if foto else "center"}"><div class="hn">{h["nome"]}</div><div class="ha">{h["arroba"].upper()}</div></div></div>')
 
+    if r.get("handle_img"):  # marca d'água pronta (PNG transparente) no lugar da assinatura gerada
+        shutil.copy(P(r["handle_img"]), saida / "assets" / "marca.png")
+        hdl = (f'<div id="handle" style="top:{int(A * float(r.get("handle_y", 0.765)))}px">'
+               f'<img src="assets/marca.png" style="width:{int(r.get("handle_w", 600))}px;height:auto;display:block"/></div>')
+
     css = f"""{ff}
       * {{ margin:0; padding:0; box-sizing:border-box; }}
       html, body {{ margin:0; width:{L}px; height:{A}px; overflow:hidden; background:#000; }}
