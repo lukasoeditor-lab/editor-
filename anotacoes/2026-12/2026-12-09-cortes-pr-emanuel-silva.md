@@ -23,3 +23,9 @@
 - O áudio original tinha eco da caixa de som no fim (de 1:50 em diante). O modelo `UVR-DeEcho-DeReverb.pth` (audio-separator) sobre a voz já separada tirou o eco. Usar sempre que o cliente falar em "voz duplicada" ou "eco".
 - Final em CTA igual à referência do cliente: foto desfocada, "SE ESSA PALAVRA TE TOCOU" (dourado, espaçado), "DEIXE UM" (branco), "AMÉM" (verde-água #6fd6cc), traço dourado e cápsula com avatar e @. Tem 7,5 s e entra por fusão de 0,4 s (exemplo_cta_deixe_um_amem.html, exemplo_final_cta_amem.sh).
 - Música: piano "Rescue", da pasta fixa do Drive.
+
+## 14/12: vídeo WA0077 (tirar nome e logo do banner)
+
+- Pedido: tirar "100% Loucos por Jesus" e a logo do fundo e clarear. Solução: desfocar o fundo e manter o pregador nítido.
+- O recorte por diferença de quadros falhou porque a câmera muda a exposição, e o banner voltava nítido. O que funcionou foi a máscara do rembg (u2net_human_seg) restrita à área perto do corpo detectado pelo mediapipe. Script: `scripts/video/corte_pregacao/exemplo_desfocar_fundo_menos_pessoa.py`.
+- Clareado com `eq=brightness=0.05:gamma=1.18:saturation=1.08`.
