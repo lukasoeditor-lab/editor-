@@ -41,6 +41,6 @@ for n, (x, y) in enumerate(segs):
     cat += f'[v{n}]'
 fc.append(f'{cat}concat=n={len(segs)}:v=1:a=0[out]')
 open(R + 'c/fc.txt', 'w').write(';'.join(fc))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R + 'limpo3.mp4', '-filter_complex_script', R + 'c/fc.txt', '-map', '[out]', '-c:v', 'libx264', '-crf', '17',
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R + 'limpo4.mp4', '-filter_complex_script', R + 'c/fc.txt', '-map', '[out]', '-c:v', 'libx264', '-crf', '17',
                 '-pix_fmt', 'yuv420p', R + 'c/base.mp4'], check=True)
 json.dump({'dur': round(acc, 3), 'segs': segs}, open(R + 'c/info.json', 'w'))
