@@ -10,3 +10,9 @@
 - Áudio: voz −11,7 LUFS, final −12,3 LUFS, pico −0,8 dB.
 - Capa: espiral azul e roxo, "SABE POR QUE / VOCÊ / PECA TANTO?" com "PECA TANTO?" na caixa roxa, foto real.
 - Legenda do post: "só você e Deus vão entender isso.."
+
+## v2
+- Voz mais alta: compressor −40 dB 8:1 + limitador 0,93 → voz −10,0 LUFS, final −10,8 LUFS, pico −0,6 dB.
+- Música: Purifícame (Lucerito) com voz, enviada pelo Lukas; silêncio do fim cortado (35,6 s), salva no Drive (pasta de músicas) e em 05-biblioteca/musica/drive-fundo/purificame-lucerito-com-voz.mp3; no vídeo em loop com fusão de 2 s, 15 dB abaixo da voz.
+- Fim: o vídeo original funde para outra câmera (aberta, com a banda) a partir de ~51,0 s. A imagem fica parada em 50,93 s com zoom lento até "é na oração" terminar, e desce para o preto. O lo-fi agora termina antes do "é na oração" (palavra limpa e inteira). Corte vai até 51,5 s.
+- Preto e branco nos trechos com voz lo-fi (entra e sai em 0,12 s).

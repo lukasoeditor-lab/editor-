@@ -39,7 +39,7 @@ for ln in SPEC.splitlines():
     assert achou, ln
     pags.append({'linhas': linhas})
 BR = [(12951, 85, 99, 0.5, 0.3)]
-info = json.load(open(c + 'info.json')); DUR = round(info['dur'] + 1.6, 2)
+info = json.load(open(c + 'info.json')); DUR = round(info['dur'] + 0.9, 2)
 brs = []
 for i, (vid, a, b, cx, ss) in enumerate(BR):
     t0 = max(0.0, W[a][1] - 0.25); t1 = DUR if b is None else W[b][2] + 0.35

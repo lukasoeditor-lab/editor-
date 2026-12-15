@@ -17,16 +17,16 @@ ff('-i', 'c/render.mp4', '-loop', '1', '-t', D0, '-i', 'ov/notif.png', '-filter_
    '-map', '[v]', '-c:v', 'libx264', '-crf', 16, '-pix_fmt', 'yuv420p', 'c/comnotif.mp4')
 ff('-i', 'c/comnotif.mp4', '-i', 'c/cta.mp4', '-filter_complex', '[0:v][1:v]concat=n=2:v=1:a=0[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', 16, '-pix_fmt', 'yuv420p', 'c/video_full.mp4')
 # áudio: voz forte, música 14,5 dB abaixo, plim e pop
-ff('-i', 'c/voz.wav', '-af', 'aresample=48000,highpass=f=70,acompressor=threshold=-34dB:ratio=5:attack=4:release=120:makeup=1', '-ac', '2', '-c:a', 'pcm_f32le', '/tmp/e_v1.wav')
-g = -11.5 - L('/tmp/e_v1.wav')
+ff('-i', 'c/voz.wav', '-af', 'aresample=48000,highpass=f=70,acompressor=threshold=-40dB:ratio=8:attack=3:release=100:makeup=1', '-ac', '2', '-c:a', 'pcm_f32le', '/tmp/e_v1.wav')
+g = -10.0 - L('/tmp/e_v1.wav')
 for _ in range(5):
-    ff('-i', '/tmp/e_v1.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.89:attack=2:release=50:level=false,afade=t=in:d=0.2,apad=whole_dur={D:.3f}', '-c:a', 'pcm_f32le', '/tmp/e_v2.wav')
+    ff('-i', '/tmp/e_v1.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.93:attack=1:release=40:level=false,afade=t=in:d=0.2,apad=whole_dur={D:.3f}', '-c:a', 'pcm_f32le', '/tmp/e_v2.wav')
     v = L('/tmp/e_v2.wav')
     if abs(v + 11.5) < 0.3: break
-    g += (-11.5 - v)
-mus = '/home/user/editor-/05-biblioteca/musica/drive-fundo/oceans-piano-instrumental-the-pianist.mp3'
+    g += (-10.0 - v)
+mus = '/tmp/work/mus3/loop.wav'
 ff('-stream_loop', '-1', '-i', mus, '-t', f'{D:.3f}', '-af', 'aresample=48000', '-ac', '2', '-c:a', 'pcm_f32le', '/tmp/e_m1.wav')
-gm = -26.0 - L('/tmp/e_m1.wav')
+gm = -25.5 - L('/tmp/e_m1.wav')
 S = '/home/user/editor-/05-biblioteca/som/sfx/'
 ff('-i', '/tmp/e_v2.wav', '-i', '/tmp/e_m1.wav', '-i', S + 'notificacao/notificacao-1.wav', '-i', S + 'pop/pop-1.wav', '-i', 'c/video_full.mp4', '-filter_complex',
    f'[1:a]volume={gm:.2f}dB,volume=enable=\'gte(t,{D0})\':volume=2.2,afade=t=in:d=1,afade=t=out:st={D - 1.6:.2f}:d=1.6[m];'

@@ -15,6 +15,7 @@
 | Lovely (instrumental), 202 s | emotiva, calma | enviada pelo Lukas em 27/11 | reserva | — |
 | I Know I'm God Son, 65 s | tem voz falada ("Lord, I know my heart") | enviada pelo Lukas em 27/11 | Pr. Wilton "Quanto mais impossível for, maior será o milagre" (estilo 9). Ele aceita música com voz | em loop até o fim, 7 dB abaixo da voz |
 | Purifícame (Lucerito), 43 s | cantada em espanhol | enviada pelo Lukas em 27/11 | não usada: tem voz | — |
+| `drive-fundo/purificame-lucerito-com-voz.mp3` (Drive: "Purificame - Lucerito (com voz).mp3", id 12wqY4-HC7HpitpvbqAz8TasDWZRvk0I6), 35,6 s | cantada em espanhol, adoração | enviada pelo Lukas em 15/12 (vídeo), silêncio do fim cortado | Pr. Eron "peca tanto" v2 (em loop com fusão de 2 s) | 15 dB abaixo da voz |
 | `mixkit 168` Staring at the Night Sky | piano calmo, suave | Mixkit, `assets.mixkit.co/music/168/168.mp3` | Rodrigo Alex, "Altar de sacrifício" e "O maior esforço" (versão 1) | ~15 dB abaixo da voz |
 | `mixkit 955` I Believe 2 | calma, emotiva, cinematográfica (fé) | Mixkit, `assets.mixkit.co/music/955/955.mp3` | Rodrigo Alex, os mesmos dois vídeos ("fundo 2") | a partir de 4 s, ~16 dB abaixo da voz |
 | `mixkit 22` Piano Reflections | piano suave, reflexivo, volume constante | Mixkit, `assets.mixkit.co/music/22/22.mp3` | Rodrigo Alex, "O poço inesgotável" (só esse vídeo) | desde 0 s, ~17 dB abaixo da voz |

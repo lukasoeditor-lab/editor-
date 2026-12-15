@@ -1,7 +1,7 @@
 import json, subprocess, numpy as np, cv2, soundfile as sf, mediapipe as mp, glob, os
 from mediapipe.tasks.python import vision, BaseOptions
 R = '/tmp/work/ep/'; c = R + 'c/'
-SEGS = [(0.0, 51.45)]
+SEGS = [(0.0, 51.5)]
 SR = 44100
 def run(*a): subprocess.run([str(x) for x in a], check=True, capture_output=True)
 if not os.path.exists(R + 'cfr.mp4'):
@@ -10,7 +10,7 @@ if not glob.glob(R + 'sep/*Vocals*'):
     run('ffmpeg', '-v', 'error', '-y', '-i', R + 'dl/src.mp4', '-vn', '-ac', '2', '-ar', SR, R + 'a44.wav')
     run('audio-separator', R + 'a44.wav', '-m', 'UVR-MDX-NET-Voc_FT.onnx', '--model_file_dir', '/tmp/work/models', '--output_dir', R + 'sep', '--single_stem', 'Vocals', '--output_format', 'WAV')
 V, sr = sf.read(glob.glob(R + 'sep/*Vocals*')[0], dtype='float32'); V = V if V.ndim > 1 else V[:, None].repeat(2, 1)
-LOFI = [(3.45, 7.45), (45.70, 51.40)]
+LOFI = [(3.45, 7.45), (45.70, 50.30)]
 if not os.path.exists(R + 'lofi.wav'):
     sf.write(R + 'stem.wav', V, sr)
     run('ffmpeg', '-v', 'error', '-y', '-i', R + 'stem.wav', '-af', 'highpass=f=450,lowpass=f=2800,highpass=f=450,lowpass=f=2800,asoftclip=type=tanh:param=1.6,volume=5dB', R + 'lofi.wav')
@@ -77,7 +77,9 @@ fx = fx_r * (1 - mix) + fx_l * mix; fy = fy_r * (1 - mix) + fy_l * mix
 def rampa(t, a, b, d=0.18): return np.clip((t - a) / d, 0, 1) * np.clip((b - t) / d, 0, 1)
 esc = 1.0 - 0.20 * np.clip(T / 7.4, 0, 1) * (T < 7.6)   # punch-in gradual no gancho
 esc = esc - 0.08 * rampa(T, 6.15, 7.5)                    # pico: "Porque você não ora"
-esc = esc - 0.14 * rampa(T, 32.1, 36.6)                   # pico: "A oração te freia para você não pecar"
+esc = esc - 0.14 * rampa(T, 32.1, 36.6)
+esc = esc - 0.10 * np.clip((T - 49.9) / 2.5, 0, 1)        # aproxima devagar no fecho
+CONG = 50.93                                              # depois disso a fonte funde para outra câmera                   # pico: "A oração te freia para você não pecar"
 esc = esc - 0.20 * (T >= 7.5) * rampa(T, 7.5, 7.7, 0.25) * 0  # (sem efeito, mantém fórmula legível)
 CW0, CH0 = 540, 960
 ENH = 'scale=1080:1920:flags=lanczos,eq=brightness=0.02:contrast=1.05:saturation=1.08,unsharp=5:5:0.6:3:3:0.2'
@@ -87,10 +89,17 @@ i = 0
 while True:
     ok, fr = cap.read()
     if not ok: break
+    if i / 30 <= CONG: ultimo = fr
+    else: fr = ultimo
     j = min(i, len(F) - 1); s_ = esc[j]; cw, ch = CW0 * s_, CH0 * s_
     x0 = float(np.clip(fx[j] - cw / 2, 0, 1920 - cw)); y0 = float(np.clip(fy[j] - ch * 0.30, 0, 1080 - ch))
     M = np.float32([[CW0 / cw, 0, -x0 * CW0 / cw], [0, CH0 / ch, -y0 * CH0 / ch]])
-    pp.stdin.write(np.ascontiguousarray(cv2.warpAffine(fr, M, (CW0, CH0), flags=cv2.INTER_LANCZOS4)).tobytes()); i += 1
+    out = cv2.warpAffine(fr, M, (CW0, CH0), flags=cv2.INTER_LANCZOS4)
+    pb = max([float(np.clip((T[j] - a_ + 0.12) / 0.12, 0, 1) * np.clip((b_ + 0.12 - T[j]) / 0.12, 0, 1)) for a_, b_ in LOFI])
+    if pb > 0:
+        g = cv2.cvtColor(cv2.cvtColor(out, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+        out = cv2.addWeighted(out, 1 - pb, g, pb, 0)
+    pp.stdin.write(np.ascontiguousarray(out).tobytes()); i += 1
 pp.stdin.close(); pp.wait()
 fc = []; cat = ''
 for n_, (x, y) in enumerate(subs):
