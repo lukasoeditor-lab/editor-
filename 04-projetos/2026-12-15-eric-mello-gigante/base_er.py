@@ -1,0 +1,80 @@
+import json, subprocess, numpy as np, cv2, soundfile as sf, mediapipe as mp, glob, os
+from mediapipe.tasks.python import vision, BaseOptions
+R = '/tmp/work/em3/'; c = R + 'c/'
+SEGS = [(0.0, 0.98), (2.42, 64.62), (65.85, 88.62)]
+SR = 44100
+def run(*a): subprocess.run([str(x) for x in a], check=True, capture_output=True)
+if not os.path.exists(R + 'cfr.mp4'):
+    run('ffmpeg', '-v', 'error', '-y', '-i', R + 'dl/src.mp4', '-vf', 'fps=30', '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-an', R + 'cfr.mp4')
+if not glob.glob(R + 'sep/*Vocals*'):
+    run('ffmpeg', '-v', 'error', '-y', '-i', R + 'dl/src.mp4', '-vn', '-ac', '2', '-ar', SR, R + 'a44.wav')
+    run('audio-separator', R + 'a44.wav', '-m', 'UVR-MDX-NET-Voc_FT.onnx', '--model_file_dir', '/tmp/work/models', '--output_dir', R + 'sep', '--single_stem', 'Vocals', '--output_format', 'WAV')
+V, sr = sf.read(glob.glob(R + 'sep/*Vocals*')[0], dtype='float32'); V = V if V.ndim > 1 else V[:, None].repeat(2, 1)
+mono = np.abs(V).mean(1); hop = sr // 100
+rms = np.sqrt(np.convolve(mono ** 2, np.ones(hop) / hop, 'same'))[::hop]
+voz = rms > np.percentile(rms, 95) * 0.05
+def sem_pausas(a, b, minimo=0.6, margem=0.15):
+    i0, i1 = int(a * 100), int(b * 100); v = voz[i0:i1]
+    res, ini, k = [], a, 0
+    while k < len(v):
+        if not v[k]:
+            k2 = k
+            while k2 < len(v) and not v[k2]: k2 += 1
+            if (k2 - k) / 100 >= minimo and 0 < k and k2 < len(v):
+                res.append([ini, (i0 + k) / 100 + margem]); ini = (i0 + k2) / 100 - margem
+            k = k2
+        else: k += 1
+    res.append([ini, b])
+    return [[round(x, 3), round(y, 3)] for x, y in res if y - x > 0.08]
+subs = [p for a, b in SEGS for p in sem_pausas(a, b)]
+FIX = {265: 'Calebe', 250: 'socioexistencial', 251: None}
+S = json.load(open(R + 't1.json')); W = [w for s in S for w in s['w']]
+ws, acc = [], 0.0
+for a, b in subs:
+    for i, (w, s, e) in enumerate(W):
+        if a - 0.08 <= s < b - 0.02 and not any(x[3] == i for x in ws):
+            txt = FIX.get(i, w.strip())
+            if txt: ws.append([txt, round(acc + max(s - a, 0.0), 3), round(acc + min(e, b) - a, 3), i])
+    acc += b - a
+DUR = acc
+json.dump(ws, open(c + 'ws.json', 'w'), ensure_ascii=False)
+f = int(0.012 * sr); parts = []
+for a, b in subs:
+    p = V[int(a * sr):int(b * sr)].copy(); r = np.linspace(0, 1, f)[:, None]; p[:f] *= r; p[-f:] *= r[::-1]; parts.append(p)
+sf.write(c + 'voz_raw.wav', np.concatenate(parts), sr)
+run('ffmpeg', '-v', 'error', '-y', '-i', c + 'voz_raw.wav', '-af', 'highpass=f=80,afftdn=nf=-30:nr=8', '-ar', 48000, c + 'voz.wav')
+# rastreio suave
+cxf = c + 'xs.npy'
+if not os.path.exists(cxf):
+    cap = cv2.VideoCapture(R + 'cfr.mp4'); W_ = int(cap.get(3))
+    lm = vision.PoseLandmarker.create_from_options(vision.PoseLandmarkerOptions(base_options=BaseOptions(model_asset_path='/tmp/work/pose.task'), running_mode=vision.RunningMode.IMAGE, num_poses=1))
+    xs = []; last = W_ / 2; i = 0
+    while True:
+        ok, fr = cap.read()
+        if not ok: break
+        if i % 3 == 0:
+            r = lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(cv2.resize(fr, (960, 540)), cv2.COLOR_BGR2RGB)))
+            if r.pose_landmarks:
+                p = r.pose_landmarks[0]; last = np.mean([p[k].x for k in (11, 12, 23, 24)]) * W_
+        xs.append(last); i += 1
+    np.save(cxf, np.array(xs))
+xs = np.load(cxf); k = 30; xs = np.convolve(np.pad(xs, k, mode='edge'), np.ones(2 * k + 1) / (2 * k + 1), 'valid')
+CW, CH, Y0 = 440, 782, 45
+cx = np.clip(xs - CW / 2, 0, 1920 - CW).astype(int)
+ENH = 'scale=1080:1920:flags=lanczos,eq=brightness=0.02:contrast=1.05:saturation=1.08,unsharp=5:5:0.6:3:3:0.2'
+cap = cv2.VideoCapture(R + 'cfr.mp4')
+pp = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{CW}x{CH}', '-r', '30', '-i', '-', '-vf', ENH, '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', c + 'crop.mp4'], stdin=subprocess.PIPE)
+i = 0
+while True:
+    ok, fr = cap.read()
+    if not ok: break
+    pp.stdin.write(np.ascontiguousarray(fr[Y0:Y0 + CH, cx[min(i, len(cx) - 1)]:cx[min(i, len(cx) - 1)] + CW]).tobytes()); i += 1
+pp.stdin.close(); pp.wait()
+fc = []; cat = ''
+for n_, (x, y) in enumerate(subs):
+    fc.append(f'[0:v]trim={x:.3f}:{y:.3f},setpts=PTS-STARTPTS[v{n_}]'); cat += f'[v{n_}]'
+fc.append(f'{cat}concat=n={len(subs)}:v=1:a=0,tpad=stop_mode=clone:stop_duration=3[out]')
+open(c + 'fc.txt', 'w').write(';'.join(fc))
+run('ffmpeg', '-v', 'error', '-y', '-i', c + 'crop.mp4', '-filter_complex_script', c + 'fc.txt', '-map', '[out]', '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', c + 'base.mp4')
+json.dump({'dur': round(DUR, 3), 'subs': subs}, open(c + 'info.json', 'w'))
+print('ok', round(DUR, 2), len(subs), 'pedaços')

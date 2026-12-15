@@ -11,3 +11,9 @@
 - Corte do Pr. Wilton "Quem não entrega o que custa" no Premium Pro Max, com e sem trilha, mais a capa. Detalhes em `04-projetos/2026-12-15-wilton-quem-nao-entrega/corte.md`.
 - Lição: quando o corte enviado termina colado na última palavra, puxe alguns segundos a mais da pregação completa (ffmpeg com `-ss` direto no link de download do Drive funciona sem baixar o arquivo todo).
 - Lição: confira a nitidez do fim. A câmera pode perder o foco; nesse caso, congele o último quadro nítido com um zoom lento.
+
+## Mais tarde na mesma sessão
+
+- **Pr. Wilton v2:** volume subiu para cerca de −10,7 LUFS. O final congelado foi trocado pela imagem de Lázaro saindo do túmulo, e a marca d'água foi para logo abaixo da legenda, centralizada.
+- **Pr. Eric Mello "O gigante não é tão gigante":** estilo simples (estilo 9), 82 s. Projeto em `04-projetos/2026-12-15-eric-mello-gigante/`.
+- **Lição:** o gerar_r9 avisa quando uma página de legenda não cabe na largura. Divida a página antes de renderizar, senão o render tem que ser refeito.
