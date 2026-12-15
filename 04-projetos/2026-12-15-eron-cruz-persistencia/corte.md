@@ -12,3 +12,8 @@
 - Apoios (Mixkit): 12951 mulher orando ("Essa mulher levava não"), 5204 mãos de noivos ("casamento"), 4720 menino no banco ("filho"), 9294 ondas nas pedras ("persistência quebra resistência"), 43311 alpinista na cruz no topo (final).
 - Música: `you-say-slowed-reverb-lauren-daigle.mp3` (pedido: outra viral, diferente da do Eric).
 - Volume: mix deu −14,6 LUFS; ganho fixo +2,8 dB + limitador → −12,8 LUFS, pico −0,7 dB. Saída: "Pr Eron Cruz - A persistencia quebra resistencia.mp4".
+
+## v2 (correções)
+- Foto: o 1º recorte usou coordenadas da tela errada (print 1080x2400 lido como 900 de largura). Agora o círculo é achado pela área escura (184–895 × 844–1554) e recortado centrado.
+- Áudio: a voz é muito "picuda" e o limitador segurava em −14 LUFS; a música (You Say slowed, com voz) cobria a fala. Mix próprio: compressor mais forte na voz (−34 dB, 5:1) → voz −11,7 LUFS; música −26 LUFS (≈14 dB abaixo). Final −11,8 LUFS, pico −0,7 dB.
+- Lição: música cantada vai pelo menos 14 dB abaixo da voz.
