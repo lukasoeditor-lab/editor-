@@ -80,7 +80,14 @@ pr = cv2.resize(up, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA)
 cut = np.array(remove(Image.fromarray(cv2.cvtColor(pr, cv2.COLOR_BGR2RGB)), session=new_session('u2net_human_seg')))
 al8 = (cut[..., 3] > 110).astype(np.uint8); n_, lab, st, _ = cv2.connectedComponentsWithStats(al8)
 if n_ > 1:
-    big = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])); cut[..., 3] = np.where(lab == big, cut[..., 3], 0).astype(np.uint8)
+    areas = st[1:, cv2.CC_STAT_AREA]; keep = 1 + np.where(areas > areas.max() * 0.01)[0]
+    cut[..., 3] = np.where(np.isin(lab, keep), cut[..., 3], 0).astype(np.uint8)
+fora = (cut[..., 3] <= 110).astype(np.uint8); ff = fora.copy(); hh, ww = ff.shape
+mk = np.zeros((hh + 2, ww + 2), np.uint8)
+for sx, sy in [(0, 0), (ww - 1, 0), (0, hh // 3), (ww - 1, hh // 3)]:
+    if ff[sy, sx]: cv2.floodFill(ff, mk, (sx, sy), 2)
+buraco = (ff == 1)
+cut[..., 3][buraco] = 255
 rampa = np.clip(np.linspace(cut.shape[0], 0, cut.shape[0]) / 140, 0, 1)[:, None]
 cut[..., 3] = (cut[..., 3] * rampa).astype(np.uint8)
 fc = (face_c * sc) if face_c is not None else np.array([pr.shape[1] / 2, pr.shape[0] * 0.25])
