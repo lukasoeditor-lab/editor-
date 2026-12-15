@@ -17,6 +17,6 @@
 
 ## v3, legenda desde o início
 
-- O cliente pediu legenda nos 6 primeiros segundos. Ouvindo de novo, o trecho é "O Deus que eu conheço chegou na cidade de Gadara." (Marcos 5) e depois "Olha lá...".
+- O cliente pediu legenda nos 6 primeiros segundos. Ouvindo de novo, o trecho é "Jesus que eu conheço chegou na cidade de Gadara." (o cliente corrigiu: é Jesus, não Deus) (Marcos 5) e depois "Olha lá...".
 - "Gadara" saiu da transcrição da mistura ("Canadá"), confirmada pelo contexto. "Olha lá" é a palavra menos certa.
 - O áudio continua o original, copiado sem mexer (mean −15,6 dB, igual à fonte).
