@@ -16,14 +16,15 @@ MOD = '/tmp/work/models'
 ap = argparse.ArgumentParser()
 ap.add_argument('video'); ap.add_argument('t', type=float); ap.add_argument('box'); ap.add_argument('titulo'); ap.add_argument('out')
 ap.add_argument('--cor', default='teal'); ap.add_argument('--arroba', default=''); ap.add_argument('--fonte', default='BebasNeue-Regular.ttf')
-ap.add_argument('--tam', type=int, default=176); ap.add_argument('--zoom', type=float, default=1.15); ap.add_argument('--rosto_y', type=float, default=0.30)
+ap.add_argument('--tam', type=int, default=176); ap.add_argument('--zoom', type=float, default=1.15); ap.add_argument('--sem_gfpgan', action='store_true'); ap.add_argument('--rosto_y', type=float, default=0.30)
 a = ap.parse_args()
 W, H = 1080, 1920
 tmp = os.path.splitext(a.out)[0] + '_tmp'; os.makedirs(tmp, exist_ok=True)
 
 # 1) quadro + recorte + ampliação 4x
 x0, y0, w, h = map(int, a.box.split(','))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a.t), '-i', a.video, '-frames:v', '1', f'{tmp}/q.png'], check=True)
+if a.video.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')): cv2.imwrite(f'{tmp}/q.png', cv2.imread(a.video))   # foto pronta (ex.: gerada por IA)
+else: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a.t), '-i', a.video, '-frames:v', '1', f'{tmp}/q.png'], check=True)
 q = cv2.imread(f'{tmp}/q.png')[y0:y0 + h, x0:x0 + w]
 cv2.imwrite(f'{tmp}/crop.png', q)
 if not os.path.exists(f'{tmp}/up.png'):
@@ -58,6 +59,7 @@ if r.face_landmarks:
     face_c = pts[:3].mean(0)
     tpl = np.array([[0.37691676, 0.46864664], [0.62285697, 0.46912813], [0.50123859, 0.61331904], [0.39308822, 0.72541100], [0.61150205, 0.72490465]], np.float32) * 512
     M, _ = cv2.estimateAffinePartial2D(pts, tpl)
+if r.face_landmarks and not a.sem_gfpgan:
     crop = cv2.warpAffine(up, M, (512, 512), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     inp = (cv2.cvtColor(crop, cv2.COLOR_BGR2RGB).astype(np.float32) / 255 - 0.5) / 0.5
     s = ort.InferenceSession(f'{MOD}/face/gfpgan_1.4.onnx', providers=['CPUExecutionProvider'])

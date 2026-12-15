@@ -17,3 +17,10 @@
 - Foto: a foto de estúdio do perfil, ampliada 4× com Real-ESRGAN e recortada com rembg. Um quadro do vídeo ficou mole demais para parecer foto.
 - Fundo quase preto com brilho azul suave e "GIGANTE" gigante e apagado atrás.
 - Texto: "— NÚMEROS 13 —", **O GIGANTE** (Archivo), *não é tão* (Playfair itálico) e **GIGANTE** grande em azul-claro (Archivo Condensado), mais a frase "maior do que ele é a promessa de Deus sobre a sua vida" e o @pr.ericmello no rodapé.
+
+## Capa no estilo espiral (referência @pastordanielsantana)
+
+- A 1ª versão usou um quadro do vídeo. Como o plano é aberto, o rosto ficou mole.
+- A versão final usa uma foto gerada por IA (ElevenLabs, Nano Banana Pro / gemini-3-pro-image, 9:16, cerca de 1.830 créditos), com a foto de perfil como referência de rosto. O prompt pede blazer preto, camiseta preta, relógio, microfone e palco escuro com telão.
+- Para a IA ler a foto de perfil, ela foi enviada ao Drive (`ref_rosto_eric.jpg`) e compartilhada por link.
+- Composição: `scripts/video/capa/capa_espiral.py gen1.png 0 "0,0,768,1376" "O GIGANTE|NÃO É TÃO|GIGANTE" ... --zoom 1.18 --rosto_y 0.27 --sem_gfpgan --arroba @pr.ericmello`.
