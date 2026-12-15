@@ -16,3 +16,10 @@
 - Música: Purifícame (Lucerito) com voz, enviada pelo Lukas; silêncio do fim cortado (35,6 s), salva no Drive (pasta de músicas) e em 05-biblioteca/musica/drive-fundo/purificame-lucerito-com-voz.mp3; no vídeo em loop com fusão de 2 s, 15 dB abaixo da voz.
 - Fim: o vídeo original funde para outra câmera (aberta, com a banda) a partir de ~51,0 s. A imagem fica parada em 50,93 s com zoom lento até "é na oração" terminar, e desce para o preto. O lo-fi agora termina antes do "é na oração" (palavra limpa e inteira). Corte vai até 51,5 s.
 - Preto e branco nos trechos com voz lo-fi (entra e sai em 0,12 s).
+
+## v3 (apoios The Chosen)
+- Pasta 1Ex5qMCtvmysg5UyOT91-jfP5_BhptTIT. Os clipes 9:16 vêm com faixa preta em cima e embaixo: recortar antes (01: 720:904:0:164; 07: 720:1136:0:72) e escalar para preencher.
+- Tirado o apoio antigo (Mixkit mulher orando).
+- apoio-01 (Jesus de joelhos no Getsêmani, a partir de 4,5 s do clipe): 24,16–30,83 s, em "A oração te freia para você não pecar. Mas quando a gente está vivendo no pecado".
+- apoio-07 (abraço de perdão, desde 0,3 s): 32,40–38,64 s, em "Porque o inimigo sabe que só há uma maneira de frear sua vida de pecado:"; fica P&B junto com o lo-fi a partir do "só".
+- Dissolve 0,6 s na entrada e na saída. Resto igual à v2.

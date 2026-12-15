@@ -38,15 +38,20 @@ for ln in SPEC.splitlines():
         linhas.append(l)
     assert achou, ln
     pags.append({'linhas': linhas})
-BR = [(12951, 85, 99, 0.5, 0.3)]
+# apoios novos The Chosen (pasta 1Ex5qMCtvmysg5UyOT91-jfP5_BhptTIT): (arquivo, palavra inicial, palavra final, recorte da faixa preta, início no clipe, pb_desde_palavra)
+BR = [('tc/a01.mp4', 77, 92, '720:904:0:164', 4.5, None),
+      ('tc/a07.mp4', 100, 114, '720:1136:0:72', 0.3, 105)]
 info = json.load(open(c + 'info.json')); DUR = round(info['dur'] + 0.9, 2)
 brs = []
-for i, (vid, a, b, cx, ss) in enumerate(BR):
-    t0 = max(0.0, W[a][1] - 0.25); t1 = DUR if b is None else W[b][2] + 0.35
+for i, (arq, a, b, cr, ss, pbw) in enumerate(BR):
+    t0 = max(0.0, W[a][1] - 0.25); t1 = W[b][2] + 0.35
     o = f'{c}br{i}.mp4'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ss), '-i', f'/tmp/work/ep/br/{vid}.mp4', '-t', f'{t1 - t0 + 0.4:.2f}', '-an', '-vf',
-                    f'fps=30,scale=-2:1920:flags=lanczos,crop=1080:1920:max(0\\,min(iw-1080\\,iw*{cx}-540)):0', '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', o], check=True)
-    brs.append({'arq': o, 't0': round(t0, 2), 't1': round(t1, 2), 'entra': 0.6, 'sai': 0.0 if b is None else 0.6})
+    vf = f'crop={cr},scale=-2:1920:flags=lanczos,crop=1080:1920,fps=30,eq=brightness=0.03:contrast=1.04'
+    if pbw is not None:
+        tp = W[pbw][1] - t0
+        vf += f",hue=s='if(lt(t,{tp - 0.12:.2f}),1,if(lt(t,{tp:.2f}),1-(t-{tp - 0.12:.2f})/0.12,0))'"
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ss), '-i', R + arq, '-t', f'{t1 - t0 + 0.4:.2f}', '-an', '-vf', vf, '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', o], check=True)
+    brs.append({'arq': o, 't0': round(t0, 2), 't1': round(t1, 2), 'entra': 0.6, 'sai': 0.6})
 r = {'dur': DUR, 'base': c + 'base.mp4', 'voz': c + 'voz.wav', 'musica': None, 'tam_fixo': 76, 'y': 0.56,
      'handle': {'nome': 'PR. ERON CRUZ', 'arroba': '@eron_cruz', 'foto': R + 'foto.jpg', 'verificado': True}, 'handle_y': 0.655,
      'abre': 0.15, 'fecha': 1.2, 'escuro': [[5.98, 6.22, 6.5], [24.1, 24.24, 24.42]], 'clarao': [], 'cartoes': [], 'broll': brs, 'paginas': pags,
