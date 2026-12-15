@@ -22,3 +22,9 @@
 - O áudio continua o original, copiado sem mexer (mean −15,6 dB, igual à fonte).
 - Correção do cliente: entre "Gadara" e "Encontrou" (cerca de 3,3 a 6,4 s) ele fala em línguas estranhas. Esse trecho fica **sem legenda** e o "Olha lá" foi retirado.
 - Regra: oração em línguas estranhas não ganha legenda, porque não se transcreve como palavra.
+
+## Capa (1080×1920)
+
+- Foto de perfil dele no púlpito, recortada 9:16 (x0 = 78, largura 1244 no original 1659×2212).
+- Texto: "Ele se cortava com pedras… até Jesus chegar." / ONDE JESUS CHEGA / *há* / LIBERTAÇÃO em lilás (#C08CFF), a cor do tecido roxo do cenário.
+- Rodapé: @victor.abraao_ · @pregue.oficial. O modelo está em `capa.html`, baseado no `capa-exemplo.html` do kit Premium Pro Max.
