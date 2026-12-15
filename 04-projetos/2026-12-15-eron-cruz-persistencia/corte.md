@@ -1,0 +1,14 @@
+# Pr. Eron Cruz: "A persistência quebra resistência"
+
+> Data: 2026-12-15 · Tipo: projeto · Status: entregue
+
+**Resumo:** corte no estilo simples (estilo 9, igual ao do Pr. Eric Mello) do arquivo `eron-cruz-medo-do-nao-persistencia-21m24-22m41.mp4` (Drive, pasta 1B4KkDa7PUkPnCvKJxkTx6d46UOLdvYvr). 50,9 s.
+
+- Fonte 77,5 s, 1920x1080; corte vertical 540x960 (Y0 30) acompanhando o pastor (pose), pausas encurtadas (minimo 0,7 s, margem 0,25 s). Trecho final "e só você…" fora (corta em 75,3 s).
+- Correção do mapeamento de palavras: uma palavra entra no trecho se o FIM dela passa do início do trecho (evita o erro do "Hipertrofiando").
+- Conferido: transcrição da voz cortada sai com todas as palavras inteiras.
+- Legenda: "Já lavei a mão, pastor. Não tem jeito mais não." (fala nordestina, conferida no áudio).
+- Marca d'água: foto do perfil, PR. ERON CRUZ, @eron_cruz, selo verificado.
+- Apoios (Mixkit): 12951 mulher orando ("Essa mulher levava não"), 5204 mãos de noivos ("casamento"), 4720 menino no banco ("filho"), 9294 ondas nas pedras ("persistência quebra resistência"), 43311 alpinista na cruz no topo (final).
+- Música: `you-say-slowed-reverb-lauren-daigle.mp3` (pedido: outra viral, diferente da do Eric).
+- Volume: mix deu −14,6 LUFS; ganho fixo +2,8 dB + limitador → −12,8 LUFS, pico −0,7 dB. Saída: "Pr Eron Cruz - A persistencia quebra resistencia.mp4".
