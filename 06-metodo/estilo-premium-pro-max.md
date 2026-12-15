@@ -18,3 +18,9 @@
 ## Ajustes para este ambiente
 - Os scripts têm caminhos fixos em `/home/user/work/...`. Passe `HF_BIN=/tmp/work/hf.sh` e `SEG_MODEL=/tmp/work/models/selfie_multiclass.tflite`, e ajuste os outros caminhos à mão.
 - Modelo de pose: `/tmp/work/pose.task`.
+- O kit "leve" veio **sem** a pasta `sfx/`, sem `gerar_brasa.py` e `gerar_revelacao.py` e sem `estilo-cinema/kit` e `estilo-dinamico/kit`. Foram repostos assim:
+  - `sfx/` é um link para `outputs/kit-pregue-4-versoes/sfx`;
+  - `gerar_brasa.py` e `gerar_revelacao.py` são substitutos simples feitos com essa biblioteca (impacto, tom suave e whoosh);
+  - os sons de clique, flash e glitch foram copiados da biblioteca e alinhados no pico esperado.
+- Precisa do `pip install pyloudnorm`.
+- As imagens de apoio ficam gravadas na base (`base_estilo.mp4`). Se trocar uma imagem, rode sem `REUSAR_BASE`.

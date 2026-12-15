@@ -5,3 +5,4 @@
 **Resumo:** anotações das sessões de dezembro de 2026.
 
 - 04/12 — [Louvor "Sou o teu Altar"](2026-12-04-louvor-sou-o-teu-altar.md)
+- 15/12 — [Premium Pro Max no L. Felipe](2026-12-15-premium-pro-max-l-felipe.md)
