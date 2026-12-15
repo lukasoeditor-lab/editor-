@@ -23,3 +23,7 @@
 - Aviso de seguir na METADE do vídeo (~23,8–27 s): cartão escuro com sininho, foto, @eron_cruz, "Siga e ative o sininho" e botão Seguir, sobe de baixo, com som de notificação (notificacao-1). Fica abaixo da marca d'água.
 - CTA final de 3,6 s: tela PRETA só com texto BRANCO: COMENTE / PERSISTO / e siga @eron_cruz. O cliente achou artificial a versão com dourado, serifa e foto: CTA é simples, preto e branco.
 - Áudio: voz −11,7 LUFS, música −26, final −12,1 LUFS, pico −0,6 dB. 54,5 s.
+
+## Capa
+- Estilo espiral (referência @pastordanielsantana), versão única do Eron: espiral LARANJA (combina com o 🔥 do perfil dele), foto dele de palco enviada pelo cliente (sem IA), título Bebas "A PERSISTÊNCIA / QUEBRA / RESISTÊNCIA" com "QUEBRA" em laranja, @eron_cruz.
+- capa_espiral.py ganhou --destaque N (linha colorida) e --cor_destaque.

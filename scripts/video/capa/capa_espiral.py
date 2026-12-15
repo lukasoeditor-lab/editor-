@@ -17,6 +17,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('video'); ap.add_argument('t', type=float); ap.add_argument('box'); ap.add_argument('titulo'); ap.add_argument('out')
 ap.add_argument('--cor', default='teal'); ap.add_argument('--arroba', default=''); ap.add_argument('--fonte', default='BebasNeue-Regular.ttf')
 ap.add_argument('--tam', type=int, default=176); ap.add_argument('--zoom', type=float, default=1.15); ap.add_argument('--sem_gfpgan', action='store_true'); ap.add_argument('--rosto_y', type=float, default=0.30)
+ap.add_argument('--destaque', type=int, default=-1); ap.add_argument('--cor_destaque', default='255,138,40')
 a = ap.parse_args()
 W, H = 1080, 1920
 tmp = os.path.splitext(a.out)[0] + '_tmp'; os.makedirs(tmp, exist_ok=True)
@@ -156,7 +157,8 @@ for i, l in enumerate(linhas): ds.text((64, ytop + i * lh), l, font=fnt, fill=25
 som = som.filter(ImageFilter.GaussianBlur(14))
 im = Image.composite(Image.new('RGB', im.size, (0, 0, 0)), im, som.point(lambda v: int(v * 0.55)))
 dr = ImageDraw.Draw(im)
-for i, l in enumerate(linhas): dr.text((64, ytop + i * lh), l, font=fnt, fill=(255, 255, 255))
+CD = tuple(int(x) for x in a.cor_destaque.split(','))
+for i, l in enumerate(linhas): dr.text((64, ytop + i * lh), l, font=fnt, fill=CD if i == a.destaque else (255, 255, 255))
 if a.arroba:
     f2 = ImageFont.truetype(os.path.join(FONTES, 'PlusJakartaSans-700.ttf'), 30)
     dr.text((68, ytop + len(linhas) * lh + 24), a.arroba, font=f2, fill=(255, 255, 255, 200))
