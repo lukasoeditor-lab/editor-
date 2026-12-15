@@ -26,5 +26,5 @@
 ## Capa (1080×1920)
 
 - Foto de perfil dele no púlpito, recortada 9:16 (x0 = 78, largura 1244 no original 1659×2212).
-- Texto: "Ele se cortava com pedras… até Jesus chegar." / ONDE JESUS CHEGA / *há* / LIBERTAÇÃO em lilás (#C08CFF), a cor do tecido roxo do cenário.
+- Texto: "Ele se cortava com pedras… até Jesus chegar." / ONDE JESUS CHEGA / *há* / LIBERTAÇÃO em vermelho (#E3263A). A v1 era lilás, mas o cliente pediu vermelho porque o vídeo é avermelhado (flores e cadeiras vinho); a foto ganhou um tom vermelho leve e o degradê ficou vinho escuro.
 - Rodapé: @victor.abraao_ · @pregue.oficial. O modelo está em `capa.html`, baseado no `capa-exemplo.html` do kit Premium Pro Max.
