@@ -17,3 +17,9 @@
 - Foto: o 1º recorte usou coordenadas da tela errada (print 1080x2400 lido como 900 de largura). Agora o círculo é achado pela área escura (184–895 × 844–1554) e recortado centrado.
 - Áudio: a voz é muito "picuda" e o limitador segurava em −14 LUFS; a música (You Say slowed, com voz) cobria a fala. Mix próprio: compressor mais forte na voz (−34 dB, 5:1) → voz −11,7 LUFS; música −26 LUFS (≈14 dB abaixo). Final −11,8 LUFS, pico −0,7 dB.
 - Lição: música cantada vai pelo menos 14 dB abaixo da voz.
+
+## v3
+- Pontuação revisada em todas as legendas (ponto, vírgula, dois-pontos, interrogação, maiúscula depois de ponto) via PONT no roteiro.
+- Aviso de seguir na METADE do vídeo (~23,8–27 s): cartão escuro com sininho, foto, @eron_cruz, "Siga e ative o sininho" e botão Seguir, sobe de baixo, com som de notificação (notificacao-1). Fica abaixo da marca d'água.
+- CTA final de 3,6 s: tela PRETA só com texto BRANCO: COMENTE / PERSISTO / e siga @eron_cruz. O cliente achou artificial a versão com dourado, serifa e foto: CTA é simples, preto e branco.
+- Áudio: voz −11,7 LUFS, música −26, final −12,1 LUFS, pico −0,6 dB. 54,5 s.

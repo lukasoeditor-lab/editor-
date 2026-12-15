@@ -1,14 +1,15 @@
 import json, subprocess
 R = '/tmp/work/ec/'; c = R + 'c/'
 W = json.load(open(c + 'ws.json'))
-W[60][0] = "Não tem"; W[111][0] = "esta."
+PONT = {33: 'dia,', 34: 'e', 39: 'dizendo:', 45: 'Vai', 49: 'casamento?', 50: 'Vai', 54: 'filho?', 55: 'Já', 60: 'Não tem', 64: 'E', 66: 'empresa?', 67: 'Ali', 70: 'desisti,', 76: 'pontos.', 77: 'Pois', 85: 'dizer:', 90: 'persista.', 91: 'Porque', 95: 'resistência.', 96: 'Eu', 101: 'você.', 102: 'A', 111: 'esta:', 118: 'resistência.'}
+for k, v in PONT.items(): W[k][0] = v
 SPEC = """0-3|4-7 medo
 8-10|11-15 vencido
 16-18 persistência.
 19-22|23-27 medo
 28-30|31-33 levava
 34-36 desistia.
-37-39 dizendo,
+37-39 dizendo
 40-41|42-44 marido?
 45-46|47-49 casamento
 50-51|52-54 filho
