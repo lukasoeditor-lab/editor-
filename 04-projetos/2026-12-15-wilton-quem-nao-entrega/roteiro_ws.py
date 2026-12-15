@@ -20,7 +20,7 @@ for b in bl:
                 p.append(["c", "i"][k % 2]); k += 1
 for b in bl:
     print(' / '.join(' '.join(p[0] + ('*' + p[2] if len(p) > 2 else '') for p in l["p"]) for l in b["linhas"]), b["fim"])
-r = {"base": "c/base2.mp4", "voz": "c/voz.wav", "dur": DUR, "natural": True, "sombra": 0.85,
+r = {"base": "c/base.mp4", "voz": "c/voz.wav", "dur": DUR, "natural": True, "sombra": 0.85,
      "cores": {"destaque": "#F2D49B", "ambar": "#F3F0E8"},
      "musica": "trilha.wav", "musica_abaixo_db": 13, "rosto": [0.5, 0.29], "blocos": bl}
 r["planos"] = [[0, 1.0], [w(12), 1.1], [w(23), 1.0], [w(37), 1.12], [w(46), 1.0], [w(66), 1.1], [w(70), 1.18], [w(80), 1.0]]
@@ -29,6 +29,7 @@ r["zooms"] = [{"t": w(85), "fim": DUR, "k": 1.1, "tipo": "push"}]
 r["flash"] = [w(22)]
 r["broll"] = [{"arq": "br/maria.mp4", "t0": w(3), "t1": round(W[11][2] + 0.15, 3)},
               {"arq": "br/critica.mp4", "t0": w(56), "t1": round(min(w(56) + 4.05, W[65][2] + 0.2), 3)},
-              {"arq": "br/tumulo.mp4", "t0": w(74), "t1": round(w(74) + 3.2, 3)}]
+              {"arq": "br/judas.mp4", "t0": w(74), "t1": round(w(74) + 3.2, 3)},
+              {"arq": "br/tumulo.mp4", "t0": 45.9, "t1": DUR}]
 json.dump(r, open("roteiro.json", "w"), ensure_ascii=False, indent=1)
 print('broll', [(b["t0"], b["t1"]) for b in r["broll"]], 'gig', w(36), 'rev', w(100), 'dips', round(w(12) - 0.1, 2), round(w(80) - 0.12, 2))

@@ -55,11 +55,11 @@ subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i','out/final.mp4','-loo
 def meas(f):
     x=subprocess.run(['ffmpeg','-nostdin','-t',str(D),'-i',f,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr
     I=float([l for l in x.splitlines() if l.strip().startswith('I:')][-1].split()[1]);P=float([l for l in x.splitlines() if l.strip().startswith('Peak:')][-1].split()[1]);return I,P
-gain=0.0;lim=0.8
+gain=0.0;lim=0.8;LUFS=float(o.get('lufs',-12.5))
 for it in range(4):
     subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i','ft.mp4','-c:v','copy','-af',f'volume={gain:.2f}dB,alimiter=limit={lim}:level=false','-c:a','aac','-b:a','192k','-movflags','+faststart','fin.mp4'],check=True)
     I,P=meas('fin.mp4');print('it',it,gain,I,P)
-    if abs(I+12.5)<=0.3 and P<-0.5: break
+    if abs(I-LUFS)<=0.3 and P<-0.5: break
     if P>=-0.5: lim-=0.05
-    gain+=(-12.5-I)
+    gain+=(LUFS-I)
 print('ok',I,P)

@@ -27,3 +27,10 @@
 ## Capa
 - Quadro em 72 s do trecho longo, ampliado 4× (Real-ESRGAN x4v3), recortado com rembg e com a cor corrigida (a luz do palco é amarelada).
 - Texto: "— JOÃO 12 —", QUEM NÃO / *entrega* / O QUE / *custa* (dourado #F2D49B), "nunca acessará o que tem valor" e @pregue.oficial.
+
+## v2 (pedido do cliente: volume, travada no final, marca d'água)
+
+- **Volume:** alvo subiu de −12,5 para −10,5 LUFS (saiu −10,7, pico −1,3 dB). O `finish_cta_preto.py` agora aceita `"lufs"` no JSON.
+- **Travada no final:** a câmera da igreja perde o foco nos últimos 4 s; a v1 congelava o último quadro nítido e parecia travar. Agora o final é a imagem de apoio do túmulo de Lázaro (Lázaro saindo para a luz) de 45,9 s até o fim, com a legenda "debaixo da sua REVELAÇÃO" por cima.
+- **Respiro do "vai chamar você de exagerado":** trocado do túmulo para os olhares de crítica do próprio apoio da Maria (IA), para o túmulo não repetir.
+- **Marca d'água:** centralizada (x 310) e logo abaixo da legenda (y 1335), em vez de lá embaixo.
