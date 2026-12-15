@@ -34,3 +34,11 @@
   - cor casada em LAB;
   - transição suave no pescoço, sem a gola branca da foto original.
 - O `capa_espiral.py` agora preenche buracos do recorte (o microfone sumia) e mantém pedaços separados da pessoa.
+
+## Capa v4 (ElevenLabs editando a foto de perfil)
+- Pedido: "recriar a imagem no ElevenLabs 100% igual a original".
+- Em vez de gerar do zero, usei `creative_edit_image` (gemini-nano-banana-3, 305 créditos) EDITANDO a foto de perfil: rosto mantido, troca de fundo (palco escuro), camiseta preta, microfone, relógio, 9:16.
+- O gpt-image-2.5 bateu no limite diário de imagens do plano grátis (erro 429).
+- Testei colar a cabeça real por cima (troca_cabeca.py): ficou com cara de recorte (pele mais clara que a cena). A edição pura do ElevenLabs ficou mais natural e foi a entregue.
+- Saídas: "Capa espiral ElevenLabs - O gigante nao e tao gigante.png" e "Foto ElevenLabs - Pr Eric Mello pregando.jpg".
+- Lição: para capa com IA, EDITAR a foto real (não gerar do zero) mantém muito mais a identidade.
