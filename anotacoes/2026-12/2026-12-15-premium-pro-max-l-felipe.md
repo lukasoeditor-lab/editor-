@@ -8,3 +8,6 @@
 - O kit leve veio sem sons e módulos. Os substitutos estão descritos no doc do método.
 - O corte "Você está seguindo esse propósito?" foi entregue em estilo LISTA, com piano-viral-shaalo. Detalhes em `04-projetos/2026-12-15-diacono-l-felipe/corte.md`.
 - Lição: a imagem de apoio fica gravada na base do gerador, então trocar uma imagem exige refazer a base.
+- Corte do Pr. Wilton "Quem não entrega o que custa" no Premium Pro Max, com e sem trilha, mais a capa. Detalhes em `04-projetos/2026-12-15-wilton-quem-nao-entrega/corte.md`.
+- Lição: quando o corte enviado termina colado na última palavra, puxe alguns segundos a mais da pregação completa (ffmpeg com `-ss` direto no link de download do Drive funciona sem baixar o arquivo todo).
+- Lição: confira a nitidez do fim. A câmera pode perder o foco; nesse caso, congele o último quadro nítido com um zoom lento.
