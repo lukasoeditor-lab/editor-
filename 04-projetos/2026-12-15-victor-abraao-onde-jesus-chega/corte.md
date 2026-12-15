@@ -20,3 +20,5 @@
 - O cliente pediu legenda nos 6 primeiros segundos. Ouvindo de novo, o trecho é "Jesus que eu conheço chegou na cidade de Gadara." (o cliente corrigiu: é Jesus, não Deus) (Marcos 5) e depois "Olha lá...".
 - "Gadara" saiu da transcrição da mistura ("Canadá"), confirmada pelo contexto. "Olha lá" é a palavra menos certa.
 - O áudio continua o original, copiado sem mexer (mean −15,6 dB, igual à fonte).
+- Correção do cliente: entre "Gadara" e "Encontrou" (cerca de 3,3 a 6,4 s) ele fala em línguas estranhas. Esse trecho fica **sem legenda** e o "Olha lá" foi retirado.
+- Regra: oração em línguas estranhas não ganha legenda, porque não se transcreve como palavra.
