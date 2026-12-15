@@ -10,7 +10,9 @@ SPEC = """0-1|2-2 homem
 23-24|25-25 Jesus
 26-26|27-27 transformação!
 28-28|29-29 libertação!"""
-pags = []
+pags = [{'linhas': [[['O', 0.0], ['Deus', 0.05, 's'], ['que', 0.3], ['eu', 0.44]], [['conheço', 0.56]]]},
+        {'linhas': [[['chegou', 1.08], ['na', 1.34], ['cidade', 1.58]], [['de', 1.92], ['Gadara.', 2.24, 's']]]},
+        {'linhas': [[['Olha', 4.04], ['lá...', 4.4]]]}]
 for ln in SPEC.splitlines():
     rng, key = ln.rsplit(' ', 1)
     linhas = []; achou = False

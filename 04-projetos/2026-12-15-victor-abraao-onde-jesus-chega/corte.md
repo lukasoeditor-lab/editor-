@@ -14,3 +14,9 @@
 - É louvor: o áudio original fica intacto (voz, hino, teclado). Não isolar nem mexer na voz e não trocar a música.
 - Sem imagens de apoio, vídeo completo (34 s, sem cortes). Mantidas a melhora de imagem, a legenda e a marca d'água.
 - Os primeiros 6 s ficam sem legenda, porque a fala não é inteligível.
+
+## v3, legenda desde o início
+
+- O cliente pediu legenda nos 6 primeiros segundos. Ouvindo de novo, o trecho é "O Deus que eu conheço chegou na cidade de Gadara." (Marcos 5) e depois "Olha lá...".
+- "Gadara" saiu da transcrição da mistura ("Canadá"), confirmada pelo contexto. "Olha lá" é a palavra menos certa.
+- O áudio continua o original, copiado sem mexer (mean −15,6 dB, igual à fonte).
