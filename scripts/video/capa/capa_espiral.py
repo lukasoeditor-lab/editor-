@@ -2,7 +2,7 @@
 fundo com o próprio pregador girando em espiral colorida e título em caixa alta condensada à esquerda.
 
 Uso:
-  python3 capa_espiral.py video.mp4 SEGUNDO "x0,y0,w,h" "LINHA 1|LINHA 2|LINHA 3" saida.png [--cor teal|laranja|vermelho] [--arroba @fulano]
+  python3 capa_espiral.py video.mp4 SEGUNDO "x0,y0,w,h" "LINHA 1|LINHA 2|LINHA 3" saida.png [--cor teal|laranja|vermelho|roxo] [--destaque N --cor_destaque R,G,B --caixa] [--arroba @fulano]
 
 x0,y0,w,h: recorte do quadro original (proporção perto de 4:5 ou 9:16) com o pregador do peito para cima.
 Precisa: /tmp/work/models/esr/realesr-general-x4v3.pth, /tmp/work/models/face/{gfpgan_1.4.onnx,face_landmarker.task}, rembg.
@@ -17,7 +17,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('video'); ap.add_argument('t', type=float); ap.add_argument('box'); ap.add_argument('titulo'); ap.add_argument('out')
 ap.add_argument('--cor', default='teal'); ap.add_argument('--arroba', default=''); ap.add_argument('--fonte', default='BebasNeue-Regular.ttf')
 ap.add_argument('--tam', type=int, default=176); ap.add_argument('--zoom', type=float, default=1.15); ap.add_argument('--sem_gfpgan', action='store_true'); ap.add_argument('--rosto_y', type=float, default=0.30)
-ap.add_argument('--destaque', type=int, default=-1); ap.add_argument('--cor_destaque', default='255,138,40')
+ap.add_argument('--destaque', type=int, default=-1); ap.add_argument('--cor_destaque', default='255,138,40'); ap.add_argument('--caixa', action='store_true')
 a = ap.parse_args()
 W, H = 1080, 1920
 tmp = os.path.splitext(a.out)[0] + '_tmp'; os.makedirs(tmp, exist_ok=True)
@@ -101,7 +101,8 @@ pessoa = coloca(cut, ox, oy, 4).astype(np.float32) / 255
 cen = np.array([W / 2, H * a.rosto_y + 80], np.float32)
 
 # 4) fundo: a própria pessoa girando (rastro em espiral) + riscos de luz, tudo na paleta
-PAL = {'teal': [(0.015, 0.05, 0.065), (0.03, 0.36, 0.42), (0.45, 0.92, 0.95)],
+PAL = {'roxo': [(0.015, 0.015, 0.06), (0.20, 0.13, 0.50), (0.55, 0.55, 1.00)],
+       'teal': [(0.015, 0.05, 0.065), (0.03, 0.36, 0.42), (0.45, 0.92, 0.95)],
        'laranja': [(0.06, 0.035, 0.02), (0.58, 0.30, 0.11), (1.00, 0.80, 0.55)],
        'vermelho': [(0.05, 0.02, 0.025), (0.58, 0.09, 0.11), (1.00, 0.58, 0.48)]}[a.cor]
 c0, c1, c2 = [np.array(c, np.float32) for c in PAL]
@@ -127,7 +128,7 @@ t = np.clip(0.06 + dens * (0.10 + 0.45 * np.clip(lum_s * 1.8, 0, 1)) + riscos * 
 cor = np.where(t < 0.5, c0 + (c1 - c0) * (t / 0.5), c1 + (c2 - c1) * ((t - 0.5) / 0.5))
 vig = np.clip(1.2 - d * 1.4, 0.2, 1)[..., None]
 fundo = cor * vig
-ACC = {'teal': (0.95, 0.45, 0.15), 'laranja': (0.10, 0.55, 0.65), 'vermelho': (0.10, 0.45, 0.55)}[a.cor]
+ACC = {'roxo': (0.10, 0.35, 0.95), 'teal': (0.95, 0.45, 0.15), 'laranja': (0.10, 0.55, 0.65), 'vermelho': (0.10, 0.45, 0.55)}[a.cor]
 ang = np.arctan2(yy - cen[1], xx - cen[0])
 luz = np.exp(-((ang + 2.3) / 0.5) ** 2) * anel * (0.4 + riscos * 0.9)
 fundo = np.clip(fundo + luz[..., None] * np.array(ACC, np.float32) * 0.6, 0, 1)
@@ -158,7 +159,13 @@ som = som.filter(ImageFilter.GaussianBlur(14))
 im = Image.composite(Image.new('RGB', im.size, (0, 0, 0)), im, som.point(lambda v: int(v * 0.55)))
 dr = ImageDraw.Draw(im)
 CD = tuple(int(x) for x in a.cor_destaque.split(','))
-for i, l in enumerate(linhas): dr.text((64, ytop + i * lh), l, font=fnt, fill=CD if i == a.destaque else (255, 255, 255))
+for i, l in enumerate(linhas):
+    if a.caixa and i == a.destaque:
+        bx = dr.textbbox((64, ytop + i * lh), l, font=fnt); pd = int(a.tam * 0.09)
+        dr.rounded_rectangle((bx[0] - pd, bx[1] - pd, bx[2] + pd, bx[3] + pd), radius=int(a.tam * 0.08), fill=CD)
+        dr.text((64, ytop + i * lh), l, font=fnt, fill=(255, 255, 255))
+    else:
+        dr.text((64, ytop + i * lh), l, font=fnt, fill=CD if i == a.destaque else (255, 255, 255))
 if a.arroba:
     f2 = ImageFont.truetype(os.path.join(FONTES, 'PlusJakartaSans-700.ttf'), 30)
     dr.text((68, ytop + len(linhas) * lh + 24), a.arroba, font=f2, fill=(255, 255, 255, 200))

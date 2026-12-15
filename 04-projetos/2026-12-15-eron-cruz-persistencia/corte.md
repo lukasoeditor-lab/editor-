@@ -27,3 +27,7 @@
 ## Capa
 - Estilo espiral (referência @pastordanielsantana), versão única do Eron: espiral LARANJA (combina com o 🔥 do perfil dele), foto dele de palco enviada pelo cliente (sem IA), título Bebas "A PERSISTÊNCIA / QUEBRA / RESISTÊNCIA" com "QUEBRA" em laranja, @eron_cruz.
 - capa_espiral.py ganhou --destaque N (linha colorida) e --cor_destaque.
+
+## Capa v2 (identidade do perfil)
+- Identidade do @eron_cruz (análise do print do perfil): fundo preto ou azul-marinho, luz azul e roxa, texto branco grosso em caixa alta, destaque em caixinha ROXA. Laranja/vermelho é da igreja e do 🔥, só detalhe.
+- Capa refeita: espiral azul e roxo (--cor roxo), "QUEBRA" numa caixa roxa (#7C3AED) com texto branco (--destaque 1 --caixa). Padrão para as capas dele.
