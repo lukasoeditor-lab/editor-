@@ -42,3 +42,7 @@
 - Testei colar a cabeça real por cima (troca_cabeca.py): ficou com cara de recorte (pele mais clara que a cena). A edição pura do ElevenLabs ficou mais natural e foi a entregue.
 - Saídas: "Capa espiral ElevenLabs - O gigante nao e tao gigante.png" e "Foto ElevenLabs - Pr Eric Mello pregando.jpg".
 - Lição: para capa com IA, EDITAR a foto real (não gerar do zero) mantém muito mais a identidade.
+
+## v2 (correção)
+- "Hipertrofiando" (início) estava cortado: o corte de pausa 0,98→2,42 s comia a palavra (o Whisper marcou o tempo errado). Agora o 1º trecho vai direto de 0 a 64,62 s e a palavra fica 1,05–2,5 s. Saída: "Pr Eric Mello - O gigante nao e tao gigante v2.mp4" (−12,5 LUFS, pico −1,0 dB).
+- Lição: conferir no áudio o começo de cada trecho cortado; o Whisper erra o tempo da primeira palavra depois de pausa.

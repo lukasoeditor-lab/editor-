@@ -1,7 +1,7 @@
 import json, subprocess, numpy as np, cv2, soundfile as sf, mediapipe as mp, glob, os
 from mediapipe.tasks.python import vision, BaseOptions
 R = '/tmp/work/em3/'; c = R + 'c/'
-SEGS = [(0.0, 0.98), (2.42, 64.62), (65.85, 88.62)]
+SEGS = [(0.0, 64.62), (65.85, 88.62)]
 SR = 44100
 def run(*a): subprocess.run([str(x) for x in a], check=True, capture_output=True)
 if not os.path.exists(R + 'cfr.mp4'):
