@@ -53,7 +53,7 @@ GRANDES = ("g", "r", "m", "c", "o", "i", "ia", "v")   # classes de palavra grand
 GRADE = ("eq=saturation=0.94:contrast=1.06,"
          "curves=r='0/0.025 0.25/0.2 0.5/0.52 0.75/0.73 1/0.84':g='0/0.055 0.25/0.22 0.5/0.47 0.75/0.74 1/0.85':"
          "b='0/0.07 0.25/0.22 0.5/0.42 0.75/0.70 1/0.85',noise=alls=4:allf=t")
-NOMES = {"deus": "Deus", "jesus": "Jesus", "cristo": "Cristo", "jonathan": "Jonathan", "ana": "Ana", "ribeirão": "Ribeirão", "pires": "Pires", "uti": "UTI", "abraão": "Abraão", "senhor": "Senhor"}
+NOMES = {"deus": "Deus", "jesus": "Jesus", "cristo": "Cristo", "jonathan": "Jonathan", "ana": "Ana", "ribeirão": "Ribeirão", "pires": "Pires", "uti": "UTI", "abraão": "Abraão", "senhor": "Senhor", "joão": "João", "espírito": "Espírito", "samaria": "Samaria"}
 
 
 def rodar(cmd, **kw):
