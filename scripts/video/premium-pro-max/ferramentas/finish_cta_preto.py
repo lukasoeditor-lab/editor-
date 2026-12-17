@@ -14,6 +14,7 @@ subprocess.run(['node','cta.js'],check=True)
 # 2) audio: estende música
 a,sr=sf.read('out/audio.wav',always_2d=True);m,_=sf.read('out/mus.wav',always_2d=True);s,_=sf.read(r['musica'],always_2d=True)
 N=len(a);w=int(0.25*sr)
+m=np.concatenate([m,np.zeros((max(0,N-len(m)),2))])[:N]   # mus.wav pode diferir de 1 amostra
 gs=np.array([(a[i:i+w]*m[i:i+w]).sum()/((m[i:i+w]**2).sum()+1e-9) for i in range(0,N-w+1,w)]);G=np.median(gs)
 env=np.full(N,G);k0=N-int(3*sr);ts=np.arange(len(gs))*w+w//2
 env[k0:]=np.minimum(G,np.clip(np.interp(np.arange(k0,N),ts,uniform_filter1d(gs,3)),0,None))
