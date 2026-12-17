@@ -44,3 +44,14 @@
 - **Notificação** estilo iPhone, descendo do topo em 37,3 s: foto, selo do Instagram, "Pr. Eron Cruz / Aproveita pra me seguir!" e "agora". Som de plim.
 - **CTA:** preto, "Se essa palavra te alcançou hoje," / COMENTE / "EIS-ME AQUI" (Isaías 6:8, a resposta depois do "ai de mim").
 - **Áudio:** −11,0 LUFS, pico −1,0 dB, 75,6 s.
+
+## Refeito com os efeitos da pasta do Lukas (2026-12-17)
+
+- **Pedido:** as transições não pareciam com a referência e faltava efeito sonoro. O Lukas mandou três pastas do Drive (pacote "ESSENTIAL CUT PRO"): Film Burn SFX, PunchRole e FilmBurns 8mm.
+- **Usado, cada efeito com o som original dele:**
+  - "GUF FilmBurn SFX (01)" (`burn01.mp4`), em modo *screen*, em 16,15 s e 34,95 s.
+  - "PunchRole (2)" (`pr2.mov`), queima com buraco que revela a cena, em 2,12 s (entrada no P&B) e 63,0 s (entrada no apoio).
+  - `riser-metalic.mp3` a −12 dB, subindo de 53,2 s até "Aí Deus disse".
+- **Cor:** misture os efeitos em RGB (`format=gbrp`), use `tpad` antes da conversão e `overlay=...:format=gbrp`. Do contrário a imagem fica magenta.
+- **Nome do arquivo:** só pregador e tema, sem v2/v3/"corrigido" (regra nova do Lukas).
+- **Resultado:** −11,0 LUFS, pico −1,1 dB, 75,6 s.

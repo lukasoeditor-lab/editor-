@@ -5,7 +5,10 @@ def L(f):
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1])
 D0 = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'c/render.mp4']))
 CT = 4.6; D = D0 + CT; N0 = round(D0 / 2 + 1.5, 2); N1 = N0 + 3.4
-LK = [2.0, 35.2, 62.8]   # v3: vazamento de luz quente nas trocas (entra no P&B, troca de bloco, entra no apoio)
+FXD = '/tmp/work/fx/'
+# efeitos da pasta do Lukas (cada um com o som original dele): (arquivo, início, tipo)
+FX = [('pr2.mov', 2.12, 'alfa'), ('burn01.mp4', 16.15, 'tela'), ('burn01.mp4', 34.95, 'tela'), ('pr2.mov', 63.0, 'alfa')]
+RISER = 53.2   # sobe até o clímax 'Aí Deus disse'
 # CTA: último quadro desfocado e escuro + texto
 ff('-sseof', '-0.1', '-i', 'c/render.mp4', '-frames:v', '1', '-update', '1', 'ov/last.png')
 ff('-loop', '1', '-t', CT, '-i', 'ov/last.png', '-loop', '1', '-t', CT, '-i', 'ov/cta.png', '-filter_complex',
@@ -13,14 +16,18 @@ ff('-loop', '1', '-t', CT, '-i', 'ov/last.png', '-loop', '1', '-t', CT, '-i', 'o
    '-map', '[v]', '-c:v', 'libx264', '-crf', 16, '-r', 30, 'c/cta.mp4')
 # notificação estilo iPhone descendo do topo + vazamentos de luz em modo screen
 yexp = f"if(lt(t-{N0},0.35),-320*(1-(t-{N0})/0.35)*(1-(t-{N0})/0.35),if(gt(t,{N1}-0.3),-320*((t-({N1}-0.3))/0.3)*((t-({N1}-0.3))/0.3),0))"
-lk_in = []; fl = []
-for k, t in enumerate(LK):
-    lk_in += ['-i', 'lk/leak.mp4']
-    fl.append(f"[{k + 2}:v]tpad=start_duration={t - 0.45:.2f}:color=black,setpts=PTS-STARTPTS,format=gbrp[l{k}]")
-chain = "[0:v]format=gbrp[g0];[g0]"
-for k, t in enumerate(LK):
-    fl.append(f"{chain}[l{k}]blend=all_mode=screen:eof_action=pass:repeatlast=0:enable='between(t,{t - 0.45:.2f},{t + 0.75:.2f})'[b{k}]"); chain = f'[b{k}]'
-ff('-i', 'c/render.mp4', '-loop', '1', '-t', D0, '-i', 'ov/notif.png', *lk_in, '-filter_complex',
+fx_in = []; fl = []; chain = '[0:v]format=gbrp[g0];[g0]'
+for k, (arq, t, tipo) in enumerate(FX):
+    fx_in += ['-i', FXD + arq]
+    pre = f"[{k + 2}:v]scale=-2:1920,crop=1080:1920,fps=30,"
+    if tipo == 'tela':
+        fl.append(pre + f"tpad=start_duration={t:.2f}:color=black,setpts=PTS-STARTPTS,format=gbrp[l{k}]")
+        fl.append(f"{chain}[l{k}]blend=all_mode=screen:eof_action=pass:repeatlast=0:enable='between(t,{t:.2f},{t + 1.32:.2f})'[b{k}]")
+    else:
+        fl.append(pre + f"format=yuva444p,setpts=PTS-STARTPTS+{t:.2f}/TB[l{k}]")
+        fl.append(f"{chain}[l{k}]overlay=0:0:eof_action=pass:repeatlast=0:format=gbrp[b{k}]")
+    chain = f'[b{k}]'
+ff('-i', 'c/render.mp4', '-loop', '1', '-t', D0, '-i', 'ov/notif.png', *fx_in, '-filter_complex',
    ';'.join(fl) + f";[1:v]format=rgba,fade=t=in:st={N0}:d=0.25:alpha=1,fade=t=out:st={N1 - 0.3}:d=0.3:alpha=1[n];{chain}[n]overlay=x=0:y='{yexp}':enable='between(t,{N0},{N1})'[v]",
    '-map', '[v]', '-c:v', 'libx264', '-crf', 16, '-pix_fmt', 'yuv420p', 'c/comnotif.mp4')
 ff('-i', 'c/comnotif.mp4', '-i', 'c/cta.mp4', '-filter_complex', '[0:v][1:v]concat=n=2:v=1:a=0[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', 16, '-pix_fmt', 'yuv420p', 'c/video_full.mp4')
@@ -36,11 +43,18 @@ mus = 'dl/trilha.mp3'
 ff('-stream_loop', '-1', '-i', mus, '-t', f'{D:.3f}', '-af', 'aresample=48000', '-ac', '2', '-c:a', 'pcm_f32le', '/tmp/e_m1.wav')
 gm = -25.5 - L('/tmp/e_m1.wav')
 S = '/home/user/editor-/05-biblioteca/som/sfx/'
-ff('-i', '/tmp/e_v2.wav', '-i', '/tmp/e_m1.wav', '-i', S + 'notificacao/notificacao-1.wav', '-i', S + 'pop/pop-1.wav', '-i', S + 'whoosh-grande/whoosh-grande-2.wav', '-i', 'c/video_full.mp4', '-filter_complex',
+sfx_in = []; sf_ = []
+for k, (arq, t, tipo) in enumerate(FX):
+    sfx_in += ['-i', FXD + arq]
+    sf_.append(f"[{k + 5}:a]aresample=48000,aformat=channel_layouts=stereo,volume={-1 if tipo == "tela" else -6}dB,adelay={int(t * 1000)}|{int(t * 1000)}[x{k}]")
+sfx_in += ['-i', FXD + 'riser.mp3']; nr = 5 + len(FX)
+sf_.append(f"[{nr}:a]aresample=48000,aformat=channel_layouts=stereo,volume=-12dB,afade=t=in:d=0.8,adelay={int(RISER * 1000)}|{int(RISER * 1000)}[xr]")
+xs = ''.join(f'[x{k}]' for k in range(len(FX))) + '[xr]'
+ff('-i', '/tmp/e_v2.wav', '-i', '/tmp/e_m1.wav', '-i', S + 'notificacao/notificacao-1.wav', '-i', S + 'pop/pop-1.wav', '-i', 'c/video_full.mp4', *sfx_in, '-filter_complex',
    f'[1:a]volume={gm:.2f}dB,volume=enable=\'gte(t,{D0})\':volume=2.2,afade=t=in:d=1,afade=t=out:st={D - 1.6:.2f}:d=1.6[m];'
    f'[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=-4dB,adelay={int(N0 * 1000 - 40)}|{int(N0 * 1000 - 40)}[n];'
    f'[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=-6dB,adelay={int(D0 * 1000 + 100)}|{int(D0 * 1000 + 100)}[p];'
-   '[4:a]aresample=48000,aformat=channel_layouts=stereo,volume=-11dB,asplit=3[w0][w1][w2];' + ''.join(f'[w{k}]adelay={int((t - 0.35) * 1000)}|{int((t - 0.35) * 1000)}[x{k}];' for k, t in enumerate(LK)) +
-   '[0:a][m][n][p][x0][x1][x2]amix=inputs=7:normalize=0:duration=first,alimiter=limit=0.89:attack=3:release=60:level=false[a]',
-   '-map', '5:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', 'c/final.mp4')
+   + ';'.join(sf_) + ';' +
+   f'[0:a][m][n][p]{xs}amix=inputs={4 + len(FX) + 1}:normalize=0:duration=first,alimiter=limit=0.89:attack=3:release=60:level=false[a]',
+   '-map', '4:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', 'c/final.mp4')
 print('voz', v, 'final', L('c/final.mp4'), 'dur', D)

@@ -22,3 +22,7 @@
   - notificação estilo iPhone;
   - CTA "COMENTE EIS-ME AQUI".
 - Lição: misture vazamentos de luz em RGB (`format=gbrp`), porque em YUV a cor fica magenta.
+
+## Eron refeito com os efeitos do Drive
+- O cliente achou que as transições não pareciam com a referência e que faltava som. Foram usados o film burn e o PunchRole da pasta dele, com os sons originais, mais o riser.
+- Regra nova: os arquivos se chamam só "pregador - tema".

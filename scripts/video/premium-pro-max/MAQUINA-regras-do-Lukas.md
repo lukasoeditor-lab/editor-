@@ -79,3 +79,7 @@
     - Se algo falhar, crie `ERRO - <título>` com o motivo.
 
 Música viral com voz: `musicas/viral_com_voz.wav`.
+
+## Nome dos arquivos (2026-12-17)
+
+- O nome do arquivo final é só "Pr Nome - Tema.mp4". Nunca use v2, v3, "simples", "corrigido" nem coisas assim.
