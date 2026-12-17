@@ -1,0 +1,37 @@
+import subprocess, re
+def ff(*a): subprocess.run(['ffmpeg', '-v', 'error', '-y', *[str(x) for x in a]], check=True)
+def L(f):
+    o = subprocess.run(['ffmpeg', '-nostats', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1])
+D0 = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'c/render.mp4']))
+CT = 4.6; D = D0 + CT; N0 = round(D0 / 2 - 1.6, 2); N1 = N0 + 3.2
+# CTA: último quadro desfocado e escuro + texto
+ff('-sseof', '-0.1', '-i', 'c/render.mp4', '-frames:v', '1', '-update', '1', 'ov/last.png')
+ff('-loop', '1', '-t', CT, '-i', 'ov/last.png', '-loop', '1', '-t', CT, '-i', 'ov/cta.png', '-filter_complex',
+   '[0:v]drawbox=c=black:t=fill,fps=30[b];[1:v]format=rgba,fade=t=in:st=0.1:d=0.3:alpha=1[t];[b][t]overlay=0:0,format=yuv420p[v]',
+   '-map', '[v]', '-c:v', 'libx264', '-crf', 16, '-r', 30, 'c/cta.mp4')
+# notificação deslizando de baixo
+yexp = f"if(lt(t-{N0},0.35),260*(1-(t-{N0})/0.35)*(1-(t-{N0})/0.35),if(gt(t,{N1}-0.3),260*((t-({N1}-0.3))/0.3)*((t-({N1}-0.3))/0.3),0))"
+ff('-i', 'c/render.mp4', '-loop', '1', '-t', D0, '-i', 'ov/notif.png', '-filter_complex',
+   f"[1:v]format=rgba,fade=t=in:st={N0}:d=0.3:alpha=1,fade=t=out:st={N1 - 0.3}:d=0.3:alpha=1[n];[0:v][n]overlay=x=0:y='{yexp}':enable='between(t,{N0},{N1})'[v]",
+   '-map', '[v]', '-c:v', 'libx264', '-crf', 16, '-pix_fmt', 'yuv420p', 'c/comnotif.mp4')
+ff('-i', 'c/comnotif.mp4', '-i', 'c/cta.mp4', '-filter_complex', '[0:v][1:v]concat=n=2:v=1:a=0[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', 16, '-pix_fmt', 'yuv420p', 'c/video_full.mp4')
+# áudio: voz forte, música 14,5 dB abaixo, plim e pop
+ff('-i', 'c/voz.wav', '-af', 'aresample=48000,highpass=f=70,acompressor=threshold=-40dB:ratio=8:attack=3:release=100:makeup=1', '-ac', '2', '-c:a', 'pcm_f32le', '/tmp/e_v1.wav')
+g = -10.0 - L('/tmp/e_v1.wav')
+for _ in range(5):
+    ff('-i', '/tmp/e_v1.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.93:attack=1:release=40:level=false,afade=t=in:d=0.2,apad=whole_dur={D:.3f}', '-c:a', 'pcm_f32le', '/tmp/e_v2.wav')
+    v = L('/tmp/e_v2.wav')
+    if abs(v + 11.5) < 0.3: break
+    g += (-10.0 - v)
+mus = 'dl/trilha.mp3'
+ff('-stream_loop', '-1', '-i', mus, '-t', f'{D:.3f}', '-af', 'aresample=48000', '-ac', '2', '-c:a', 'pcm_f32le', '/tmp/e_m1.wav')
+gm = -25.5 - L('/tmp/e_m1.wav')
+S = '/home/user/editor-/05-biblioteca/som/sfx/'
+ff('-i', '/tmp/e_v2.wav', '-i', '/tmp/e_m1.wav', '-i', S + 'notificacao/notificacao-1.wav', '-i', S + 'pop/pop-1.wav', '-i', 'c/video_full.mp4', '-filter_complex',
+   f'[1:a]volume={gm:.2f}dB,volume=enable=\'gte(t,{D0})\':volume=2.2,afade=t=in:d=1,afade=t=out:st={D - 1.6:.2f}:d=1.6[m];'
+   f'[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=-4dB,adelay={int(N0 * 1000 - 40)}|{int(N0 * 1000 - 40)}[n];'
+   f'[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=-6dB,adelay={int(D0 * 1000 + 100)}|{int(D0 * 1000 + 100)}[p];'
+   '[0:a][m][n][p]amix=inputs=4:normalize=0:duration=first,alimiter=limit=0.89:attack=3:release=60:level=false[a]',
+   '-map', '4:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', 'c/final.mp4')
+print('voz', v, 'final', L('c/final.mp4'), 'dur', D)
