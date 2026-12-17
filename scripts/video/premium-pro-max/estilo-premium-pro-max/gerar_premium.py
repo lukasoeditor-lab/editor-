@@ -30,7 +30,8 @@ Roteiro (tempos do vídeo final):
   "cartoes":[{"t0":26.55,"t1":27.68,"linhas":[{"x":0,"p":[["tive derrame",26.58,1.0]]},{"x":0.3,"p":[["pulmões",27.24,1.5,"s"]]}]}],
   "flash":[2.95], "queima":[7.58], "clarao":[31.85],
   "arrobas_tela":{"textos":["@pregador","@pregue.oficial"],"y":0.775},   # @ pequenos na tela o vídeo todo
-  "assinatura":{"texto":"Jonathan","dur":2.4}}   # (opcional) ou {"arrobas":["@pregador","@pregue.oficial"],"dur":2.4}
+  "assinatura":{"texto":"Jonathan","dur":2.4},
+  "sem_sons":["clique","tecla"]}   # (opcional) sons que não entram. Assinatura também pode ser {"arrobas":["@pregador","@pregue.oficial"],"dur":2.4}
 
 Uso: python3 gerar_premium.py roteiro.json saida/   -> saida/final.mp4   (REUSAR=1 refaz só o som)
 """
@@ -577,6 +578,7 @@ def mixar(r, P, saida, eventos, TOT):
         "swoosh": (*swoosh(SR), -8),
     }
     for tipo, t in eventos:
+        if tipo in r.get("sem_sons", []): continue   # ex.: ["clique", "tecla"] tira os cliques
         s, pk, db = sons[tipo]; s = s * 10 ** (db / 20)
         i0 = int((t - pk) * SR); a, b = max(0, i0), min(N, i0 + len(s))
         if b > a: mix[a:b] += s[a - i0:b - i0]

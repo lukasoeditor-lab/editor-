@@ -27,7 +27,7 @@ for b in bl:
     print(' / '.join(' '.join(p[0] + ('*' + p[2] if len(p) > 2 else '') for p in l["p"]) for l in b["linhas"]), b["fim"])
 r = {"base": "c/base.mp4", "voz": "c/voz.wav", "dur": DUR, "natural": True, "sombra": 0.85,
      "cores": {"destaque": "#F2D49B", "ambar": "#F3F0E8"},
-     "musica": "trilha.wav", "musica_abaixo_db": 13, "rosto": [0.5, 0.22], "blocos": bl}
+     "musica": "trilha.wav", "musica_abaixo_db": 13, "sem_sons": ["clique", "tecla"], "rosto": [0.5, 0.22], "blocos": bl}
 cuts = [round(o, 3) for a, b, o in S['map'][1:]]
 pts = [c for c in cuts if c > 7.2]
 # trocas de zoom extras no meio de frases longas (algo se mexendo a cada 1–2 s)

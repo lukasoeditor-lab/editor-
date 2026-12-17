@@ -20,3 +20,8 @@
 - Trilha piano da pasta 13 dB abaixo da voz. Final a −10,6 LUFS.
 - No pedido, a legenda seria digitada e o cartão final traria a frase-síntese. O Lukas mandou seguir o padrão do Pr. Wilton, então ficou assim.
 - `gerar_premium.py`: NOMES agora inclui João, Espírito e Samaria (maiúscula na legenda).
+
+## v2 (pedido do cliente: sem cliques)
+- Saíram os sons de clique e de tecla. O roteiro agora aceita `"sem_sons": ["clique", "tecla"]`, opção nova no `gerar_premium.py`.
+- Só o som foi refeito (`REUSAR=1`); a imagem é a mesma.
+- Volume final −11,3 LUFS, pico −1,5 dB.
