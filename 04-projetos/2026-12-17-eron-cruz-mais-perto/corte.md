@@ -55,3 +55,5 @@
 - **Cor:** misture os efeitos em RGB (`format=gbrp`), use `tpad` antes da conversão e `overlay=...:format=gbrp`. Do contrário a imagem fica magenta.
 - **Nome do arquivo:** só pregador e tema, sem v2/v3/"corrigido" (regra nova do Lukas).
 - **Resultado:** −11,0 LUFS, pico −1,1 dB, 75,6 s.
+
+- **Notificação atrás do pregador** (como na referência): `notif_atras.py` recorta a pessoa em cada quadro (selfie_multiclass) e tira esse recorte do alfa da notificação. O resultado sai em `ov/notif_atras.mov` (qtrle), sobreposto em 37,02 s.

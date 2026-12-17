@@ -4,7 +4,7 @@ def L(f):
     o = subprocess.run(['ffmpeg', '-nostats', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1])
 D0 = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'c/render.mp4']))
-CT = 4.6; D = D0 + CT; N0 = round(D0 / 2 + 1.5, 2); N1 = N0 + 3.4
+CT = 4.6; D = D0 + CT; N0 = round(D0 / 2 + 1.5, 2); N1 = N0 + 3.4   # notificação atrás do pregador: notif_atras.py gera ov/notif_atras.mov
 FXD = '/tmp/work/fx/'
 # efeitos da pasta do Lukas (cada um com o som original dele): (arquivo, início, tipo)
 FX = [('pr2.mov', 2.12, 'alfa'), ('burn01.mp4', 16.15, 'tela'), ('burn01.mp4', 34.95, 'tela'), ('pr2.mov', 63.0, 'alfa')]
@@ -27,8 +27,8 @@ for k, (arq, t, tipo) in enumerate(FX):
         fl.append(pre + f"format=yuva444p,setpts=PTS-STARTPTS+{t:.2f}/TB[l{k}]")
         fl.append(f"{chain}[l{k}]overlay=0:0:eof_action=pass:repeatlast=0:format=gbrp[b{k}]")
     chain = f'[b{k}]'
-ff('-i', 'c/render.mp4', '-loop', '1', '-t', D0, '-i', 'ov/notif.png', *fx_in, '-filter_complex',
-   ';'.join(fl) + f";[1:v]format=rgba,fade=t=in:st={N0}:d=0.25:alpha=1,fade=t=out:st={N1 - 0.3}:d=0.3:alpha=1[n];{chain}[n]overlay=x=0:y='{yexp}':enable='between(t,{N0},{N1})'[v]",
+ff('-i', 'c/render.mp4', '-i', 'ov/notif_atras.mov', *fx_in, '-filter_complex',
+   ';'.join(fl) + f";[1:v]format=rgba,setpts=PTS-STARTPTS+{N0}/TB[n];{chain}[n]overlay=0:0:eof_action=pass:repeatlast=0:format=gbrp[v]",
    '-map', '[v]', '-c:v', 'libx264', '-crf', 16, '-pix_fmt', 'yuv420p', 'c/comnotif.mp4')
 ff('-i', 'c/comnotif.mp4', '-i', 'c/cta.mp4', '-filter_complex', '[0:v][1:v]concat=n=2:v=1:a=0[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', 16, '-pix_fmt', 'yuv420p', 'c/video_full.mp4')
 # áudio: voz forte, música 14,5 dB abaixo, plim e pop
