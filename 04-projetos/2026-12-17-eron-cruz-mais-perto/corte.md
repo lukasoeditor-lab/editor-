@@ -24,3 +24,11 @@
 - **Áudio final:** −11,0 LUFS, pico −0,9 dB.
 - **CTA:** "Quanto mais perto de Deus, mais você vê quem você é / AMÉM? / Ouça mais uma vez essa palavra!".
 - **Capa:** a da pasta, sem alteração.
+
+## v2 natural (pedido do Lukas, com a referência `03-referencias/analises/2026-12-17-ref-natural-alexandre-poco.md`)
+- **Pausas:** só as acima de 1,1 s são cortadas, com 0,42 s de folga, para manter a respiração. As de 4 s viraram 0,8 s.
+- **Zoom:** saíram todos os punch-ins bruscos. Agora há uma aproximação lenta no gancho (0–7 s), um retorno lento até 12 s e uma aproximação lenta no fecho.
+- **Mergulhos no preto:** lentos, ±0,9 s (24,75 s, 35,3 s e 54,85 s), com a voz continuando.
+- **Apoios:** entram e saem com fusão de 1 s.
+- **Final:** ele termina o "Ai de mim!" (69,7 s), a imagem segura cerca de 1 s e escurece devagar (`fecha` 2,2 s) até 72,8 s. Depois entra o CTA com "AMÉM?" menor (150 px).
+- **Áudio:** −11,0 LUFS, pico −1,0 dB. Duração 1 min 17 s.

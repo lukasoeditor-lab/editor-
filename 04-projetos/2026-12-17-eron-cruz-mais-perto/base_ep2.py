@@ -23,7 +23,7 @@ for a_, b_ in LOFI:
 mono = np.abs(V).mean(1); hop = sr // 100
 rms = np.sqrt(np.convolve(mono ** 2, np.ones(hop) / hop, 'same'))[::hop]
 voz = rms > np.percentile(rms, 95) * 0.05
-def sem_pausas(a, b, minimo=0.7, margem=0.25):
+def sem_pausas(a, b, minimo=1.1, margem=0.42):   # v2 natural: mantém as respirações
     i0, i1 = int(a * 100), int(b * 100); v = voz[i0:i1]
     res, ini, k = [], a, 0
     while k < len(v):
@@ -75,12 +75,9 @@ fx_r, fy_r = suave(F[:, 0], 6), suave(F[:, 1], 6)        # gancho: acompanha rá
 fx_l, fy_l = suave(F[:, 0], 30), suave(F[:, 1], 30)      # resto: suave
 mix = np.clip((T - 7.0) / 1.0, 0, 1) * (1 - 0.6 * (rampa(T, 41.6, 43.6, 0.5) + rampa(T, 71.9, 77.8, 0.5)).clip(0, 1))  # volta a acompanhar no 'ai de mim'                     # passa do rápido para o suave depois do gancho
 fx = fx_r * (1 - mix) + fx_l * mix; fy = fy_r * (1 - mix) + fy_l * mix
-esc = 1.0 - 0.20 * np.clip(T / 7.4, 0, 1) * (T < 7.6)   # punch-in gradual no gancho
-esc = esc - 0.10 * rampa(T, 9.3, 11.9)                    # "você percebe o quanto você é pecador"
-esc = esc - 0.12 * rampa(T, 29.4, 30.9)                   # "mais orgulhoso ele fica"
-esc = esc - 0.12 * rampa(T, 41.9, 43.3)                   # "ai de mim"
-esc = esc - 0.14 * rampa(T, 72.3, 73.2)                   # "ai de mim"
-esc = esc - 0.16 * np.clip((T - 76.7) / 0.5, 0, 1)        # "ai de mim" final
+# v2 natural: sem punch-in brusco; aproximação lenta no gancho, volta devagar, e aproxima devagar no fecho
+esc = 1.0 - 0.10 * np.clip(T / 7.4, 0, 1) + 0.10 * np.clip((T - 7.4) / 5.0, 0, 1)
+esc = esc - 0.08 * np.clip((T - 66.5) / 9.0, 0, 1)
 CONG = 999
 CW0, CH0 = 540, 960
 ENH = 'scale=1080:1920:flags=lanczos,eq=brightness=0.02:contrast=1.05:saturation=1.08,unsharp=5:5:0.6:3:3:0.2'
