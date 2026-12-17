@@ -36,7 +36,7 @@ def sem_pausas(a, b, minimo=1.1, margem=0.42):   # v2 natural: mantém as respir
         else: k += 1
     res.append([ini, b])
     return [[round(x, 3), round(y, 3)] for x, y in res if y - x > 0.08]
-subs = [p for a, b in SEGS for p in sem_pausas(a, b)]
+subs = sem_pausas(0.0, 72.95) + [[72.95, 75.7]]   # v3: termina no 1º 'ai de mim' inteiro e a imagem segue viva (a fonte corta o 2º no meio)
 FIX = {76: 'mais', 82: 'É', 83: 'ou não', 84: 'é?', 97: 'gritou:', 100: 'mim!', 136: 'disse:', 137: 'é,', 178: 'disse:', 179: 'ai', 181: 'mim!', 182: 'Ai', 184: 'mim!', 48: 'assim:', 52: 'miserável,'}
 S = json.load(open(R + 't1.json')); W = [w for s in S for w in s['w']]
 ws, acc = [], 0.0
@@ -73,7 +73,7 @@ def suave(v, k): return np.convolve(np.pad(v, k, mode='edge'), np.ones(2 * k + 1
 def rampa(t, a, b, d=0.18): return np.clip((t - a) / d, 0, 1) * np.clip((b - t) / d, 0, 1)
 fx_r, fy_r = suave(F[:, 0], 6), suave(F[:, 1], 6)        # gancho: acompanha rápido
 fx_l, fy_l = suave(F[:, 0], 30), suave(F[:, 1], 30)      # resto: suave
-mix = np.clip((T - 7.0) / 1.0, 0, 1) * (1 - 0.6 * (rampa(T, 41.6, 43.6, 0.5) + rampa(T, 71.9, 77.8, 0.5)).clip(0, 1))  # volta a acompanhar no 'ai de mim'                     # passa do rápido para o suave depois do gancho
+mix = np.clip((T - 7.0) / 1.0, 0, 1) * (1 - 0.6 * (rampa(T, 41.6, 43.6, 0.5) + rampa(T, 71.9, 76.0, 0.5)).clip(0, 1))  # volta a acompanhar no 'ai de mim'                     # passa do rápido para o suave depois do gancho
 fx = fx_r * (1 - mix) + fx_l * mix; fy = fy_r * (1 - mix) + fy_l * mix
 # v2 natural: sem punch-in brusco; aproximação lenta no gancho, volta devagar, e aproxima devagar no fecho
 esc = 1.0 - 0.10 * np.clip(T / 7.4, 0, 1) + 0.10 * np.clip((T - 7.4) / 5.0, 0, 1)
@@ -102,7 +102,7 @@ pp.stdin.close(); pp.wait()
 fc = []; cat = ''
 for n_, (x, y) in enumerate(subs):
     fc.append(f'[0:v]trim={x:.3f}:{y:.3f},setpts=PTS-STARTPTS[v{n_}]'); cat += f'[v{n_}]'
-fc.append(f'{cat}concat=n={len(subs)}:v=1:a=0,tpad=stop_mode=clone:stop_duration=3[out]')
+fc.append(f'{cat}concat=n={len(subs)}:v=1:a=0[out]')
 open(c + 'fc.txt', 'w').write(';'.join(fc))
 run('ffmpeg', '-v', 'error', '-y', '-i', c + 'crop.mp4', '-filter_complex_script', c + 'fc.txt', '-map', '[out]', '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', c + 'base.mp4')
 json.dump({'dur': round(DUR, 3), 'subs': subs}, open(c + 'info.json', 'w'))

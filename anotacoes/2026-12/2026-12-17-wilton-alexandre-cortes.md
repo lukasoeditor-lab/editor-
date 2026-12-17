@@ -13,3 +13,12 @@
 - **Lição:** em imagem de apoio clara (céu, cristais), a legenda branca some. Escureça o clipe antes (eq brightness −0,15).
 - **Correção:** `finish_cta_preto.py` quebrava quando o `mus.wav` tinha 1 amostra a menos que o `audio.wav`. Agora ele ajusta o tamanho.
 - **Lição:** música em mp3 de 44,1 kHz no roteiro deixa a cauda do CTA com a velocidade errada. Converta para wav de 48 kHz antes.
+
+## Eron v3
+- O cliente aprovou a v2. Pediu para corrigir o final travado e para trazer as transições, os sons e a notificação da nova referência.
+- Feito:
+  - o final termina no 1º "ai de mim" inteiro e escurece com a imagem em movimento;
+  - vazamentos de luz quente com whoosh;
+  - notificação estilo iPhone;
+  - CTA "COMENTE EIS-ME AQUI".
+- Lição: misture vazamentos de luz em RGB (`format=gbrp`), porque em YUV a cor fica magenta.

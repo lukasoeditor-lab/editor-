@@ -32,3 +32,15 @@
 - **Apoios:** entram e saem com fusão de 1 s.
 - **Final:** ele termina o "Ai de mim!" (69,7 s), a imagem segura cerca de 1 s e escurece devagar (`fecha` 2,2 s) até 72,8 s. Depois entra o CTA com "AMÉM?" menor (150 px).
 - **Áudio:** −11,0 LUFS, pico −1,0 dB. Duração 1 min 17 s.
+
+## v3 (2026-12-17)
+
+- **Final:** a gravação enviada corta o 2º "Ai de mim" no meio (a fonte acaba em 77,7 s). Por isso o vídeo termina no 1º "ai de mim!" inteiro. Depois a imagem segue viva por cerca de 2,9 s e escurece devagar (`fecha` 2,6). Não há mais quadro congelado.
+- **Transições da referência** (`03-referencias/analises/2026-12-17-ref-transicoes-luz-notificacao.md`): três vazamentos de luz quente (Mixkit 47259, recolorido para laranja) com mistura em modo *screen* em RGB e whoosh-grande-2 a −11 dB.
+  - 2,0 s: entrada no P&B.
+  - 35,2 s: troca de bloco.
+  - 62,8 s: entrada no apoio.
+  - O mergulho no preto do meio saiu; ficaram os de 24,75 e 54,85.
+- **Notificação** estilo iPhone, descendo do topo em 37,3 s: foto, selo do Instagram, "Pr. Eron Cruz / Aproveita pra me seguir!" e "agora". Som de plim.
+- **CTA:** preto, "Se essa palavra te alcançou hoje," / COMENTE / "EIS-ME AQUI" (Isaías 6:8, a resposta depois do "ai de mim").
+- **Áudio:** −11,0 LUFS, pico −1,0 dB, 75,6 s.
