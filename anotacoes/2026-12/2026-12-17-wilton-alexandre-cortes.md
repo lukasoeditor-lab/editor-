@@ -39,3 +39,9 @@
 - Entreguei `1-nao-e-o-que-eu-sinto.mp4`, `2-perdao-concedido-acesso-negado.mp4` e `3-porta-ja-destrancada.mp4` (projeto em `04-projetos/2026-12-18-jonas-almeida-3-cortes/`).
 - Aprendizado: vídeo cru de culto com multicâmera troca para o público ou para um plano aberto. Detecte as trocas (diferença entre quadros) antes de editar. Cubra com apoio ou trave o enquadramento (`fixo`) para o pregador não sumir.
 - Aprendizado: apoio claro (parede branca) apaga a legenda branca. Escureça só aquele apoio.
+
+## 2026-12-18 · Pr. Danilo Santana, Natal com Jesus
+
+- Entregue no estilo simples (`04-projetos/2026-12-18-danilo-santana-natal-com-jesus/`).
+- Erro pego na conferência: a marca d'água herdou o nome do Jonas do script copiado. Corrigido: o handle agora vem do cfg.
+- O disco encheu (0,5 GB). Apaguei os intermediários (cfr/crop/render/wav) de trabalhos já entregues em /tmp/work.
