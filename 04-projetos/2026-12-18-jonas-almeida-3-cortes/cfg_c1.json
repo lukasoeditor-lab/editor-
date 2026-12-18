@@ -1,0 +1,8 @@
+{"fim": 60.25, "esc0": 0.30, "yrosto": 0.22, "k": 10,
+ "lofi": [[55.3, 60.25]],
+ "fix": {"10": "sinto.", "11": "O", "27": "aquieta", "28": "", "87": "ADVEC", "92": "mãos.", "93": "Porque", "143": "declarando:", "144": "Tenho", "157": "repetir:", "158": "Tenho"},
+ "key": [10, 18, 22, 31, 54, 65, 77, 83, 86, 92, 109, 114, 126, 134, 142, 145, 154, 159, 168],
+ "quebra": [144, 158],
+ "br": [["dl/ap/a1.mp4", 69, 80, 0.3], ["dl/ap/a2.mp4", 87, 99, 1.0], ["dl/ap/a3.mp4", 115, 134, 0.2]],
+ "escuro": [55, 144], "fecha": 1.2, "y": 0.62, "handle_y": 0.72,
+ "cta": "O MILAGRE NÃO DEPENDE<br>DO QUE VOCÊ SENTE.<br>DEPENDE DE QUEM<br>LIBEROU A PALAVRA."}

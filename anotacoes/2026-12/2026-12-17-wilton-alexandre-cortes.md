@@ -33,3 +33,9 @@
   - Rodar base e render ao mesmo tempo estourou a memória; fazer em sequência.
   - Em vídeo gravado em casa, com o rosto no meio do quadro, a legenda vai mais baixo.
   - Conferir piercing nos apoios mandados pelo cliente.
+
+## 2026-12-18 · Pr. Jonas Almeida, 3 cortes Premium
+
+- Entreguei `1-nao-e-o-que-eu-sinto.mp4`, `2-perdao-concedido-acesso-negado.mp4` e `3-porta-ja-destrancada.mp4` (projeto em `04-projetos/2026-12-18-jonas-almeida-3-cortes/`).
+- Aprendizado: vídeo cru de culto com multicâmera troca para o público ou para um plano aberto. Detecte as trocas (diferença entre quadros) antes de editar. Cubra com apoio ou trave o enquadramento (`fixo`) para o pregador não sumir.
+- Aprendizado: apoio claro (parede branca) apaga a legenda branca. Escureça só aquele apoio.
