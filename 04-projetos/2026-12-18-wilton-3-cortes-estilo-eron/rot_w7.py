@@ -52,8 +52,8 @@ for i, (arq, a, b, ss) in enumerate(cfg.get('br', [])):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ss), '-i', R + arq, '-t', f'{t1 - t0 + 0.4:.2f}', '-an', '-vf', vf, '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', o], check=True)
     brs.append({'arq': o, 't0': round(t0, 2), 't1': round(t1, 2), 'entra': 1.0, 'sai': 1.0})
 esc = [[round(W[k][1] - 0.9, 2), round(W[k][1] - 0.15, 2), round(W[k][1] + 0.6, 2)] for k in map(P, cfg.get('escuro', []))]
-r = {'dur': DUR, 'base': c + 'base.mp4', 'voz': c + 'voz.wav', 'musica': None, 'tam_fixo': 76, 'y': 0.56,
-     'handle': {'nome': 'PR. WILTON SANTOS', 'arroba': '@prwiltonsantos', 'foto': '/tmp/work/wsx/wm/foto.jpg', 'verificado': True}, 'handle_y': 0.655,
+r = {'dur': DUR, 'base': c + 'base.mp4', 'voz': c + 'voz.wav', 'musica': None, 'tam_fixo': 76, 'y': cfg.get('y', 0.56),
+     'handle': {'nome': 'PR. WILTON SANTOS', 'arroba': '@prwiltonsantos', 'foto': '/tmp/work/wsx/wm/foto.jpg', 'verificado': True}, 'handle_y': cfg.get('handle_y', 0.655),
      'abre': 0.15, 'fecha': cfg.get('fecha', 2.4), 'escuro': esc, 'clarao': [], 'cartoes': [], 'broll': brs, 'paginas': pags,
      'grad': 'linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 40%, rgba(0,0,0,.45) 52%, rgba(0,0,0,.55) 66%, rgba(0,0,0,.5) 78%, rgba(0,0,0,.85) 100%)'}
 json.dump(r, open(c + 'roteiro.json', 'w'), ensure_ascii=False)

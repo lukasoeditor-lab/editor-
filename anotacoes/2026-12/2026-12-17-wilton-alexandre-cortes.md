@@ -26,3 +26,10 @@
 ## Eron refeito com os efeitos do Drive
 - O cliente achou que as transições não pareciam com a referência e que faltava som. Foram usados o film burn e o PunchRole da pasta dele, com os sons originais, mais o riser.
 - Regra nova: os arquivos se chamam só "pregador - tema".
+
+## Wilton: 3 cortes no estilo do Eron (2026-12-18)
+- "A casa reformada", "Já não sou eu" e "Ano novo", com scripts genéricos em `04-projetos/2026-12-18-wilton-3-cortes-estilo-eron/`.
+- Lições:
+  - Rodar base e render ao mesmo tempo estourou a memória; fazer em sequência.
+  - Em vídeo gravado em casa, com o rosto no meio do quadro, a legenda vai mais baixo.
+  - Conferir piercing nos apoios mandados pelo cliente.

@@ -28,3 +28,8 @@
 ## Arquivos
 - Scripts: `base_w7.py` (base, voz, legenda), `rot_w7.py` (roteiro r9), `compor_w7.py` (efeitos, notificação, CTA, mix), `notif_atras.py`.
 - Configurações por vídeo: `cfg_v1.json`, `cfg_v2.json`, `cfg_v3.json`.
+
+## Ajustes no vídeo 3
+- O apoio-02 da pasta (homem orando) mostra brinco de cruz, o que fere a regra de nada de piercing. Foi trocado por Mixkit 46482 (homem de terno orando, olhos fechados).
+- O rosto fica no meio do quadro, então a legenda desceu para o peito (`y` 0,70, `handle_y` 0,79).
+- Resultado: −10,9 LUFS, 1 min 59 s.
