@@ -16,3 +16,6 @@ Voz em −10,8 LUFS nos dois.
 - `scripts/video/corte_pregacao/al/base_w8.py` processa só os quadros dos trechos usados. O zoom do gancho conta a partir do início do corte.
 - **Margem dos cortes:** o `sem_pausas` soma 0,32 s de cada lado de um trecho cortado. Se o corte começa ou termina colado numa palavra, essa palavra volta para o vídeo.
 - **Índices do cfg:** `key`, `br`, `fx`, `riser` e `n0` usam o índice original da palavra no `t1.json` (o campo `w[3]`), e não a posição dela na lista do corte.
+
+## Ajustes do cliente
+- Corte 1: o pastor disse que não ouvia o fundo. Subi a música de −25,5 para −20,5 LUFS (`musica_lufs` no cfg), cerca de 10 dB abaixo da voz. Piano suave precisa desse nível para ser ouvido.
