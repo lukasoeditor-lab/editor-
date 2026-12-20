@@ -7,7 +7,7 @@
 | Corte | Trecho da fonte | Duração | Trilha | Apoios (Mixkit) | Cartão final |
 |---|---|---|---|---|---|
 | O ânimo enxerga as possibilidades | 116,1–213,2 (corta 123,2–146,35) | 74,8 s | ethereal-piano | escalada 43298, trigal 17547, conquista no cume 16118 | Quem desiste no meio do processo nunca experimenta a alegria da conquista. |
-| Convicção não negocia princípios | 313,6–475,15 (corta 322–392,1 e 462,35–464,1) | 90,8 s | oceans-piano | ondas nas rochas 48524, Bíblia 48607, estrada 48489 | A opinião das pessoas não pode ser maior do que a certeza do propósito que Deus colocou em seu coração. |
+| Convicção não negocia princípios | 313,6–475,15 (corta 322–392,1 e 462,35–464,1) | 90,8 s | Interstellar (Hans Zimmer), a partir de 20 s | ondas nas rochas 48524, Bíblia 48607, estrada 48489 | A opinião das pessoas não pode ser maior do que a certeza do propósito que Deus colocou em seu coração. |
 
 Voz em −10,8 LUFS nos dois.
 
