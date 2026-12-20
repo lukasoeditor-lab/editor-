@@ -1,11 +1,1 @@
-{"ini": 0.0, "fim": 55.4, "yrosto": 0.27, "k": 10, "chmin": 430,
- "corta": [], "lofi": [[5.6, 8.55], [47.0, 55.4]],
- "fix": {"55": "fala:", "56": "“Eu", "58": "deixar,", "65": "problema.”", "104": "apontar:", "105": "", "106": "", "107": "“Isso", "122": "enviando.”"},
- "y": 0.62, "handle_y": 0.72, "fecha": 1.2,
- "key": [8,10,12,16,24,28,33,36,50,53,54,65,73,79,81,85,90,93,104,115,118,120,122],
- "quebra": [11,54,100],
- "br": [["../br/3.mp4",17,28,0.0],["../br/4.mp4",29,38,0.0],["../br/1.mp4",54,65,0.0],["../br/5.mp4",74,85,0.0],["../br/2.mp4",86,90,0.0]],
- "escuro": [54,100],
- "fx": [["burn01.mp4",17,"tela"],["burn01.mp4",54,"tela"],["pr2.mov",91,"alfa"]],
- "riser": 109, "n0": 66,
- "cta": "Isso que você pensa<br>que é problema<br>é a solução que Deus<br>está enviando."}
+{"ini": 0.0, "fim": 55.4, "yrosto": 0.27, "k": 10, "chmin": 430, "corta": [], "lofi": [[5.6, 8.55], [47.0, 55.4]], "fix": {"55": "fala:", "56": "“Eu", "58": "deixar,", "65": "problema.”", "104": "apontar:", "105": "", "106": "", "107": "“Isso", "122": "enviando.”"}, "y": 0.62, "handle_y": 0.72, "fecha": 1.2, "key": [8, 10, 12, 16, 24, 28, 33, 36, 50, 53, 54, 65, 73, 79, 81, 85, 90, 93, 104, 115, 118, 120, 122], "quebra": [11, 54, 100], "br": [["../brv/v4.mp4", 17, 28, 0.5], ["../brv/v3.mp4", 29, 38, 0.3], ["../brv/v1.mp4", 54, 65, 1.0], ["../brv/v2.mp4", 79, 85, 2.0], ["../brv/v5.mp4", 86, 90, 0.5]], "escuro": [54, 100], "fx": [["burn01.mp4", 17, "tela"], ["burn01.mp4", 54, "tela"], ["pr2.mov", 91, "alfa"]], "riser": 109, "n0": 66, "cta": "Isso que você pensa<br>que é problema<br>é a solução que Deus<br>está enviando.", "musica_lufs": -23.0}

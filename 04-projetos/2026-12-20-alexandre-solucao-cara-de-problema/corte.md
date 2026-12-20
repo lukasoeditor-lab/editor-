@@ -15,3 +15,13 @@
 - **Legenda conferida no áudio:** a fala de José ficou entre aspas. Tirei o "faz assim", que não se ouve.
 - **Cartão final:** "Isso que você pensa que é problema é a solução que Deus está enviando." + @alexandrealmeida.ofc.
 - **Trilha:** a da pasta (Goodness of God piano). O LEIA-ME avisa para conferir claim de direitos autorais; a alternativa segura é usar a biblioteca da plataforma.
+
+## Versão 2 (pedido do Lukas)
+- **Apoios:** as fotos foram trocadas pelos 5 vídeos de apoio que entraram na pasta:
+  - Pedro de joelhos: "o que mais tem hoje";
+  - leproso diante de Jesus: "pessoas machucadas";
+  - Jesus e a samaritana: "José fala";
+  - Maria de Betânia (s 2–5, o trecho sem legenda queimada): "mas Deus estava revelando";
+  - mãos levantadas: "Deus estava revelando a solução".
+- **Música:** a que o Lukas mandou no chat. Começa na batida do teclado (0 s da faixa); a cantoria entra aos 8 s. Como a música tem voz, ficou em −23 LUFS (`musica_lufs`), uns 13 dB abaixo da voz do pastor.
+- **Formato dos apoios:** o vídeo da samaritana vem horizontal, com faixas desfocadas em cima e embaixo. Usei como veio, porque ampliar a faixa deixaria a imagem borrada.
