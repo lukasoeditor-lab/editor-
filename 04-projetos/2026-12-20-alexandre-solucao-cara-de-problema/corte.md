@@ -25,3 +25,11 @@
   - mãos levantadas: "Deus estava revelando a solução".
 - **Música:** a que o Lukas mandou no chat. Começa na batida do teclado (0 s da faixa); a cantoria entra aos 8 s. Como a música tem voz, ficou em −23 LUFS (`musica_lufs`), uns 13 dB abaixo da voz do pastor.
 - **Formato dos apoios:** o vídeo da samaritana vem horizontal, com faixas desfocadas em cima e embaixo. Usei como veio, porque ampliar a faixa deixaria a imagem borrada.
+
+## Versão 3 (pedido do pastor)
+- **Teclado na voz:** o teclado do culto vazava na voz. Separei de novo com `model_bs_roformer_ep_317` em duas passadas (a segunda sobre a voz da primeira); o que sobrou ficou 35 dB abaixo da voz. Lição: em culto com banda ao vivo, use o roformer em vez do UVR-MDX Voc_FT.
+- **Notificação:** tirada (`sem_notif: true` no cfg; o `compor_w7.py` agora aceita essa chave).
+- **Música:**
+  - o pastor primeiro pediu o fundo do Vídeo 1 (Deep Pain);
+  - depois mandou um vídeo do TikTok para usar como fundo "do jeito que tá". Usei o áudio dele inteiro, desde 0 s, sem corte nem efeito;
+  - só ajustei o volume para −20 LUFS, uns 10 dB abaixo da voz.
