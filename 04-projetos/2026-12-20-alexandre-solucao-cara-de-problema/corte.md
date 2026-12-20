@@ -33,3 +33,4 @@
   - o pastor primeiro pediu o fundo do Vídeo 1 (Deep Pain);
   - depois mandou um vídeo do TikTok para usar como fundo "do jeito que tá". Usei o áudio dele inteiro, desde 0 s, sem corte nem efeito;
   - só ajustei o volume para −20 LUFS, uns 10 dB abaixo da voz.
+- Versão 4: o pastor pediu o fundo mais alto; a música foi de −20 para −16,5 LUFS (cerca de 6,5 dB abaixo da voz).
