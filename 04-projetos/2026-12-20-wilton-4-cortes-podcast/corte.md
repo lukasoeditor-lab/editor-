@@ -25,3 +25,13 @@ Voz em torno de −10,7 LUFS em todos. A trilha é a da pasta de cada corte, mai
   - No corte 2, esse plano foi coberto com apoio.
   - No corte 4, os 2,6 s iniciais mostravam a apresentadora; foram trocados por um trecho do pastor falando, para ele aparecer no gancho.
 - **Correção de legenda:** as correções (`fix`) entram no `ws.json` dentro do `base_w8.py`. Se mudar só o `fix` sem refazer a base, corrija direto no `c/ws.json`.
+
+## Corte 1 estendido (2026-12-21)
+
+- **Pedido do pastor (áudio do Lukas):** manter a continuação sobre honrar pai e mãe.
+- **Fonte:** nova, 97 s (versão estendida da pasta 1Ag1tAUkGO6wMblB2S1A5HWB1oqN8DtPE). Os primeiros 68 s são iguais à anterior, e a edição deles foi mantida.
+- **Final:** agora vai até "esse foi um dos maiores livramentos que eu vi". O "tchau" ficou fora.
+- **Voz abafada + P&B:** entrou também em "quando mamãe fala: não vai. Quando mamãe diz".
+- **Mergulho no preto:** um novo em "Mas graças a Deus".
+- **Cartão:** "Quando a mãe diz 'não vai', é porque Deus tá te livrando."
+- **Resultado:** 1 min 35 s, −10,8 LUFS. Cfg em `cfg-c1-estendido.json`.
