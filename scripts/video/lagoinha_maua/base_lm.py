@@ -39,12 +39,16 @@ pb0 = mapa[sp['pb'][0]][0] - 0.05 if sp.get('pb') else 1e9
 cap = cv2.VideoCapture(sp['fonte']); FW, FH = int(cap.get(3)), int(cap.get(4)); FPS = cap.get(5)
 cx, cy = sp.get('centro', [0.5, 0.35])
 GRADE = ("colorbalance=rs=-0.11:gs=0.01:bs=0.12:rm=0.02:gm=0.0:bm=-0.01:rh=0.07:gh=0.02:bh=-0.06,"
-         "curves=master='0/0 0.18/0.06 0.5/0.40 0.85/0.84 1/1',eq=contrast=1.06:saturation=0.86,"
+         "curves=master='0/0 0.18/0.06 0.5/0.40 0.85/0.84 1/1',eq=contrast=1.08:saturation=SAT,"
          "vignette=angle=0.55,unsharp=5:5:0.6:3:3:0.2")
+GRADE = GRADE.replace("SAT", str(sp.get("sat", 0.86)))
 pp = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', '30', '-i', '-',
                        '-vf', GRADE, '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', D + 'base.mp4'], stdin=subprocess.PIPE)
 # troca de plano (punch-in alternado) a cada corte real e a cada frase/página
-trocas = sorted(set([round(c, 3) for c in cortes] + [round(mapa[pg['linhas'][0][0][0]][0] - 0.04, 3) for pg in sp['paginas']]))
+imps = [mapa[ln[0]][0] for pg in sp['paginas'] for ln, st in pg['linhas'] if st in ('imp', 'rep')]
+trocas = sorted(set([round(c, 3) for c in cortes] + [round(mapa[pg['linhas'][0][0][0]][0] - 0.04, 3) for pg in sp['paginas']] + [round(t - 0.02, 3) for t in imps]))
+pbr = [(mapa[pg['linhas'][0][0][0]][0] - 0.04, mapa[pg['linhas'][-1][0][-1]][1] + 0.3) for pg in sp['paginas'] if pg.get('pb')]
+rng = np.random.default_rng(7)
 def plano(to):
     n = max([k for k, t in enumerate(trocas) if t <= to + 1e-6] or [0])
     return (1.0 if n % 2 == 0 else 1.13), to - trocas[n]
@@ -58,11 +62,14 @@ for n, (s0, s1, _) in enumerate(seg_t):
         if not ok: break
         base, dt = plano(to)
         z = base * (1 + 0.05 * min(dt / 3.0, 1.0))   # push-in lento ~5% em 3 s
+        sx = sy = 0.0
+        for ti in imps:
+            if 0 <= to - ti < 0.32: a_ = 1 - (to - ti) / 0.32; z *= 1 + 0.06 * a_; sx, sy = rng.uniform(-1, 1, 2) * 14 * a_
         cw, ch = FW / z, FH / z
         x0 = float(np.clip(cx * FW - cw * cx, 0, FW - cw)); y0 = float(np.clip(cy * FH - ch * cy, 0, FH - ch))
-        M = np.float32([[1080 / cw, 0, -x0 * 1080 / cw], [0, 1920 / ch, -y0 * 1920 / ch]])
-        out = cv2.warpAffine(fr, M, (1080, 1920), flags=cv2.INTER_LANCZOS4)
-        if to >= pb0:
+        M = np.float32([[1080 / cw, 0, -x0 * 1080 / cw + sx], [0, 1920 / ch, -y0 * 1920 / ch + sy]])
+        out = cv2.warpAffine(fr, M, (1080, 1920), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+        if to >= pb0 or any(a <= to < b for a, b in pbr):
             g = cv2.cvtColor(cv2.cvtColor(out, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
             out = cv2.convertScaleAbs(g, alpha=1.15, beta=-12)
         pp.stdin.write(out.tobytes())
