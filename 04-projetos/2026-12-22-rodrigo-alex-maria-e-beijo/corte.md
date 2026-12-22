@@ -32,3 +32,10 @@
   - Getsêmani em "rei, rei".
 - **Lo-fi + P&B:** em "Mas se o Senhor não fizer".
 - **Som:** −10,8 LUFS.
+
+## Ajustes pedidos pelo Lukas (22/12)
+
+- **Vídeo 1:** saiu o apoio do homem orando, porque ele está de brinco.
+- **Vídeo 2:**
+  - enquadramento aberto: chmin 760, quase o quadro original, com o corpo inteiro;
+  - legenda corrigida para "o Senhor reina, reina, reina…" (a transcrição anterior tinha posto "é rei, rei"). O "o Senhor é rei" ficou só na parte seguinte.
