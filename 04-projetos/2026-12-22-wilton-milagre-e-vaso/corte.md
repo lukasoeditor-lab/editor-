@@ -17,3 +17,9 @@
   - Lo-fi + P&B em "demônio que possa quebrar".
   - Som: −10,9 LUFS.
 - **Não usado:** o trecho extra de glorificação (1h30m40–1h31m00). Ainda falta a confirmação do Lukas.
+
+## Correção da proporção (22/12)
+
+O vídeo montado da pasta trazia a transmissão (16:9) pequena, no meio de um fundo desfocado, de 0 a 12 s e de 38 a 50 s. O Lukas reclamou com razão: o padrão é 9:16 com a imagem ocupando a tela inteira. Refiz a fonte com `scripts/video/corte_pregacao/w8x/monta_9x16.py`, que tira um recorte vertical de 405×720 da transmissão de 1280×720, segue o pregador e amplia para 1080×1920. O trecho do celular foi só redimensionado.
+
+**Regra:** fonte horizontal nunca entra pequena com fundo desfocado. Ela sempre vira um recorte vertical de tela cheia.
