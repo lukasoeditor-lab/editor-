@@ -24,3 +24,9 @@
 - **Apoios:** ficam cerca de 7 s na tela (antes eram 3 s).
 - **Fim do corte:** pregador estica a última palavra, e o Whisper marca o fim cedo demais. Medir a energia da voz e cortar só quando ela cai. Eron: fim 58,45. Alexandre: fim 72,36.
 - **Pausas:** `sem_pausas` agora só corta pausas acima de 1,2 s, com 0,45 s de folga em cada lado (antes era 0,9 e 0,32). Assim corta menos a fala.
+
+## v3 do Alexandre
+
+- **Foto nova (fixa daqui pra frente):** `05-biblioteca/assets/fotos/alexandre-almeida-perfil-2026-12.jpg`, recortada do círculo do print do perfil. A antiga ficou em `/tmp/work/foto_alexandre_antiga.jpg`.
+- **Música:** a do Drive 1UUH9e-KntsRpbnXjR_gvLu0CqZWUtg0S.
+- **Volume:** "1,5 dB abaixo da voz" significa `musica_lufs` = −11,5, porque a voz sai a −10 LUFS.

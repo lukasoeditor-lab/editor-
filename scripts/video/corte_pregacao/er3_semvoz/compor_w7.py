@@ -58,7 +58,7 @@ for _ in range(5):
     if abs(v + 11.5) < 0.3: break
     g += (-10.0 - v)
 ff('-stream_loop', '-1', '-i', 'trilha.mp3', '-t', f'{D:.3f}', '-af', 'aresample=48000', '-ac', '2', '-c:a', 'pcm_f32le', tm)
-gm = -120.0
+gm = cfg.get('musica_lufs', -25.5) - L(tm)
 S = '/home/user/editor-/05-biblioteca/som/sfx/'
 sfx_in = []; sf_ = []
 for k, (arq, t, tipo) in enumerate(FX):
