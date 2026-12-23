@@ -10,7 +10,7 @@ for i in range(NS):
     ok, f = tr.read()
     if not ok: f = fr_t[-1]
     fr_t.append(f)
-    if i % 3 == 0:
+    if i % 2 == 0:
         sub = cv2.resize(f[:, 256:1024], (1536, 1440)); r = lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(sub, cv2.COLOR_BGR2RGB)))
         # em pé: cabeça mais alta (menor y)
         c = [(0.2 + 0.6 * p[0].x, p[0].y) for p in (r.pose_landmarks or []) if p[0].visibility > 0.3 and p[0].y < 0.38]
@@ -18,7 +18,7 @@ for i in range(NS):
         dbg.append((i, [tuple(round(v,2) for v in q) for q in c]))
     xs.append(last)
 print(dbg[::20], flush=True)
-xs = np.array(xs); k = 20
+xs = np.array(xs); k = 8
 xs = np.convolve(np.pad(xs, k, mode='edge'), np.ones(2*k+1)/(2*k+1), 'valid')
 pp = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-i',d+'/src.mp4','-map','0:v','-map','1:a','-c:v','libx264','-crf','14','-preset','fast','-pix_fmt','yuv420p','-c:a','copy','-shortest',d+'/src9.mp4'], stdin=subprocess.PIPE)
 i = 0

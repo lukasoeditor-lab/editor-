@@ -13,3 +13,10 @@
 - **Lo-fi + P&B:** em "estádio de futebol" e no fecho.
 - **Som:** trilha do pacote (piano ethereal) a −23 LUFS. Final em −10,8 LUFS.
 - **Parâmetros:** estão todos em `cfg.json`.
+
+## Correção do enquadramento (23/12)
+
+O Lukas viu partes com o pregador fora do centro. A causa: o trecho da transmissão era seguido duas vezes. O segundo seguidor (base_w8, `alvo: esq`) pegava os homens sentados à esquerda.
+
+- **Transmissão:** agora `fixo_ate: 71` deixa o quadro fixo até 71 s, porque o recorte da transmissão já vem centrado. Nessa montagem, o seguidor detecta a cada 2 quadros e suaviza com k = 8.
+- **Celular:** o zoom abriu (chmin 1500, k 14), e o pregador aparece inteiro e centrado.
