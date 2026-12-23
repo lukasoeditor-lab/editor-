@@ -27,3 +27,7 @@
 ## Configuração
 
 `cfg.json` nesta pasta. Rodar com `bash run_wl.sh wb` em `/tmp/work/er3` (o pacote vai em `wb/dl/`).
+
+## Capa v2 (pedido do pastor)
+
+A capa do pacote mostrava um rosto gerado por IA que não é o Wilton. A capa nova usa a foto real dele que o Lukas mandou: recorte com rembg (`birefnet-portrait`) sobre fundo escuro com brasas e brilho quente. Títulos em Anton com "tinha" em Instrument Serif itálico, e "ENDEREÇO CERTO!" em degradê dourado. Script em `capa.py`.
