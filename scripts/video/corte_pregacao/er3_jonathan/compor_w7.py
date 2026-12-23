@@ -23,9 +23,9 @@ FON = 'file:///home/user/editor-/05-biblioteca/fontes/'
 cta = f'''<html><head><style>@font-face{{font-family:bb;src:url({FON}BebasNeue-Regular.ttf)}}@font-face{{font-family:pj;src:url({FON}PlusJakartaSans-800.ttf)}}@font-face{{font-family:pj7;src:url({FON}PlusJakartaSans-700.ttf)}}
 html,body{{margin:0;width:1080px;height:1920px;background:transparent;color:#fff;text-align:center}}.w{{position:absolute;top:50%;transform:translateY(-50%);width:100%}}
 .a{{font-family:pj;font-size:60px;padding:0 80px;line-height:1.22}}.p{{font-family:bb;font-size:150px;line-height:1;margin-top:50px}}.s{{font-family:pj;font-size:46px;margin-top:20px;padding:0 90px}}</style></head>
-<body><div class="w"><div class="a">{cfg["cta"]}</div><div class="s" style="margin-top:46px;font-family:pj7;opacity:.85">Podcast MEDCN</div></div></body></html>'''
+<body><div class="w"><div class="a">{cfg["cta"]}</div><div class="s" style="margin-top:46px;font-family:pj7;opacity:.85">@sergioalbuquerqueejonathan</div></div></body></html>'''
 open('ov/cta.html', 'w').write(cta)
-nt = open('/tmp/work/ep2/ov/notif.html').read().replace('../foto.jpg', 'file:///tmp/work/w8/foto.jpg').replace('Pr. Eron Cruz', 'Pr. Wilton Santos')
+nt = open('/tmp/work/ep2/ov/notif.html').read().replace('../foto.jpg', 'file:///tmp/work/er3/jt/foto_perfil.jpg').replace('Pr. Eron Cruz', 'Sérgio Albuquerque e Jonathan')
 open('ov/notif.html', 'w').write(nt)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1080,height:1920}}}});
 for(const n of ['cta','notif']){{await p.goto('file://{R}ov/'+n+'.html');await p.waitForTimeout(700);await p.screenshot({{path:'{R}ov/'+n+'.png',omitBackground:true}});}}await b.close();}})();"""], check=True)
