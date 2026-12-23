@@ -25,3 +25,13 @@
   - `alvo: "alto"` no `base_w8.py` pega quem está em pé no púlpito.
   - A correção de palavra (`fix`) só vale ao montar a base. Para corrigir depois, edite `c/ws.json` e rode de novo da legenda em diante.
   - Não reaproveite nome de arquivo no scratchpad para esperar render: um arquivo antigo com o mesmo nome fez a espera voltar na hora.
+
+## Noite (2): capa do Wilton e Jonathan
+
+- Capa nova do Wilton "Brasa" com a foto real (a do pacote era um rosto de IA). Script em `04-projetos/2026-12-23-wilton-brasa-endereco-certo/capa.py`.
+- Jonathan (Jota) "coração 24
+## Noite (2): capa do Wilton e Jonathan
+
+- Capa nova do Wilton "Brasa" com a foto real (a do pacote era um rosto de IA). Script em `04-projetos/2026-12-23-wilton-brasa-endereco-certo/capa.py`.
+- Jonathan (Jota) "coração 24%": prévia em CORTES-EDITADOS. O `corta` agora é aplicado sem margem (`_menos()` no `base_w8.py` da variante `er3_jonathan`).
+- O Read deu "arquivo não existe" para imagens do scratchpad que existiam. Gerar de novo com outro nome resolveu.
