@@ -23,7 +23,7 @@ FON = 'file:///home/user/editor-/05-biblioteca/fontes/'
 cta = f'''<html><head><style>@font-face{{font-family:bb;src:url({FON}BebasNeue-Regular.ttf)}}@font-face{{font-family:pj;src:url({FON}PlusJakartaSans-800.ttf)}}@font-face{{font-family:pj7;src:url({FON}PlusJakartaSans-700.ttf)}}
 html,body{{margin:0;width:1080px;height:1920px;background:transparent;color:#fff;text-align:center}}.w{{position:absolute;top:50%;transform:translateY(-50%);width:100%}}
 .a{{font-family:pj;font-size:60px;padding:0 80px;line-height:1.22}}.p{{font-family:bb;font-size:150px;line-height:1;margin-top:50px}}.s{{font-family:pj;font-size:46px;margin-top:20px;padding:0 90px}}</style></head>
-<body><div class="w"><div class="a">{cfg["cta"]}</div></div></body></html>'''
+<body><div class="w"><div class="a">{cfg["cta"]}</div><div class="s" style="margin-top:46px;font-family:pj7;opacity:.85">@alexandrealmeida.ofc</div></div></body></html>'''
 open('ov/cta.html', 'w').write(cta)
 nt = open('/tmp/work/ep2/ov/notif.html').read().replace('../foto.jpg', 'file:///tmp/work/ep2/foto.jpg')
 open('ov/notif.html', 'w').write(nt)

@@ -17,3 +17,10 @@
   - config: cfg-alexandre.json.
 - **Prévia leve:** `er3_semvoz/mk.sh entrada saida` faz um 720p de duas passagens com ~6,3 MB.
 - **Música do Railson:** a pedido do Lukas, ganhou a versão "deep pain" (viral) no lugar do piano.
+
+## v2 (pedido do Lukas)
+
+- **Alexandre:** voltou a marca d'água PR. ALEXANDRE ALMEIDA (@alexandrealmeida.ofc) e o @ no cartão. Continua sem trilha.
+- **Apoios:** ficam cerca de 7 s na tela (antes eram 3 s).
+- **Fim do corte:** pregador estica a última palavra, e o Whisper marca o fim cedo demais. Medir a energia da voz e cortar só quando ela cai. Eron: fim 58,45. Alexandre: fim 72,36.
+- **Pausas:** `sem_pausas` agora só corta pausas acima de 1,2 s, com 0,45 s de folga em cada lado (antes era 0,9 e 0,32). Assim corta menos a fala.

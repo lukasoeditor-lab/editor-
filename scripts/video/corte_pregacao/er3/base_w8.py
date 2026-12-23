@@ -22,7 +22,7 @@ mono = np.abs(V).mean(1); hop = sr // 100
 rms = np.sqrt(np.convolve(mono ** 2, np.ones(hop) / hop, 'same'))[::hop]
 voz = rms > np.percentile(rms, 95) * 0.05
 for a_, b_ in cfg.get('corta', []): voz[int(a_ * 100):int(b_ * 100)] = False
-def sem_pausas(a, b, minimo=0.9, margem=0.32):
+def sem_pausas(a, b, minimo=1.2, margem=0.45):
     i0, i1 = int(a * 100), int(b * 100); v = voz[i0:i1]
     res, ini, k = [], a, 0
     while k < len(v):
