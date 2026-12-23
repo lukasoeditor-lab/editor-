@@ -1,0 +1,15 @@
+# Wilton Santos: Tem muita boca que não adora Deus
+
+> Data: 2026-12-23 · Tipo: projeto · Status: prévia entregue, aguardando Muse e Lukas
+
+**Resumo:** corte de 96 s do Pr. Wilton Santos (IEAD Luz e Vida, terno azul), feito no estilo Eron a partir do pacote da pasta do Drive 1LzuInEQ4KOv7AEly1OmO09P_Codldng_. A prévia está em CORTES-EDITADOS, na subpasta de mesmo nome da tarefa.
+
+## Como foi feito
+
+- **Pregador:** o LEIA-ME não dizia quem era. Confirmei pela foto de perfil e pelo projeto de 22/12: é o Wilton. Marca d'água @prwiltonsantos.
+- **Fonte:** o mesclado do pacote trazia a transmissão pequena, com faixas pretas, de 0 a 71 s. Refiz esse trecho como recorte vertical de tela cheia a partir da fonte-1, sincronizada com offset de 6,64 s. O script é `scripts/video/corte_pregacao/er3_wilton/monta_transmissao_9x16.py`.
+- **Rastreio:** para achar o pregador, a detecção roda no miolo da imagem ampliado (x 256–1024). Na imagem inteira ela pegava as pessoas sentadas.
+- **Apoios IA:** anjo/brasa no gancho e em "eis que isto tocou os teus lábios"; igreja adorando em "não adora a Deus"; Isaías purificado em "sem purificação".
+- **Lo-fi + P&B:** em "estádio de futebol" e no fecho.
+- **Som:** trilha do pacote (piano ethereal) a −23 LUFS. Final em −10,8 LUFS.
+- **Parâmetros:** estão todos em `cfg.json`.
