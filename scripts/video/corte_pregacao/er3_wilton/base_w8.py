@@ -70,7 +70,7 @@ if not os.path.exists(cxf):
             ps = [p for p in r.pose_landmarks if p[0].visibility > 0.3] if r.pose_landmarks else []
             if ps:
                 alvo = cfg.get('alvo', 'esq')
-                p = min(ps, key=lambda p: p[0].x) if (alvo == 'esq' or len(ps) == 1) else max(ps, key=lambda p: p[0].x)
+                p = min(ps, key=lambda p: p[0].y) if alvo == 'alto' else (min(ps, key=lambda p: p[0].x) if (alvo == 'esq' or len(ps) == 1) else max(ps, key=lambda p: p[0].x))
                 if len(ps) == 1: p = ps[0]
                 sh = abs(p[11].x - p[12].x) * W_
                 last = (p[0].x * W_, p[0].y * H_, sh, len(ps))

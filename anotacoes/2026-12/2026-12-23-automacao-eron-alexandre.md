@@ -16,3 +16,12 @@
 - **Wilton:** fiz o corte do pacote mesclado (transmissão + celular). O Lukas viu o pregador saindo do centro. A causa era o segundo seguidor (`alvo: esq`) pegando os homens sentados. Na v2 a transmissão fica com quadro fixo até 71 s e o celular com zoom mais aberto. A prévia v2 está no Drive e a v1 foi mantida.
 - **Eron:** tarefa da fila. O apoio do Pedro, que aparecia ~1 s, foi estendido para ~3,5 s visíveis. As diferenças de transcrição foram anotadas nas notas da prévia.
 - **Pendente:** o Lukas disse que são 2 vídeos do Wilton, mas o pacote só tinha um. Pedi o link do segundo.
+
+## Noite: Wilton v3 e 2º corte do Wilton
+
+- Wilton "Tem muita boca": v3 refeita a partir do mesclado v3 do pacote (celular inteiro, lábio sincronizado, reação das mãozinhas no fim). Nova regra em `06-metodo/regras.md`: a reação do público no fim nunca se corta.
+- Wilton "A brasa tinha endereço certo" (2º corte, fila `1yjqUgL58-tTjPq3RUDYn9qzsTpAa5Vmr`): prévia em CORTES-EDITADOS (`1BWXSknqXjsJX3mIuQxvjTQrdWDShRCSj`). Detalhes em `04-projetos/2026-12-23-wilton-brasa-endereco-certo/corte.md`.
+- Aprendizados:
+  - `alvo: "alto"` no `base_w8.py` pega quem está em pé no púlpito.
+  - A correção de palavra (`fix`) só vale ao montar a base. Para corrigir depois, edite `c/ws.json` e rode de novo da legenda em diante.
+  - Não reaproveite nome de arquivo no scratchpad para esperar render: um arquivo antigo com o mesmo nome fez a espera voltar na hora.
