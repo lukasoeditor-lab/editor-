@@ -1,0 +1,2 @@
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"); VB=$(python3 -c "print(int(6.3*8*1024/$D - 64))")
+ffmpeg -v error -y -i "$1" -vf scale=720:1280 -c:v libx264 -b:v ${VB}k -pass 1 -passlogfile /tmp/work/er3/pl -an -f null /dev/null && ffmpeg -v error -y -i "$1" -vf scale=720:1280 -c:v libx264 -b:v ${VB}k -pass 2 -passlogfile /tmp/work/er3/pl -c:a aac -b:a 64k -movflags +faststart "$2"; ls -la "$2"; sha256sum "$2"
