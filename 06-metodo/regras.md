@@ -65,3 +65,7 @@ Medidos nas 5 referências do Lukas ([estilos-pregue](../03-referencias/analises
 | Depois de todo render | `scripts/video/detectar_saltos.py`: todo salto que sobrar tem que ser corte de propósito |
 | Comparação final | referência e o seu vídeo lado a lado, mesmo tamanho. Além de "está humano?", pergunte "a referência grita mais?" |
 | Texto na tela | interface com pelo menos 22 px de texto num vídeo 1080p |
+
+## Reação no fim do corte (Lukas, 23/12/2026)
+
+Reação do público no fim do corte (mãozinhas levantadas, choro, adoração) nunca se corta: fica completa até o fim, antes do cartão. "No meu público é muito valorizado, que a palavra teve entrega."

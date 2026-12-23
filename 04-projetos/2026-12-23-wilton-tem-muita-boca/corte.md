@@ -20,3 +20,15 @@ O Lukas viu partes com o pregador fora do centro. A causa: o trecho da transmiss
 
 - **Transmissão:** agora `fixo_ate: 71` deixa o quadro fixo até 71 s, porque o recorte da transmissão já vem centrado. Nessa montagem, o seguidor detecta a cada 2 quadros e suaviza com k = 8.
 - **Celular:** o zoom abriu (chmin 1500, k 14), e o pregador aparece inteiro e centrado.
+
+## v3: mesclado novo do pacote (23/12)
+
+O mesclado antigo tinha ~7 s de desencontro entre o lábio e o áudio, e a parte do celular estava incompleta. O pacote trouxe `corte-mesclado-transmissao-celular-9x16-v3-final-maozinhas.mp4` (134,3 s, já sincronizado), e refiz o corte a partir dele.
+
+- **Troca de câmera:** fica em 78,27 s. Uso `fixo_ate` = 78,27.
+- **Início:** começa em "O anjo veio e tocou".
+- **Final:** a fala termina em "reacender" (`fim` = 130,5). Depois disso, `cauda` = 3,7 mantém a reação inteira.
+- **Índices das palavras:** os do v1 + 9.
+- **Resultado:** 125 s, −10,7 LUFS. Configuração em `cfg-v3.json`.
+
+**Regra do Lukas:** reação do público no fim (mãozinhas levantadas, choro, adoração) nunca se corta. Ela fica completa até o fim.
