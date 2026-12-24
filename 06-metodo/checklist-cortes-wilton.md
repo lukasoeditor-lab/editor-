@@ -35,6 +35,7 @@
 ## Marca, notificação e cartão
 
 - [ ] Marca d'água "PR. WILTON SANTOS · @prwiltonsantos" com a foto dele, conferida no frame. O nome não pode ter vindo de outro pregador por cópia de script.
+- [ ] Podcast MEDCN / Ministério Emmanuel: o homem de blazer azul-claro na cadeira vermelha é o **Pr. Wilton Santos**, mesmo que a pasta da tarefa diga "Jonathan/Sérgio". Na madrugada de 24/12, os vídeos 2 e 5 saíram com a marca do Sérgio e Jonathan e precisaram de v2.
 - [ ] Notificação de seguir no meio do vídeo, atrás do pregador.
 - [ ] Cartão preto final com a frase do pacote, sem inventar texto.
 
