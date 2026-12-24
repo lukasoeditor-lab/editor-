@@ -25,3 +25,12 @@ Os vídeos vão sem música embutida, porque a automação pede a música viral 
 - **O worker da sessão reinicia e mata os renders.** Pedidos de aprovação que ficam sem resposta (por exemplo, renomear pasta no Drive) travam o worker. De madrugada, não use ações que pedem aprovação e lance os renders com `setsid -f`.
 - **Conferir os apoios antes de renderizar:** num pacote veio apoio com brinco (regra do cliente), que precisou ser trocado.
 - **Disco:** depois de cada entrega, apague os intermediários (`c/proj`, `cfr.mp4`, `a44.wav`). A madrugada chegou a ter só 5 GB livres.
+
+## Manhã: vídeo 7 corrigido e Pr. Alexandre (Culto Fé)
+
+- Vídeo 7 do Wilton: legenda traduzida para o português, música trocada pelo piano (Shaalo) e apoios trocados. Uva, casal e criança beijando saíram; entraram culto, luz e pomba. O checklist ganhou a regra de assistir cada apoio antes de usar.
+- 04-ALEXANDRE-CULTO-FE, "Não importa como começa, importa como termina" (114 s): feito no estilo Eron/Daniel Santana.
+  - Recorte sem logo, QR Code e versículo (novos parâmetros `chmax` e `ybot` no base).
+  - Purifícame (Lucerito) entra em ~1:29 e cresce até o fim (parâmetro `mus_word` no compor).
+  - Também sai uma versão sem música, para usar a do Instagram.
+  - No Drive subiram a prévia, a capa e as NOTAS. Os finais em alta (126 MB) passam do limite de upload do conector e ficaram em `outputs/`.
