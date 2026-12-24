@@ -30,6 +30,7 @@
 - [ ] 3 apoios por corte, todos da pasta do próprio vídeo, sem repetir cena.
 - [ ] Cada apoio fica de 4 a 5 s na tela (1 s é errado).
 - [ ] Nenhum apoio com brinco, piercing, unha pintada, imagem não cristã ou álcool.
+- [ ] Assista a cada apoio antes de usar, mesmo vindo no pacote: ele tem que combinar com a frase (culto, oração, luz, cruz, pomba, fogo). Nada de fruta, comida, casal ou criança beijando. No dia 24/12, o vídeo 7 saiu com uva e menina beijando e precisou ser refeito.
 - [ ] Apoio claro escurecido, para a legenda branca não sumir.
 
 ## Marca, notificação e cartão
