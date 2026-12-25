@@ -38,6 +38,8 @@
 - [ ] Marca d'água "PR. WILTON SANTOS · @prwiltonsantos" com a foto dele, conferida no frame. O nome não pode ter vindo de outro pregador por cópia de script.
 - [ ] Podcast MEDCN / Ministério Emmanuel: o homem de blazer azul-claro na cadeira vermelha é o **Pr. Wilton Santos**, mesmo que a pasta da tarefa diga "Jonathan/Sérgio". Na madrugada de 24/12, os vídeos 2 e 5 saíram com a marca do Sérgio e Jonathan e precisaram de v2.
 - [ ] Notificação de seguir no meio do vídeo, atrás do pregador.
+- [ ] **Antes de entregar, abrir um frame da notificação e conferir nome e foto.** Os scripts copiam o cartão do Pr. Eron (`/tmp/work/ep2/ov/notif.html`). Em 25/12, o corte do Pr. Alexandre saiu com "Pr. Eron Cruz" na notificação. Cada pregador precisa do seu cartão.
+- [ ] Corte logo depois de uma fala: a borda vem do áudio, não só da transcrição. Em 25/12, o corte depois de "2027 diferente?" engoliu o fim da palavra porque a transcrição marcava o fim cedo demais.
 - [ ] Cartão preto final com a frase do pacote, sem inventar texto.
 
 ## Som
