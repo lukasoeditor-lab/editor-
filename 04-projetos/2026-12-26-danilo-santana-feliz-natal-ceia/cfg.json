@@ -1,0 +1,50 @@
+{
+ "fim": 35.6,
+ "esc0": 1.0,
+ "yrosto": 0.2,
+ "k": 10,
+ "fix": {
+  "45": "Natal",
+  "46": "com",
+  "47": "Jesus!"
+ },
+ "key": [
+  9,
+  13,
+  16,
+  28,
+  31,
+  33,
+  40,
+  47
+ ],
+ "br": [
+  [
+   "../br3/b1.mp4",
+   6,
+   13,
+   0.0,
+   0.0
+  ],
+  [
+   "../br3/b2.mp4",
+   28,
+   35,
+   0.0,
+   0.0
+  ]
+ ],
+ "escuro": [],
+ "fecha": 1.0,
+ "y": 0.62,
+ "handle_y": 0.72,
+ "handle": {
+  "nome": "PR. DANILO SANTANA",
+  "arroba": "@danilo.santana.1min.de.gloria",
+  "foto": "/tmp/work/dn/foto.jpg",
+  "verificado": false
+ },
+ "cta": "Natal com Jesus<div class='p' style='color:#F2D49B'>Feliz Natal!</div>",
+ "cta_sub": "Eu quero agradecer a Deus por você.",
+ "pausa_min": 99
+}
