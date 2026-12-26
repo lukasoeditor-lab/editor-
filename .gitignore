@@ -8,6 +8,8 @@ footage/*
 !footage/.gitkeep
 outputs/*
 !outputs/.gitkeep
+entregas/*
+!entregas/.gitkeep
 
 # Per-project scratch
 my-video/
