@@ -27,3 +27,11 @@
 ## Aprendi
 - **Não mexer no `final.mp4` antes de o gerador terminar.** Nesta sessão o `fin.sh` rodou com o gerador ainda gravando e renomeou o arquivo no meio da gravação. Espere o GERFIM.
 - **O `track_cabeca_alta.py` grava o `cfr.mp4` sem o delogo.** Apague o `cfr.mp4` antes de rodar o `base_w8`, senão a tarja volta.
+
+## Final 1080p (depois da aprovação)
+- **Trilha:** trocada por `interstellar-on-piano-andy-morris.mp3` (pasta Fundos).
+- **Áudio:** remixado sem novo render de vídeo.
+  - voz −16,0 LUFS e trilha 19,9 dB abaixo;
+  - master −14,0 LUFS e true peak −2,5 dBTP, medidos com ebur128 no MP4 final.
+- **Entrega:** em `entregas/`. O Lukas sobe na pasta 21 porque o arquivo tem 201 MB.
+- **Aprendi:** para trocar só a música de um Premium, rode o gerador com `REUSAR=1` sem `musica`. Isso dá o stem de voz e efeitos limpo; depois é só mixar a trilha por fora e muxar com o vídeo pronto.

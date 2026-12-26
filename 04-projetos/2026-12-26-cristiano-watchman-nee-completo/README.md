@@ -1,6 +1,6 @@
 # Cristiano Januário: Watchman Nee, testemunho completo
 
-> Data: 2026-12-26 · Tipo: projeto · Status: prévia
+> Data: 2026-12-26 · Tipo: projeto · Status: entregue (final 1080p)
 
 **Resumo:** testemunho inteiro de Watchman Nee (pedido de 25/12 do Cristiano), no mesmo estilo Premium Pro Max da Parte 1. Saiu com 14 imagens de apoio, 8 delas na segunda metade. A trilha é livre de direitos (Mixkit). Primeiro vai a prévia 720p com a capa; o final em 1080p só sai depois da aprovação do Lukas.
 
@@ -46,3 +46,17 @@
 - Quadro de 115,7 s ("Socorro, papai!").
 - Texto: "PAPAI, SOCORRO!" + "O TESTEMUNHO COMPLETO DE WATCHMAN NEE", na parte de baixo e sem cobrir o rosto.
 - O @ fica sozinho no rodapé.
+
+## Final 1080p (aprovado pelo Lukas em 26/12)
+- **Arquivo:** `entregas/Cristiano Januario - Watchman Nee testemunho completo - FINAL 1080p.mp4`. 1080×1920, 30 fps, 208,8 s, com a capa embutida.
+- **Vídeo:** o mesmo da prévia aprovada (`fin.mp4`), sem novo render; mudou só o áudio.
+- **Trilha:** `interstellar-on-piano-andy-morris.mp3` da pasta Fundos (`1ztj8TBLKAsiiOSCU0uslw-80e_AVKalc`).
+  - Tem 138 s; foi estendida com 0–105 s + 10 s até o fim e crossfade de 6 s, para o final calmo cair em "Que lindo amor".
+- **Mix** (`mix_final.py`):
+  - voz e efeitos refeitos sem música (`REUSAR=1`) e normalizados em −16,0 LUFS;
+  - trilha −35,9 LUFS sob a voz (19,9 dB abaixo), com ducking de −5 dB;
+  - nas pausas a trilha sobe para −32 LUFS.
+- **Master** (medido no MP4 final):
+  - −14,0 LUFS, LRA 7,1;
+  - true peak −2,5 dBTP e pico de amostra −2,47 dB, sem clipping;
+  - limitador com 4× oversampling, limite −2,5 dB.
