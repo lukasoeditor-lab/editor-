@@ -1,6 +1,6 @@
 # Pr. Wilton Santos: testemunho da Emanuelly ("Enquanto eu te uso")
 
-> Data: 2026-12-26 · Tipo: projeto · Status: prévia
+> Data: 2026-12-26 · Tipo: projeto · Status: entregue (final 1080p)
 
 **Resumo:** nova versão do corte 4 ("filha no hospital no Chile"). Entraram as fotos da Emanuelly em cards que crescem, a frase final completa, a grafia "Emanuelly" e a trilha Goodness of God, com ducking. Por enquanto só existem a prévia 720p e a capa; o 1080p sai depois da aprovação do Lukas.
 
@@ -38,3 +38,12 @@
 ## Capa (`capa.py`)
 - Quadro de 56,5 s, com o card da foto 11 no canto superior direito.
 - Texto: "MEU PEQUENO milagre" (frase dele) + "O TESTEMUNHO DA EMANUELLY" + @prwiltonsantos.
+
+## Final 1080p (aprovado pelo Lukas em 26/12)
+- **Arquivo:** `entregas/Pr Wilton - Testemunho Emanuelly - FINAL 1080p.mp4`
+  - 69.634.510 bytes (69,6 MB);
+  - 1080×1920, 30 fps, 1min26;
+  - H.264 yuv420p, faststart.
+- **Vídeo:** o mesmo master com os cards que deu origem à prévia (`comcards1080.mp4`), em duas passadas a 6.000 kbps (máximo de 8.000k).
+- **Áudio:** o da prévia copiado sem recodificar (MD5 igual). −14,0 LUFS, true peak −1,6 dBTP.
+- **Capa:** a PNG aprovada, embutida como capa (attached_pic).
