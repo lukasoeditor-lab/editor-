@@ -1,6 +1,6 @@
 # Pr. Danilo Santana: Feliz Natal, ceia (Natal com Jesus)
 
-> Data: 2026-12-26 · Tipo: projeto · Status: prévia
+> Data: 2026-12-26 · Tipo: projeto · Status: entregue (final 1080p)
 
 **Resumo:** vídeo de 35,6 s em que o Pr. Danilo agradece pela noite do projeto Natal com Jesus (20/12). Saiu no estilo simples dele: quadro inteiro vertical, legenda r9, marca d'água com foto, 2 apoios da ceia e trilha Rescue com ducking. A prévia 720p e a capa estão em `entregas/`; o 1080p fica para depois da aprovação.
 
@@ -26,3 +26,8 @@
   - Sob a plateia: −22,5 LUFS.
 - **Mix:** sem limitador.
 - **Master:** limitador com oversampling 4×. Na prévia ficou em −14,0 LUFS, true peak −1,6 dBTP.
+
+## Final 1080p (aprovado, 26/12)
+- O Lukas pediu para tirar os 2 apoios da ceia. O `cfg.json` agora tem `br: []`; a versão da prévia ficou em `cfg_previa_com_apoios.json`.
+- O resto não mudou. O áudio é o da prévia, copiado bit a bit (MD5 igual): −14,0 LUFS e −1,6 dBTP.
+- Arquivo: `entregas/Pastor Danilo Santana - Feliz Natal Ceia - FINAL 1080p.mp4`, 1080×1920, 30 fps, 39,0 s, 44.010.847 bytes.
