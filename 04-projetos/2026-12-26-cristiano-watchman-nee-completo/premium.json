@@ -1,0 +1,9 @@
+{"fix": {}, "key": [16,31,48,60,95,103,133,184,212,228,247,254,273,288,321,345,363,366,371,404,421,436,446,452,455,458],
+ "pb": [[272,276],[303,308]], "dur": 205.4, "gancho": 7.0, "cor": "#F2D49B", "gig": ["CRUZ", 404, 420, 0.24],
+ "flash": [61,229,309,378],
+ "br": [["m11123.mp4",23,36,"crop=405:720:437:0"],["m13312.mp4",46,55,"crop=405:720:300:0"],["m28660.mp4",78,90,"crop=405:720:437:0"],
+  ["m25261.mp4",136,151,"crop=405:720:400:0"],["m23050.mp4",169,184,"crop=405:720:335:0"],["v2a1.mp4",200,212,"trim=start=4,setpts=PTS-STARTPTS,crop=720:1260:0:10"],
+  ["v1a2.mp4",255,267,"trim=start=3,setpts=PTS-STARTPTS,crop=720:1260:0:10"],["m17536.mp4",339,349,"crop=405:720:182:0"],["m35889.mp4",360,368,"crop=405:720:502:0"],
+  ["m33755.mp4",369,377,"crop=405:720:335:0"],["v2a2.mp4",405,417,"crop=720:1260:0:10"],["v2a4.mp4",426,436,"trim=start=3,setpts=PTS-STARTPTS,crop=720:1260:0:10"],
+  ["v2a3.mp4",441,446,"crop=720:1260:0:10"],["m18056.mp4",453,460,"crop=405:720:285:0"]],
+ "nomes": {"china": "China", "watchman": "Watchman", "nee": "Nee", "mao": "Mao", "tse": "Tse", "tung": "Tung", "boxers": "Boxers", "mensageiro": "Mensageiro", "cruz": "Cruz", "cristo": "Cristo", "jesus": "Jesus", "deus": "Deus", "espírito": "Espírito", "santo": "Santo", "todo-poderoso,": "Todo-Poderoso,"}}
