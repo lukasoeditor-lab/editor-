@@ -1,0 +1,90 @@
+{
+ "ini": 0.0,
+ "fim": 55.5,
+ "yrosto": 0.27,
+ "k": 10,
+ "chmin": 470,
+ "xmin": 220,
+ "xmax": 1060,
+ "corta": [],
+ "y": 0.62,
+ "handle_y": 0.72,
+ "musica_lufs": -22.0,
+ "musica_ini": 0,
+ "ct": 5.0,
+ "fecha": 1.4,
+ "lofi": [
+  [
+   0.0,
+   3.15
+  ],
+  [
+   49.0,
+   52.95
+  ]
+ ],
+ "fix": {
+  "0": "Detalhe:",
+  "6": "têm",
+  "110": "têm"
+ },
+ "key": [
+  7,
+  25,
+  35,
+  45,
+  60,
+  62,
+  73,
+  88,
+  90,
+  92,
+  106,
+  111,
+  117
+ ],
+ "quebra": [
+  8,
+  28,
+  52,
+  61,
+  63,
+  79,
+  93,
+  107,
+  118
+ ],
+ "br": [
+  [
+   "dl/apoios/a1.mp4",
+   0,
+   7,
+   0.3
+  ],
+  [
+   "dl/apoios/a3.mp4",
+   112,
+   117,
+   0.5
+  ]
+ ],
+ "escuro": [
+  28,
+  93
+ ],
+ "fx": [
+  [
+   "burn01.mp4",
+   52,
+   "tela"
+  ],
+  [
+   "pr2.mov",
+   112,
+   "alfa"
+  ]
+ ],
+ "riser": null,
+ "n0": 66,
+ "cta": "Os ossos secos têm dono.<br><span style='font-size:44px;opacity:.8;display:block;margin-top:40px'>Amém? Ouça mais uma vez<br>essa palavra!</span>"
+}
