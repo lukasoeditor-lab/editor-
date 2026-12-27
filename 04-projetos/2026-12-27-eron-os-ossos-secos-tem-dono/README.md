@@ -35,3 +35,8 @@
 - **Voz:** −10 LUFS.
 - **Interstellar:** do começo da faixa, −22 LUFS (12 dB abaixo da voz), crescendo nos últimos 9 s.
 - **Master:** −10,9 LUFS, true peak −1,4 dBTP.
+
+## v2 (pedido do Lukas)
+- Tirei o apoio do começo: o vídeo agora abre no plano aberto do pastor, em P&B, com a tese. Ficou só um apoio, o rio.
+- Troquei a foto do perfil, na marca d'água e na notificação, pela foto nova que o Lukas mandou (terno cinza, fundo preto). Ela está em `05-biblioteca/assets/fotos/eron-cruz-perfil.jpg`.
+- Áudio igual ao da v1: −10,9 LUFS, −1,4 dBTP.
