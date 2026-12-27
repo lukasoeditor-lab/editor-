@@ -1,6 +1,6 @@
 # Pr. Alexandre Almeida (Lagoinha Mauá): "Lugar de segurança"
 
-> Data: 2026-12-27 · Tipo: projeto · Status: prévia 720p entregue (aguarda Lukas)
+> Data: 2026-12-27 · Tipo: projeto · Status: final 1080p entregue
 
 **Resumo:** corte de 45,7 s do Culto Celebração Manhã (27/12), editado no estilo Alexandre/er3, com a Oceans com voz em versão slowed por pedido do Lukas. A prévia 720p e a capa estão em `entregas/`.
 
@@ -24,3 +24,7 @@
 ## Som
 - **Trilha:** 20 dB abaixo da voz.
 - **Master:** −14,0 LUFS, pico −4,1 dBTP.
+
+## Final 1080p (aprovado pelo Lukas)
+- `entregas/Pr Alexandre Almeida - Lagoinha Maua - Lugar de Seguranca - FINAL 1080p.mp4`: 60.636.404 bytes, 1080×1920, 30 fps, 50,4 s, com capa embutida.
+- Áudio idêntico ao da prévia (MD5 confere): −14,0 LUFS, −4,1 dBTP.
