@@ -1,0 +1,71 @@
+{
+ "ini": 2.25,
+ "fim": 41.05,
+ "yrosto": 0.27,
+ "k": 10,
+ "chmin": 560,
+ "xmin": 200,
+ "xmax": 1560,
+ "ybot": 900,
+ "corta": [],
+ "y": 0.62,
+ "handle_y": 0.72,
+ "musica_lufs": -12.5,
+ "musica_ini": 62,
+ "ct": 5.0,
+ "fecha": 1.4,
+ "lofi": [
+  [
+   4.55,
+   6.35
+  ],
+  [
+   38.85,
+   41.05
+  ]
+ ],
+ "sem_notif": true,
+ "fix": {
+  "27": "trazer"
+ },
+ "key": [
+  11,
+  16,
+  57,
+  60,
+  64,
+  66,
+  77,
+  116
+ ],
+ "quebra": [
+  17,
+  50,
+  73,
+  90,
+  99,
+  107
+ ],
+ "br": [
+  [
+   "dl/apoios/a1.mp4",
+   55,
+   64,
+   0.3
+  ],
+  [
+   "dl/apoios/a3.mp4",
+   99,
+   107,
+   0.5
+  ]
+ ],
+ "escuro": [
+  50,
+  90
+ ],
+ "fx": [],
+ "riser": null,
+ "n0": 100,
+ "cta": "Não viva no automático.<br><span style='font-size:44px;opacity:.8;display:block;margin-top:40px'>Amém? Ouça mais uma vez<br>essa palavra!</span>"
+}
