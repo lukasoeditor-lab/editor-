@@ -1,0 +1,85 @@
+{
+ "ini": 0.0,
+ "fim": 45.72,
+ "yrosto": 0.27,
+ "k": 10,
+ "chmin": 640,
+ "alvo": "dir",
+ "ymax_rosto": 0.5,
+ "fixo": [
+  [
+   11.8,
+   27.6,
+   1090,
+   0,
+   1080
+  ]
+ ],
+ "corta": [],
+ "y": 0.62,
+ "handle_y": 0.72,
+ "musica_lufs": -30.0,
+ "musica_ini": 190,
+ "ct": 5.0,
+ "fecha": 1.4,
+ "lofi": [
+  [
+   0.0,
+   2.0
+  ],
+  [
+   39.85,
+   45.72
+  ]
+ ],
+ "sem_notif": true,
+ "fix": {
+  "81": ""
+ },
+ "key": [
+  6,
+  13,
+  20,
+  24,
+  28,
+  36,
+  48,
+  59,
+  63,
+  66,
+  68,
+  79,
+  84
+ ],
+ "quebra": [
+  7,
+  14,
+  25,
+  30,
+  37,
+  41,
+  51,
+  56,
+  60,
+  64,
+  67,
+  69,
+  75,
+  80
+ ],
+ "br": [],
+ "escuro": [
+  25,
+  69
+ ],
+ "fx": [
+  [
+   "burn01.mp4",
+   51,
+   "tela"
+  ]
+ ],
+ "riser": null,
+ "n0": 40,
+ "cta": "Nós estamos em um lugar<br>de segurança que<br>Deus nos colocou.<br><span style='font-size:44px;opacity:.8;display:block;margin-top:40px'>Amém? Ouça mais uma vez<br>essa palavra!</span>"
+}

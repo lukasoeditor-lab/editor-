@@ -13,3 +13,7 @@
 - Mesmo estilo (er3), com a Interstellar do começo da faixa.
 - No pacote faltavam a capa, o 9:16 e a transcrição.
 - Apoio com `entra` 0 some no gerar_r9: use 0,15.
+
+## Depois: Alexandre Lagoinha Mauá "Lugar de segurança"
+- Prévia 720p com a Oceans slowed com voz, a pedido do Lukas.
+- Faltam a aprovação e o render final em 1080p.
