@@ -42,3 +42,8 @@ O /tmp/work foi apagado. Para remontar:
   - Whisper turbo (huggingface, que limita o acesso: tente de novo com espera);
 - HyperFrames 0.8.206 em /tmp/work/hfinit, com o wrapper /tmp/work/hf.sh;
 - os sfx de notificação e pop não estão no git: troquei por silêncio em /tmp/work/sfx.
+
+## v2 (pedido do Lukas)
+- **Música:** 2 dB mais baixa (`musica_lufs` −14,5) e entrando do começo da faixa (`musica_ini` 0).
+- **Master:** −10,0 LUFS e true peak −1,3 dBTP. O Whisper ouve o fecho certinho.
+- **Arquivo:** `FINAL 1080p v2.mp4`. A v1 ficou guardada.
