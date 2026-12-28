@@ -1,0 +1,116 @@
+{
+ "ini": 0.0,
+ "fim": 71.55,
+ "yrosto": 0.27,
+ "k": 10,
+ "chmin": 600,
+ "alvo": "maior",
+ "ymax_rosto": 0.6,
+ "xmin": 150,
+ "xmax": 1680,
+ "ybot": 900,
+ "corta": [
+  [
+   35.6,
+   40.5
+  ]
+ ],
+ "y": 0.62,
+ "handle_y": 0.72,
+ "musica_lufs": -30.0,
+ "musica_ini": 0,
+ "ct": 5.0,
+ "fecha": 1.4,
+ "lofi": [
+  [
+   6.4,
+   11.25
+  ],
+  [
+   67.0,
+   71.55
+  ]
+ ],
+ "sem_notif": true,
+ "n0": 60,
+ "fix": {
+  "73": "dizer",
+  "109": "triste, irmão.",
+  "64": "funcionou,"
+ },
+ "key": [
+  16,
+  23,
+  28,
+  47,
+  55,
+  60,
+  71,
+  81,
+  86,
+  95,
+  109,
+  118,
+  126,
+  142
+ ],
+ "quebra": [
+  9,
+  21,
+  24,
+  29,
+  37,
+  45,
+  48,
+  56,
+  61,
+  65,
+  72,
+  82,
+  90,
+  92,
+  96,
+  110,
+  116,
+  122,
+  132,
+  136,
+  140
+ ],
+ "br": [
+  [
+   "card/card.mp4",
+   0,
+   14,
+   0.0
+  ]
+ ],
+ "escuro": [
+  24,
+  72
+ ],
+ "fx": [
+  [
+   "burn01.mp4",
+   48,
+   "tela"
+  ],
+  [
+   "pr2.mov",
+   96,
+   "alfa"
+  ]
+ ],
+ "riser": null,
+ "cta": "Presença de Deus:<br>se você tem hoje,<br>você tem tudo.<br><span style='font-size:44px;opacity:.8;display:block;margin-top:40px'>Amém? Ouça mais uma vez<br>essa palavra!</span>",
+ "delogo": "delogo=x=1585:y=28:w=300:h=96",
+ "fixo": [
+  [
+   3.9,
+   8.7,
+   -1,
+   0,
+   1080
+  ]
+ ]
+}
