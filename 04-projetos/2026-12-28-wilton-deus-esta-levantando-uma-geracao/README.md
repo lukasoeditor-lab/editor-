@@ -10,3 +10,4 @@
 - **Início e fim:** o vídeo começa em "Deus está levantando" (tira o "Dá pra cair" solto) e termina em "a glória que está dentro de vocês".
 - **Cortes:** saiu o trecho confuso "Escuta e prepara o glória" (corta 5,62–8,85). O base_w8 devolve cerca de 0,45 s de cada lado da janela de `corta`, então ela precisa ser mais larga que a fala. Também saiu uma pausa de 3 s com música.
 - **Música:** Mixkit 619.
+- Voz melhorada (pedido do pastor): voz_nova3.py (limpeza leve + silêncio entre palavras) + compor_audio.py (troca só o áudio). Final 1080p 70.607.535 bytes.

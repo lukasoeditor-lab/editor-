@@ -9,3 +9,4 @@
 - **Música:** Mixkit 618.
 - **Legendas:** "Davi não precisava…" (o Whisper ouviu "da vida"); "o vento perde a força"; "pra". A palavra depois de "a adoração nobre/…" ficou sem legenda, porque não estava clara.
 - **Final 1080p:** 83.832.102 bytes.
+- v2 com voz melhorada (mesmo método do Corte 1); máscara aberta de 69,6 s ao fim para manter a adoração. FINAL 1080p v2: 83.859.179 bytes.
