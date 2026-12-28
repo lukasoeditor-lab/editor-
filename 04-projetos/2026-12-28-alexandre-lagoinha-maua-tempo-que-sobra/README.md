@@ -33,3 +33,8 @@
 - O piso de ruído nas pausas ficou em −31,5 dB, e a voz em −16,7 dB.
 - A música subiu 7 dB (`musica_lufs` −28 → −21) e agora fica cerca de 11 dB abaixo da voz.
 - Master: −14,0 LUFS, pico −4,1 dBTP. O Whisper ouve a fala inteira, inclusive as duas vezes de "o que ocupa o seu tempo".
+
+## Final v3 (pedido do pastor)
+- **Corte:** saiu o "se Deus só fica," da repetição, cortado de 34,66 a 36,22 s com crossfade de 30 ms no áudio. A frase ficou "Eu vou repetir: se Deus só recebe o tempo que sobra". Foi feito por ffmpeg sobre o vídeo pronto, sem nova renderização.
+- **Teclado:** a voz passou por uma segunda separação (UVR-MDX Voc_FT sobre o stem do BS-Roformer), por dois afftdn e por um gate mais forte (`scripts/voz_nova2.py`). Os vãos entre as palavras ficam mudos pelos timestamps do Whisper, de 80 ms antes a 150 ms depois de cada palavra, e caem para cerca de −70 dB.
+- **Áudio:** −14,0 LUFS, pico −2,6 dBTP.
