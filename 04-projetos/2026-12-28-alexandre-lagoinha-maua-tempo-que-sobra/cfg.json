@@ -1,0 +1,92 @@
+{
+ "ini": 0.0,
+ "fim": 43.66,
+ "yrosto": 0.27,
+ "k": 10,
+ "chmin": 600,
+ "alvo": "maior",
+ "ymax_rosto": 0.6,
+ "xmin": 150,
+ "xmax": 1680,
+ "ybot": 900,
+ "delogo": "delogo=x=1585:y=28:w=300:h=96",
+ "corta": [],
+ "y": 0.62,
+ "handle_y": 0.72,
+ "musica_lufs": -30.0,
+ "musica_ini": 0,
+ "ct": 5.0,
+ "fecha": 1.4,
+ "lofi": [
+  [
+   24.85,
+   28.35
+  ],
+  [
+   38.95,
+   43.66
+  ]
+ ],
+ "sem_notif": true,
+ "n0": 60,
+ "fix": {
+  "13": "irmão,",
+  "87": "repetir:"
+ },
+ "key": [
+  3,
+  11,
+  17,
+  27,
+  38,
+  44,
+  47,
+  62,
+  66,
+  72,
+  74,
+  80,
+  84,
+  87,
+  97,
+  105,
+  109
+ ],
+ "quebra": [
+  4,
+  12,
+  14,
+  18,
+  28,
+  39,
+  48,
+  57,
+  63,
+  67,
+  75,
+  85,
+  88,
+  92,
+  98,
+  104
+ ],
+ "br": [],
+ "escuro": [
+  39,
+  67
+ ],
+ "fx": [
+  [
+   "burn01.mp4",
+   57,
+   "tela"
+  ],
+  [
+   "pr2.mov",
+   85,
+   "alfa"
+  ]
+ ],
+ "riser": null,
+ "cta": "O que ocupa o seu tempo<br>revela suas prioridades.<br><span style='font-size:44px;opacity:.8;display:block;margin-top:40px'>Amém? Ouça mais uma vez<br>essa palavra!</span>"
+}

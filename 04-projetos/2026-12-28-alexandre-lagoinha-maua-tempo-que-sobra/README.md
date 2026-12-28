@@ -1,0 +1,24 @@
+# Pr. Alexandre Almeida (Lagoinha Mauá): "Tempo que sobra"
+
+> Data: 2026-12-28 · Tipo: projeto · Status: prévia 720p entregue (aguarda Lukas)
+
+**Resumo:** segundo corte do Culto Celebração Manhã de 27/12, editado no estilo Alexandre/er3. Vai de 0 a 43,66 s do bruto e termina em "...o primeiro lugar da sua vida", sem a frase sobre Saul. A prévia 720p e a capa estão em `entregas/` e em `/home/user/entregas/`.
+
+## Material e edição
+- **Vídeo:** Drive `1hKK8421dxyVetSvA3D4rgMf8goYnSmCs`, 1920×1080 a 60 fps (convertido para 30 fps). Câmera limpa desde 0 s, então não usei card.
+- **Trilha:** Mixkit 955 "I Believe 2" (licença livre), desde 0 s, 20 dB abaixo da voz. É diferente da trilha do corte "Presença de Deus".
+- **Logo e QR:** o logo "LAGOINHA MAUÁ" foi apagado com delogo e o QR Code ficou fora do recorte. O "LAGOI…" que aparece embaixo é a caneca no púlpito, um objeto real do palco.
+- **Pausas:** nenhuma acima de 1,2 s, então o corte saiu num pedaço só.
+- **Fim:** 400 ms depois de "vida" (43,26 s).
+- **Legendas:** conferidas com a verbatim ("Cuidado, irmão,", "Eu vou repetir:").
+- **Efeitos:**
+  - P&B com voz lo-fi em "Se Deus só recebe o tempo que sobra" e na repetição final;
+  - mergulhos no preto em "O que ocupa" e em "Se Deus só recebe";
+  - burn01 em "O que ocupa o seu coração";
+  - pr2 em "Eu vou repetir".
+- **Cartão final:** "O que ocupa o seu tempo revela suas prioridades." + "Amém? Ouça mais uma vez essa palavra!".
+- **Capa:** "SE DEUS SÓ / RECEBE / O TEMPO / QUE SOBRA...", Anton branco no fundo preto.
+
+## Som e tamanho
+- **Áudio:** master −14,0 LUFS, pico −4,1 dBTP.
+- **Prévia:** 48,7 s, 11.772.568 bytes.
