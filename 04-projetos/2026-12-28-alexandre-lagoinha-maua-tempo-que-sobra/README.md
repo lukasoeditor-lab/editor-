@@ -27,3 +27,9 @@
 - Trilha trocada por "Rescue com voz - desde a batida do teclado - 2min30.mp3" (Fundos, `1UUH9e-KntsRpbnXjR_gvLu0CqZWUtg0S`). Entra desde 0 s, na batida do teclado; a cantora entra por volta de 2,4 s. Fica 18 dB abaixo da voz.
 - **Pode dar claim:** é a gravação da Lauren Daigle.
 - Master: −14,0 LUFS, pico −3,7 dBTP. O Whisper ouve a fala inteira.
+
+## Final v2 (voz limpa + música mais alta)
+- A voz foi separada de novo com BS-Roformer (`model_bs_roformer_ep_317`), mais forte que o UVR-MDX, e depois passou por highpass 90, afftdn e um gate suave (`scripts/voz_nova.py`). Assim o teclado e o barulho de fundo saem.
+- O piso de ruído nas pausas ficou em −31,5 dB, e a voz em −16,7 dB.
+- A música subiu 7 dB (`musica_lufs` −28 → −21) e agora fica cerca de 11 dB abaixo da voz.
+- Master: −14,0 LUFS, pico −4,1 dBTP. O Whisper ouve a fala inteira, inclusive as duas vezes de "o que ocupa o seu tempo".
