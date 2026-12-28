@@ -38,3 +38,11 @@
 - **Corte:** saiu o "se Deus só fica," da repetição, cortado de 34,66 a 36,22 s com crossfade de 30 ms no áudio. A frase ficou "Eu vou repetir: se Deus só recebe o tempo que sobra". Foi feito por ffmpeg sobre o vídeo pronto, sem nova renderização.
 - **Teclado:** a voz passou por uma segunda separação (UVR-MDX Voc_FT sobre o stem do BS-Roformer), por dois afftdn e por um gate mais forte (`scripts/voz_nova2.py`). Os vãos entre as palavras ficam mudos pelos timestamps do Whisper, de 80 ms antes a 150 ms depois de cada palavra, e caem para cerca de −70 dB.
 - **Áudio:** −14,0 LUFS, pico −2,6 dBTP.
+
+## Final v4 (o pastor achou que a v3 perdeu qualidade)
+- **Imagem:** a da v3 era igual à da v2 (SSIM 0,998). A perda estava na voz: a dupla separação com denoise forte deixa a voz processada.
+- **Voz:** v4 volta ao stem de uma passada só (BS-Roformer), com a limpeza leve da v2, e mantém o mudo nos vãos entre palavras (`scripts/voz_nova3.py`).
+- **Imagem da v4:** recodificada com crf 12 slow.
+- **Corte:** o mesmo "se Deus só fica".
+- **Áudio:** −14,0 LUFS, pico −3,9 dBTP.
+- **Aprendizado:** não empilhar separadores e denoise forte na voz. Para tirar ruído de fundo, mutar os vãos pelos timestamps.
