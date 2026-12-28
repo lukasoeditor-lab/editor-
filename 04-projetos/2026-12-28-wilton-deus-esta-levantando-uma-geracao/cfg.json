@@ -1,0 +1,81 @@
+{
+ "yrosto": 0.27,
+ "k": 14,
+ "alvo": "maior",
+ "ymax_rosto": 0.6,
+ "y": 0.62,
+ "handle_y": 0.72,
+ "musica_lufs": -30.0,
+ "musica_ini": 0,
+ "ct": 5.0,
+ "fecha": 1.4,
+ "riser": null,
+ "fx": [],
+ "br": [],
+ "ini": 1.05,
+ "fim": 67.08,
+ "chmin": 940,
+ "delogo": "eq=gamma=1.08:brightness=0.015:saturation=1.04",
+ "corta": [
+  [
+   5.62,
+   8.85
+  ],
+  [
+   61.55,
+   64.25
+  ]
+ ],
+ "lofi": [
+  [
+   32.9,
+   36.5
+  ]
+ ],
+ "n0": 70,
+ "fix": {},
+ "key": [
+  5,
+  7,
+  21,
+  27,
+  35,
+  41,
+  48,
+  69,
+  74,
+  80,
+  87,
+  107,
+  119,
+  121
+ ],
+ "quebra": [
+  3,
+  17,
+  22,
+  28,
+  36,
+  42,
+  49,
+  54,
+  58,
+  60,
+  66,
+  70,
+  83,
+  88,
+  91,
+  96,
+  101,
+  105,
+  113,
+  118,
+  120
+ ],
+ "escuro": [
+  66,
+  105
+ ],
+ "cta": "Deus está levantando<br>uma geração que não terá<br>vergonha do Evangelho.<br><span style='font-size:44px;opacity:.8;display:block;margin-top:40px'>Amém? Ouça mais uma vez<br>essa palavra!</span>"
+}
