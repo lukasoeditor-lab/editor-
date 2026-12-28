@@ -1,6 +1,6 @@
 # Pr. Alexandre Almeida (Lagoinha Mauá): "Tempo que sobra"
 
-> Data: 2026-12-28 · Tipo: projeto · Status: prévia 720p entregue (aguarda Lukas)
+> Data: 2026-12-28 · Tipo: projeto · Status: final 1080p entregue
 
 **Resumo:** segundo corte do Culto Celebração Manhã de 27/12, editado no estilo Alexandre/er3. Vai de 0 a 43,66 s do bruto e termina em "...o primeiro lugar da sua vida", sem a frase sobre Saul. A prévia 720p e a capa estão em `entregas/` e em `/home/user/entregas/`.
 
@@ -22,3 +22,8 @@
 ## Som e tamanho
 - **Áudio:** master −14,0 LUFS, pico −4,1 dBTP.
 - **Prévia:** 48,7 s, 11.772.568 bytes.
+
+## Final 1080p (pedido do Lukas)
+- Trilha trocada por "Rescue com voz - desde a batida do teclado - 2min30.mp3" (Fundos, `1UUH9e-KntsRpbnXjR_gvLu0CqZWUtg0S`). Entra desde 0 s, na batida do teclado; a cantora entra por volta de 2,4 s. Fica 18 dB abaixo da voz.
+- **Pode dar claim:** é a gravação da Lauren Daigle.
+- Master: −14,0 LUFS, pico −3,7 dBTP. O Whisper ouve a fala inteira.
