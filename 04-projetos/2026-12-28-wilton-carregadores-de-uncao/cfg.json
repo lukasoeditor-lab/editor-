@@ -1,0 +1,83 @@
+{
+ "yrosto": 0.27,
+ "k": 14,
+ "alvo": "maior",
+ "ymax_rosto": 0.6,
+ "y": 0.62,
+ "handle_y": 0.72,
+ "musica_lufs": -27.0,
+ "musica_ini": 0,
+ "ct": 5.0,
+ "fecha": 1.4,
+ "riser": null,
+ "fx": [],
+ "chmin": 780,
+ "corta": [],
+ "ini": 0.0,
+ "fim": 77.9,
+ "cauda": 18.71,
+ "lofi": [
+  [
+   8.4,
+   18.5
+  ]
+ ],
+ "br": [],
+ "n0": 47,
+ "fix": {
+  "20": "Habacuque:",
+  "31": "não",
+  "32": "lhe",
+  "33": "venha,",
+  "41": "exultarei",
+  "54": "mau",
+  "55": "atormentava",
+  "91": "harpa",
+  "97": "harpa,",
+  "99": "espíritos",
+  "101": "atormentavam",
+  "123": "unção"
+ },
+ "key": [
+  24,
+  26,
+  37,
+  46,
+  56,
+  64,
+  73,
+  81,
+  82,
+  87,
+  91,
+  104,
+  111,
+  113,
+  125
+ ],
+ "quebra": [
+  10,
+  21,
+  27,
+  34,
+  47,
+  57,
+  62,
+  65,
+  69,
+  75,
+  83,
+  88,
+  98,
+  105,
+  111,
+  114,
+  121,
+  126
+ ],
+ "escuro": [
+  47,
+  105
+ ],
+ "cta": "Eu vim pregar pra<br>carregadores de unção.<br><span style='font-size:44px;opacity:.8;display:block;margin-top:40px'>Amém? Ouça mais uma vez<br>essa palavra!</span>"
+}
