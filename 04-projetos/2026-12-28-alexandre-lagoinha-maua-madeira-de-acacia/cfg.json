@@ -1,0 +1,113 @@
+{
+ "ini": 0.0,
+ "fim": 66.08,
+ "yrosto": 0.27,
+ "k": 10,
+ "chmin": 600,
+ "alvo": "maior",
+ "ymax_rosto": 0.6,
+ "xmin": 150,
+ "xmax": 1680,
+ "ybot": 900,
+ "delogo": "delogo=x=1585:y=28:w=300:h=96",
+ "corta": [],
+ "y": 0.62,
+ "handle_y": 0.72,
+ "musica_lufs": -30.0,
+ "musica_ini": 0,
+ "ct": 5.0,
+ "fecha": 1.4,
+ "lofi": [
+  [
+   32.95,
+   38.2
+  ],
+  [
+   49.2,
+   55.1
+  ]
+ ],
+ "sem_notif": true,
+ "n0": 60,
+ "fix": {
+  "28": "acácia.",
+  "148": "dele"
+ },
+ "key": [
+  6,
+  11,
+  22,
+  26,
+  28,
+  35,
+  41,
+  56,
+  63,
+  70,
+  76,
+  85,
+  89,
+  108,
+  124,
+  143,
+  147
+ ],
+ "quebra": [
+  7,
+  12,
+  14,
+  23,
+  29,
+  36,
+  42,
+  47,
+  50,
+  54,
+  57,
+  61,
+  64,
+  68,
+  71,
+  77,
+  90,
+  95,
+  103,
+  113,
+  116,
+  129,
+  138
+ ],
+ "br": [
+  [
+   "br/corredor.mp4",
+   14,
+   22,
+   0.0
+  ],
+  [
+   "br/publico.mp4",
+   50,
+   60,
+   0.0
+  ],
+  [
+   "br/lotado.mp4",
+   90,
+   102,
+   0.0
+  ],
+  [
+   "br/luzes.mp4",
+   129,
+   140,
+   0.0
+  ]
+ ],
+ "escuro": [
+  23,
+  113
+ ],
+ "fx": [],
+ "riser": null,
+ "cta": "A dificuldade não impede<br>você de ser instrumento<br>na mão de Deus.<br><span style='font-size:44px;opacity:.8;display:block;margin-top:40px'>Amém? Ouça mais uma vez<br>essa palavra!</span>"
+}
