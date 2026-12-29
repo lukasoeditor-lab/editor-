@@ -25,3 +25,18 @@
 ## Para o final 1080p
 
 `bash scripts/go.sh` (rot → gerar_r9 → render → compor), depois `compor_audio3.py` e a masterização em dois passes. O final sai com `-c:v copy` a partir de `c/final.mp4` e o `aud.m4a`.
+
+## v2: estilo Daniel Santana com cenas de The Chosen (29/12)
+
+- **Pacote:** Drive `1uHQEDMD3TCzKEabcQogGlJTlchX5Ud0a`. O bruto `1-eron-cenario-desfavoravel-milagre.mp4` é o mesmo arquivo do v2 (mesmo md5), então a transcrição revisada foi reaproveitada.
+- **Apoios (3, tela cheia, dissolve de 0,5 s):**
+  - 01 tempestade, 10,75–14,41 s ("é, a coisa está feia, mas eu continuo");
+  - 02 Caná, 30,40–33,90 s ("você deixará de dar à luz");
+  - 04 abraço em Lázaro, 60,36–64,31 s ("Vai vir. Não se assuste.").
+  - O 03 (túmulo) e o 05 (pedra) ficaram de fora por causa do limite de 3. Risco de claim das cenas de The Chosen assumido pelo Lukas.
+- **Punch-in seco (84 %):** "cenários perfeitos", "cenários desfavoráveis", "deixar de gerar", "dou ordem ao norte e dou ordem ao sul" e "a promessa está de pé". O parâmetro `punch` foi adicionado ao `base_w8.py`.
+- **Rastreio:** correção manual `yfix` [50,8–52,3 s do bruto, −140 px]. Com o braço levantado e a cabeça para trás, a cabeça saía do quadro; o filtro de mediana não resolveu.
+- **Mergulhos no preto:** nas 3 emendas, entre os blocos (palavras 10, 43 e 77).
+- **Legenda dupla:** contexto pequeno aceso palavra a palavra e a palavra de impacto em Anton caixa-alta, 1,9× maior, com brilho (fonte `serif9` trocada no roteiro pelo `pos_rot.py`).
+- **Trilha:** Mixkit 601 "Skyline" (piano, livre de direitos), do começo, −27 LUFS sob a voz, com ducking e subida nos últimos 9 s. Master −14,0 LUFS, pico −2,2 dBTP.
+- **Capa v2:** a mesma espiral roxa, com "PERFEITOS!" numa caixa roxa.

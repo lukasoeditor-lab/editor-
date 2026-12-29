@@ -1,0 +1,129 @@
+{
+ "ini": 0.0,
+ "fim": 73.5,
+ "yrosto": 0.27,
+ "k": 10,
+ "chmin": 520,
+ "corta": [],
+ "y": 0.62,
+ "handle_y": 0.72,
+ "xmin": 0,
+ "xmax": 1700,
+ "musica_lufs": -27.0,
+ "musica_ini": 0.0,
+ "ct": 4.6,
+ "fecha": 1.4,
+ "lofi": [],
+ "fix": {
+  "20": "diz:",
+  "29": "dizendo:",
+  "57": "dizendo:",
+  "61": "disso,",
+  "75": "à",
+  "82": "preocupado,",
+  "86": "Senhor:",
+  "96": "sul,",
+  "104": "ocidente",
+  "105": "para",
+  "116": "longe,",
+  "119": "tranquilo,",
+  "120": "porque",
+  "124": "falei",
+  "62": "você",
+  "83": "assim",
+  "97": "eu",
+  "117": "mas"
+ },
+ "key": [
+  5,
+  9,
+  25,
+  39,
+  42,
+  46,
+  53,
+  66,
+  76,
+  79,
+  86,
+  91,
+  96,
+  101,
+  104,
+  108,
+  116,
+  119,
+  126,
+  128,
+  133,
+  136
+ ],
+ "quebra": [
+  10,
+  15,
+  21,
+  26,
+  30,
+  35,
+  43,
+  47,
+  54,
+  58,
+  62,
+  67,
+  71,
+  77,
+  83,
+  87,
+  92,
+  97,
+  102,
+  105,
+  109,
+  113,
+  117,
+  120,
+  125,
+  127,
+  132,
+  134
+ ],
+ "br": [],
+ "escuro": [
+  10,
+  43,
+  77
+ ],
+ "fx": [],
+ "n0": 49,
+ "cta": "Deus não depende de cenários<br>perfeitos para realizar o milagre.<br><span style='font-size:44px;opacity:.8;display:block;margin-top:40px'>Ouça mais uma vez<br>essa palavra.</span>",
+ "punch": [
+  [
+   1.52,
+   4.26
+  ],
+  [
+   17.08,
+   19.3
+  ],
+  [
+   31.46,
+   32.7
+  ],
+  [
+   46.44,
+   49.88
+  ],
+  [
+   65.08,
+   66.56
+  ]
+ ],
+ "yfix": [
+  [
+   50.8,
+   52.3,
+   -140
+  ]
+ ]
+}
