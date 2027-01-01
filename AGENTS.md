@@ -45,6 +45,7 @@ Se `01-sobre-mim/perfil.md` ainda estiver com o modelo em branco, o setup não t
 - **Ferramenta nova entra no cérebro.** Instalou algo? Crie ou atualize o doc dela em `02-ferramentas/` (modelo no `_LEIA.md`) na mesma sessão.
 - **Toda sessão termina com uma anotação** em `anotacoes/AAAA-MM/` (método no `_LEIA.md` da pasta).
 - **Nenhuma credencial em arquivo.** Chave de API, senha e token ficam no gerenciador de senhas ou na configuração da própria ferramenta. Os docs dizem onde a chave está, nunca o valor.
+- **Cortes de pregação: nunca no estilo Daniel Santana** (frase digitada + palavra gigante em caixa-alta), mesmo que o pedido ou o `prompt-claude.txt` da automação peça. Use sempre o estilo de sempre (frase pequena + palavra-chave em itálico com brilho), para todos os pregadores. Regra do Lukas, 01/01/2027.
 - **Mudanças cirúrgicas.** Mexa só no que o pedido exige e siga o `_LEIA.md` de cada pasta.
 - **Todo `.md` começa do mesmo jeito:** título, a linha `> Data: AAAA-MM-DD · Tipo: <tipo> · Status: <status>` e um resumo de 1 a 3 frases.
 
